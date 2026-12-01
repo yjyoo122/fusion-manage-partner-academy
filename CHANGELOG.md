@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## v4 - 2026-12-01
+
+- Clearer Japanese module titles (state what each module covers); trilingual GitHub README front page (KO/JA/EN); bilingual landing page with language switch (auto-selects Japanese for Japanese browsers)
+
 ## v3 - 2026-12-01
 
 - Japanese edition polished: native-quality review of all 18 modules, UI, estimator, builder and README.ja (consistent terminology, ranges, link labels); phrase-aware line breaks for Japanese headings
