@@ -17,7 +17,7 @@ param(
   [switch]$NoBump,
   [switch]$NoRelease,
   [string]$Denylist = "D:\FM_Partner_Enablement\_work\denylist_publish.txt",
-  [string[]]$Langs = @("ko")
+  [string[]]$Langs = @("ko", "ja")
 )
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot

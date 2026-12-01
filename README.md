@@ -1,3 +1,5 @@
+[English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md)
+
 # Fusion Manage partner academy (unofficial reference)
 
 ## 👉 [Open the guide: yjyoo122.github.io/fusion-manage-partner-academy](https://yjyoo122.github.io/fusion-manage-partner-academy/)
@@ -8,7 +10,7 @@
 | Language | Link |
 |---|---|
 | 한국어 (Korean) | **[Open →](https://yjyoo122.github.io/fusion-manage-partner-academy/ko/)** |
-| 日本語 (Japanese) | Planned |
+| 日本語 (Japanese) | **[Open →](https://yjyoo122.github.io/fusion-manage-partner-academy/ja/)** |
 | English | Planned |
 
 No install or sign-in. It opens in any modern browser. Older versions stay available from the landing page.

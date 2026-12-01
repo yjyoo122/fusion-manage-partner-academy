@@ -9,32 +9,49 @@ LOGO = os.path.join(ROOT, 'src', 'assets', 'autodesk-logo-primary-rgb-white.svg'
 args = sys.argv[1:]
 DATE = args[args.index('--date') + 1] if '--date' in args else datetime.date.today().isoformat()
 VERSION = open(os.path.join(ROOT, 'VERSION'), encoding='utf-8').read().strip()
-ko = json.load(open(os.path.join(ROOT, 'src', 'content', 'ko.json'), encoding='utf-8'))
-L, DS = ko['landing'], ko['meta']['disclaimer']
+CONTENT = os.path.join(ROOT, 'src', 'content')
+
+def load_lang(code):
+    path = os.path.join(CONTENT, code + '.json')
+    if not os.path.exists(path):
+        return None
+    return json.load(open(path, encoding='utf-8'))
+
+PRIMARY = 'ko'
+if '--lang' in args:
+    i = args.index('--lang')
+    PRIMARY = args[i + 1]
+    del args[i:i + 2]
+base = load_lang(PRIMARY) or load_lang('ko') or load_lang('ja')
+if not base:
+    sys.exit('no content JSON found')
+L, DS = base['landing'], base['meta']['disclaimer']
 e = html.escape
 
 def md(s):
     return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', e(s))
 
 langs = []
-for l in ko['meta']['langs']:
+for l in base['meta']['langs']:
+    lc = load_lang(l['code']) or base
+    soon = lc['landing']['soon']
     if os.path.exists(os.path.join(DOCS, l['code'], 'index.html')):
         langs.append(f'<a class="go" href="{l["code"]}/">{e(l["label"])} →</a>')
     else:
-        langs.append(f'<span class="na">{e(l["label"])} · {e(L["soon"])}</span>')
+        langs.append(f'<span class="na">{e(l["label"])} · {e(soon)}</span>')
 
 arch = []
 ad = os.path.join(DOCS, 'archive')
 if os.path.isdir(ad):
     for v in sorted(os.listdir(ad), key=lambda x: int(re.sub(r'\D', '', x) or 0), reverse=True):
-        for l in ko['meta']['langs']:
+        for l in base['meta']['langs']:
             if os.path.exists(os.path.join(ad, v, l['code'], 'index.html')):
                 arch.append(f'<a href="archive/{v}/{l["code"]}/">{e(v)} · {e(l["label"])}</a>')
 
 title_html = e(L['title'])
 dt = e(DS['title']).replace('*', '')
 page = f'''<!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{e(PRIMARY)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(L["title"])} · v{e(VERSION)}</title>
 <meta name="robots" content="noindex">
 <style>
@@ -70,7 +87,7 @@ footer{{padding:24px 64px 48px;color:var(--sl);font-size:12px;max-width:1040px}}
 <h3>{e(L["changelog"])}</h3><p class="links"><a href="{REPO}/blob/main/CHANGELOG.md">CHANGELOG.md</a> · <a href="{REPO}/releases">Releases</a> · <a href="{REPO}">{e(L["repo"])}</a></p>
 {('<h3>' + e(L["archive"]) + '</h3><p class="arch">' + "".join(arch) + '</p>') if arch else ''}
 </main>
-<footer>{e(ko["meta"]["legal"])}</footer>
+<footer>{e(base["meta"]["legal"])}</footer>
 </body></html>'''
 os.makedirs(DOCS, exist_ok=True)
 open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(page)
