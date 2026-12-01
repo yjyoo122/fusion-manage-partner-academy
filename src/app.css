@@ -307,3 +307,4 @@ body.gated { overflow: hidden; }
   body { font-size: 11pt; line-height: 1.5; }
 }
 .side .brand .ver { margin-top: 8px; font-size: 12px; line-height: 16px; color: var(--yellow); }
+html[lang="ja"] .hero h1, html[lang="ja"] h2, html[lang="ja"] h3, html[lang="ja"] .banner span, html[lang="ja"] .gbox h2 { word-break: auto-phrase; }
