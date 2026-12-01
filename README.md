@@ -23,10 +23,10 @@ Fusion Manage 導入パートナー実践ガイド<br><br>
 <sub><a href="README.ja.md">このガイドについて（日本語の説明）</a></sub>
 </td>
 <td width="33%" valign="top" align="center">
-<img src="docs/assets/door-en.png" alt="English edition preview">
+<a href="https://yjyoo122.github.io/fusion-manage-partner-academy/en/"><img src="docs/assets/door-en.png" alt="English guide preview"></a>
 <h2>English</h2>
-Fusion Manage partner implementation guide<br><br>
-<b>Coming soon</b><br>
+Fusion Manage implementation guide for partners<br><br>
+<a href="https://yjyoo122.github.io/fusion-manage-partner-academy/en/"><b>👉 Open the guide</b></a><br>
 <sub><a href="#about-english">About this guide (English)</a></sub>
 </td>
 </tr>
@@ -59,7 +59,7 @@ The content was distilled from long-running enterprise project records. All cust
 ## Open it
 
 - **Online:** use the link at the top. It always shows the latest version.
-- **Offline:** download `site/fm-partner-academy-ko.html` and open it in a modern browser (Edge, Chrome or Firefox). No server or internet connection is needed.
+- **Offline:** download `site/fm-partner-academy-en.html` (or `-ko` / `-ja`) and open it in a modern browser (Edge, Chrome or Firefox). No server or internet connection is needed.
 
 - **First visit:** you must acknowledge the reference-only notice before you can enter.
 - **Saving progress:** each person's progress, checklists, quiz answers, and estimator and builder inputs are saved in their own browser on their own device. Nothing is sent to a server, and nobody else can see it. When they come back on the same browser, a **이어서 학습하기** (resume) card returns them to the module and position where they stopped. Progress does **not** follow them to another device or browser, and it is lost in private or incognito windows or if browser data is cleared. Use **내보내기 / 불러오기** (export/import) to move it.

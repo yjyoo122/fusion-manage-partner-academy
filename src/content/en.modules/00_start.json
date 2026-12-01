@@ -1,0 +1,350 @@
+{
+ "id": "start",
+ "num": "00",
+ "group": "start",
+ "title": "How to use this guide and plan your *first 90 days*",
+ "short": "90-day start guide",
+ "goal": "Understand what this guide is based on, the order to study it in for your role, and what to prepare in your first 90 days.",
+ "facts": [
+  [
+   "Study time",
+   "15 min"
+  ],
+  [
+   "Audience",
+   "Everyone"
+  ],
+  [
+   "Output",
+   "90-day start plan"
+  ]
+ ],
+ "blocks": [
+  {
+   "t": "lead",
+   "text": "In an Autodesk Fusion Manage project, success depends less on configuration skills than on **how you set scope, estimate effort, and put your commitments to the customer in writing**. This academy extracts that approach from real enterprise project records and organizes it as a reference for new partners."
+  },
+  {
+   "t": "callout",
+   "kind": "warn",
+   "title": "This guide is unofficial reference material—it isn't official Autodesk material",
+   "items": [
+    "Autodesk hasn't reviewed, approved, or endorsed it. **Don't present, cite, or distribute it as official Autodesk material or as material Autodesk endorses.** Logos and product names are used for identification only.",
+    "**Don't use it as is in real estimates, SOWs, proposals, or contracts.** All figures, templates, and wording are for reference and must go through your own review, customer discovery, and legal review.",
+    "**Success isn't guaranteed.** Even if you follow this whole guide, project success or any particular outcome isn't guaranteed. You're responsible for how you use it and for the results.",
+    "This isn't legal, contract, or tax advice. Select **Read the full notice** in the top banner to see the full notice again at any time."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "title": "Want a quick look at a SOW and estimate?",
+   "text": "In the [[builder|17 SOW and estimate builder]], choose a scope template to see line items, an estimate summary, and a SOW draft right away. You can download them as Word and CSV files (with a reference-only watermark)."
+  },
+  {
+   "t": "sec",
+   "id": "basis",
+   "text": "What this guide is based on"
+  },
+  {
+   "t": "stats",
+   "items": [
+    {
+     "value": "~10 years",
+     "label": "Autodesk Vault and Fusion Manage implementation records from one multinational manufacturing customer"
+    },
+    {
+     "value": "1,500+",
+     "label": "Documents analyzed (SOW-style requests, estimates, meeting minutes, design documents, and training materials)"
+    },
+    {
+     "value": "60+",
+     "label": "Work requests with recorded effort (including hours per line item)"
+    },
+    {
+     "value": "0",
+     "label": "Customer names, personal names, contract numbers, or amounts left in the guide"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The source material is internal to Autodesk. This guide keeps **only concepts, structures, effort, durations, and lessons**. All information that could identify the customer and all amounts have been removed. Effort appears only in hours (h) and person-days (1 person-day = 8h). Calculate amounts yourself at your own rates ([[estimate|estimate calculator]])."
+  },
+  {
+   "t": "callout",
+   "kind": "rule",
+   "title": "Read observed data and recommendations separately",
+   "items": [
+    "**Observed**—figures and facts from actual project records.",
+    "**Derived from observed data**—values interpolated from observed data, such as S/M/L ranges.",
+    "**Recommended**—practical partner guidance based on observed successes and failures."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "warn",
+   "title": "Effort figures reflect an enterprise multi-site project",
+   "text": "The observed customer was a large enterprise with dozens of sites. For a mid-sized, single-site customer, most items will be close to the S range, and approval wait times will be shorter. Even so, **overruns in discovery and design (+10%–+213%) recurred regardless of size**, so don't cut contingency."
+  },
+  {
+   "t": "sec",
+   "id": "paths",
+   "text": "Learning paths by role"
+  },
+  {
+   "t": "tiles",
+   "items": [
+    {
+     "tag": "Sales and presales",
+     "title": "Winning deals and defining scope",
+     "items": [
+      "01 Product essentials",
+      "02 Sales and discovery",
+      "03 Scoping and estimating",
+      "04 Project types",
+      "06 Commercial models"
+     ]
+    },
+    {
+     "tag": "Project managers",
+     "title": "Running projects that keep commitments",
+     "items": [
+      "03 Scoping and estimating",
+      "05 Writing the SOW",
+      "07 Risks and safeguards",
+      "08 Delivery method",
+      "09 Team and governance",
+      "13 Roadmap",
+      "17 SOW and estimate builder"
+     ]
+    },
+    {
+     "tag": "Consultants and developers",
+     "title": "Design and build",
+     "items": [
+      "01 Product essentials",
+      "04 Project types",
+      "08 Delivery method",
+      "10 Data and integration",
+      "11 Training design"
+     ]
+    },
+    {
+     "tag": "Support and operations",
+     "title": "After go-live",
+     "items": [
+      "11 Training design",
+      "12 Support and adoption",
+      "13 Roadmap",
+      "15 Checklists"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "If you're new, we recommend reading modules 00–17 in order. Each module takes 25–45 minutes, and you can track your progress with the **Mark this module complete** button at the bottom. Checklist and estimate calculator inputs save automatically in this browser."
+  },
+  {
+   "t": "sec",
+   "id": "big5",
+   "text": "Five things to remember first"
+  },
+  {
+   "t": "steps",
+   "items": [
+    {
+     "title": "Keep the SOW short and the caps clear",
+     "text": "The observed SOWs were 2-page requests. But meetings, workshops, UAT rounds, defect-fix days, and go-live support all carried an \"up to N\" cap.",
+     "meta": "Details: [[sow|05 Writing the SOW]]"
+    },
+    {
+     "title": "Assume discovery and design will overrun",
+     "text": "Build-phase estimates were mostly met or came in under, but current state analysis, future state design, and data definition overran by +10%–+213%.",
+     "meta": "Details: [[estimate|03 Scoping and estimating]]"
+    },
+    {
+     "title": "Write customer responsibilities into the document",
+     "text": "The best effort model is safe only when you state that UAT execution, defect prioritization, data preparation, end-user training, and the customer's own integration testing belong to the customer.",
+     "meta": "Details: [[risk|07 Risks and safeguards]]"
+    },
+    {
+     "title": "Don't build before the To-Be is approved",
+     "text": "The biggest cause of schedule delays was waiting for future state design approval (weeks to months). Agree on approval deadlines and manage changes with scope change requests.",
+     "meta": "Details: [[method|08 Delivery method]]"
+    },
+    {
+     "title": "Treat go-live as a beginning, not the end",
+     "text": "Adoption depended more on sponsorship and change management than on configuration. Design the support model, admin self-sufficiency, and active user measurement from the contract stage.",
+     "meta": "Details: [[support|12 Support and adoption]]"
+    }
+   ]
+  },
+  {
+   "t": "sec",
+   "id": "plan90",
+   "text": "90-day start plan for new partners (recommended)"
+  },
+  {
+   "t": "gantt",
+   "title": "The 90 days before you win your first project",
+   "subtitle": "Build capability, assets, and a sales pipeline in parallel",
+   "cols": [
+    "Weeks 1–2",
+    "Weeks 3–4",
+    "Weeks 5–6",
+    "Weeks 7–8",
+    "Weeks 9–10",
+    "Weeks 11–13"
+   ],
+   "rows": [
+    {
+     "label": "Product learning and demo tenant",
+     "start": 0,
+     "len": 2,
+     "kind": "std",
+     "text": "Learn the standard apps and workflows"
+    },
+    {
+     "label": "Standard demo scenario",
+     "start": 1,
+     "len": 2,
+     "kind": "std",
+     "text": "Closed loop from change to BOM revision"
+    },
+    {
+     "label": "Finalize SOW and estimate templates",
+     "start": 2,
+     "len": 2,
+     "kind": "run",
+     "text": "Includes legal review"
+    },
+    {
+     "label": "Admin certification and training",
+     "start": 0,
+     "len": 4,
+     "kind": "std",
+     "text": "Admin fundamentals course"
+    },
+    {
+     "label": "Select and qualify target customers",
+     "start": 3,
+     "len": 3,
+     "kind": "std",
+     "text": "Use the discovery questions"
+    },
+    {
+     "label": "First discovery workshop",
+     "start": 5,
+     "len": 1,
+     "kind": "gate",
+     "text": "Prepare the proposal"
+    }
+   ],
+   "legend": [
+    {
+     "kind": "std",
+     "text": "Preparation activity"
+    },
+    {
+     "kind": "run",
+     "text": "Required deliverable"
+    },
+    {
+     "kind": "gate",
+     "text": "Gate"
+    }
+   ]
+  },
+  {
+   "t": "checklist",
+   "id": "start-90",
+   "title": "90-day start checklist",
+   "items": [
+    "Get a Fusion Manage demo tenant and learn the standard workspace structure.",
+    "Be able to demo the closed loop of problem report → change request → change order → BOM revision in 15 minutes.",
+    "Add cap (\"up to N\") clauses, customer responsibilities, exclusions, and the scope change procedure to your SOW template.",
+    "Complete your legal team's review of your SOW and contract templates.",
+    "Set your internal rates and cost baselines by role, and build 2–3 standard packages with the estimate calculator.",
+    "Assign the PM, consultant, script developer, and integration roles internally.",
+    "Agree on your first joint-selling target accounts with your Autodesk partner manager."
+   ]
+  },
+  {
+   "t": "sec",
+   "id": "features",
+   "text": "Features of this guide"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Feature",
+    "Where",
+    "Use"
+   ],
+   "rows": [
+    [
+     "Estimate calculator",
+     "03 Scoping and estimating",
+     "Pick line items to calculate effort, duration, and amount (at your rate), then copy to Excel"
+    ],
+    [
+     "Copyable templates",
+     "05, 14",
+     "Copy outlines for SOWs, scope change requests, RAID, RACI, status reports, and more as document drafts"
+    ],
+    [
+     "Checklists",
+     "Most modules, 15",
+     "Track readiness for mobilization, design approval, and go-live, with automatic saving"
+    ],
+    [
+     "Self-check",
+     "End of every module",
+     "Confirm that you understand the key concepts"
+    ],
+    [
+     "Search",
+     "Top left",
+     "Search terms and figures across all modules"
+    ]
+   ]
+  },
+  {
+   "t": "quiz",
+   "items": [
+    {
+     "q": "What must you do before you use this guide's effort figures in a customer estimate?",
+     "options": [
+      "Copy them straight into the estimate",
+      "Validate scope and complexity through customer discovery",
+      "Set every item to the L value"
+     ],
+     "answer": 1,
+     "why": "The figures were observed in an enterprise project. Confirm the customer's size and complexity through discovery, then choose S/M/L and add contingency."
+    },
+    {
+     "q": "In the observed project, which phases overran their estimates most often?",
+     "options": [
+      "Build (configuration)",
+      "Current state analysis, future state design, and data definition",
+      "Close-out report"
+     ],
+     "answer": 1,
+     "why": "The build phase mostly stayed within its estimate, but discovery and design overran by +10%–+213%."
+    },
+    {
+     "q": "How does this guide handle amounts?",
+     "options": [
+      "It provides Autodesk rates for reference",
+      "It provides no amounts and has you calculate with your own rates",
+      "It suggests industry-average rates"
+     ],
+     "answer": 1,
+     "why": "All amount information has been removed. Enter your rate in the estimate calculator to calculate a reference amount."
+    }
+   ]
+  }
+ ]
+}

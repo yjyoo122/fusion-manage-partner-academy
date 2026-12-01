@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "lang": "en",
+    "ackVersion": "1",
+    "file": "fm-partner-academy-en.html",
+    "title": "Fusion Manage partner academy",
+    "product": "Fusion Manage partner academy",
+    "subtitle": "An unofficial reference guide for new implementation and services partners",
+    "soon": "Coming soon",
+    "langs": [
+      {
+        "code": "ko",
+        "label": "한국어",
+        "file": "fm-partner-academy-ko.html"
+      },
+      {
+        "code": "ja",
+        "label": "日本語",
+        "file": "fm-partner-academy-ja.html"
+      },
+      {
+        "code": "en",
+        "label": "English",
+        "file": "fm-partner-academy-en.html"
+      }
+    ],
+    "disclaimer": {
+      "kicker": "Read this before you start",
+      "title": "This guide is *unofficial reference material*",
+      "items": [
+        "**This isn't official Autodesk material.** This guide isn't a training course, methodology, pricing policy, contract standard, or partner program material that Autodesk has reviewed, approved, or endorsed.",
+        "**Don't present, cite, or distribute it as official Autodesk material or as material Autodesk endorses.** Autodesk logos and product names are used for identification only and don't imply sponsorship, endorsement, or approval by Autodesk.",
+        "**Don't use it as is in real work.** The effort, durations, templates, and wording are reference information extracted from the records of one past enterprise project. There's no guarantee of accuracy, completeness, currency, or fit for your situation.",
+        "**For real estimates, SOWs, proposals, contracts, and customer commitments,** use only content that has passed your own review, customer discovery, and legal review.",
+        "**Success isn't guaranteed.** Following everything in this guide doesn't guarantee project success or any particular outcome. You're responsible for how you use this material and for its results.",
+        "**This isn't legal, contract, or tax advice.** Contract-related content is a conceptual explanation only."
+      ],
+      "check": "I understand the above and will use this guide only as unofficial reference material.",
+      "enter": "Agree and start",
+      "close": "Close",
+      "banner": "Unofficial reference · Not official Autodesk material · Validate it yourself and get legal review before real use · No guarantee of success",
+      "bannerLink": "Read the full notice"
+    },
+    "legal": "Unofficial reference material. This isn't official Autodesk material and hasn't been reviewed, approved, or endorsed by Autodesk. This guide is reference information taken from real enterprise Fusion Manage and Vault project records, with all customer names, personal names, contract numbers, and amounts removed so that only patterns and effort remain. It doesn't guarantee the accuracy or suitability of its content or the success of any project. Before you use it in real estimates, SOWs, or contracts, always put it through your own review, customer discovery, and legal review. This isn't legal or contract advice. Autodesk, Fusion, and Vault are registered trademarks or trademarks of Autodesk, Inc., in the USA and/or other countries, and are used here for identification only.",
+    "storageVersion": "1"
+  },
+  "ui": {
+    "search": "Search the guide",
+    "progress": "{n}/{t} modules complete",
+    "totalTime": "Full course about {h} hours {m} minutes · Each module shows its time at the top",
+    "timeLabel": "Time for this module",
+    "module": "Module",
+    "prev": "Previous",
+    "next": "Next",
+    "markDone": "Mark this module complete",
+    "completed": "Completed ✓",
+    "reset": "Reset",
+    "copy": "Copy",
+    "copied": "Copied",
+    "checked": "{n}/{t} done",
+    "activity": "Activity",
+    "quizTitle": "Self-check",
+    "quizScore": "{n}/{t} correct",
+    "quizRetry": "Try again",
+    "quizHint": "Choose an answer to see the explanation. Select Try again to clear your choices and start over.",
+    "results": "{n} results for \"{q}\"",
+    "raciKey": "R = responsible (does the work), A = accountable (final approval, 1 per activity), C = consulted beforehand, I = informed of the outcome",
+    "save": "Save progress",
+    "saved": "Saved · {t}",
+    "autosave": "Module navigation, checks, and estimate inputs save automatically in this browser",
+    "resume": "Last visited: module {n} {title}",
+    "resumeBtn": "Continue learning",
+    "dismiss": "Dismiss",
+    "export": "Export",
+    "import": "Import",
+    "exportHint": "To move to another PC or browser, export your progress file and import it there",
+    "importOk": "Progress imported",
+    "importErr": "Can't read the file",
+    "builderLink": "Go to the SOW and estimate builder",
+    "callout": {
+      "tip": "Tip",
+      "warn": "Caution",
+      "rule": "Principle",
+      "source": "Source",
+      "example": "Example"
+    },
+    "versionLabel": "Version {v} · updated {d}"
+  },
+  "groups": {
+    "start": "Preparation and basics",
+    "sell": "Sales and scoping",
+    "contract": "SOW and contract",
+    "deliver": "Implementation",
+    "run": "Operations and support",
+    "kit": "Toolkit"
+  },
+  "landing": {
+    "title": "Fusion Manage partner academy",
+    "sub": "An unofficial reference guide for new implementation and services partners",
+    "open": "Open the guide (English)",
+    "soon": "Coming soon",
+    "latest": "Latest version",
+    "archive": "Previous versions",
+    "changelog": "Changelog",
+    "repo": "GitHub repository",
+    "how": "Opens directly in your browser. No installation or sign-in needed. Your progress is saved in your own browser."
+  },
+  "cover": {
+    "nav": "Introduction",
+    "kicker": "For implementation and services partners",
+    "title": "Fusion Manage\n*implementation*\nguide for partners",
+    "sub": "Sell, scope, contract, deliver, and support Fusion Manage with one end-to-end reference built from a real enterprise project.",
+    "start": "Start learning →",
+    "builder": "Try the SOW and estimate builder",
+    "scroll": "See the full journey",
+    "stats": [
+      [
+        "18",
+        "Modules"
+      ],
+      [
+        "28",
+        "Effort line items"
+      ],
+      [
+        "20",
+        "Document templates"
+      ],
+      [
+        "8",
+        "Scope templates"
+      ]
+    ],
+    "journeyK": "COURSE MAP",
+    "journeyTitle": "From winning the deal to ongoing support in 5 stages",
+    "phases": [
+      [
+        "Sales and scoping",
+        "Customer qualification, value proposition, and estimates by line item",
+        [
+          "product",
+          "sell",
+          "estimate",
+          "catalog"
+        ]
+      ],
+      [
+        "SOW and contract",
+        "SOWs with caps, commercial models, and risk safeguards",
+        [
+          "sow",
+          "commercial",
+          "risk"
+        ]
+      ],
+      [
+        "Implementation",
+        "Gate management, team, data and integration, and training",
+        [
+          "method",
+          "team",
+          "data",
+          "training"
+        ]
+      ],
+      [
+        "Operations and support",
+        "Support after go-live, adoption, and roadmap",
+        [
+          "support",
+          "roadmap"
+        ]
+      ],
+      [
+        "Toolkit",
+        "Templates, checklists, glossary, and builder",
+        [
+          "templates",
+          "checklists",
+          "glossary",
+          "builder"
+        ]
+      ]
+    ],
+    "toolsK": "TOOLKIT",
+    "toolsTitle": "Ready-to-use tools",
+    "tools": [
+      [
+        "estimate",
+        "Estimate calculator",
+        "Pick line items to calculate effort, duration, and a reference amount"
+      ],
+      [
+        "builder",
+        "SOW and estimate builder",
+        "Export a draft SOW and estimate to Word and CSV from a scope template"
+      ],
+      [
+        "templates",
+        "Document templates",
+        "20 templates, including SOW, current state analysis, UAT, and close-out report"
+      ],
+      [
+        "checklists",
+        "Checklists by phase",
+        "9 checklists from mobilization to renewal prep. Your progress saves automatically"
+      ]
+    ],
+    "first": "New here? Start with \"00 90-day start guide\""
+  }
+}

@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## v7 - 2026-12-01
+
+- English edition (all 18 modules, cover, estimator, SOW/quote builder, landing card and README), Autodesk editorial style; benchmark-table wording fix in module 06 (all languages); hero fact labels no longer break mid-word
+
 ## v6 - 2026-12-01
 
 - Language navigation redesign: one language choice carried from GitHub to the guide (language door cards with cover previews on README and landing page; per-language READMEs; maintainer docs collapsed); single language switch at top of the guide sidebar that keeps your current module; red disclaimer boxes with warning icon on landing page and entry notice

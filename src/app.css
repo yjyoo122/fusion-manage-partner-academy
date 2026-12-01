@@ -411,3 +411,6 @@ html[lang="ja"] .cv-t, html[lang="ja"] .cvj h2, html[lang="ja"] .cvt h2 { word-b
 .gbox .gchk { background: var(--white); border: 2px solid #D34621; }
 .gbox .gchk input { accent-color: #D34621; }
 @media (max-width: 960px) { .gbox { padding-left: 24px; padding-top: 104px; } .gbox .gico { left: 24px; top: 24px; } }
+.hero .facts div span { flex-shrink: 0; margin-right: 16px; }
+.hero .facts div b { text-align: right; }
+html[lang="en"] body { overflow-wrap: break-word; }

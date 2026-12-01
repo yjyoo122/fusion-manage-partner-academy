@@ -1,0 +1,237 @@
+{
+  "id": "product",
+  "num": "01",
+  "group": "start",
+  "title": "Fusion Manage *product essentials* and how to explain them in 15 minutes",
+  "short": "Product essentials",
+  "goal": "Explain to a customer, accurately and in 15 minutes, what Fusion Manage is, which building blocks it uses to create processes, the standard apps and closed loop, how roles split across PDM, PLM, and ERP, and what tenant setup and platform limits involve.",
+  "facts": [["Study time", "35 min"], ["Audience", "Sales, presales, and consultants"], ["Output", "15-minute explanation script"]],
+  "blocks": [
+    { "t": "lead", "text": "Autodesk Fusion Manage is **a cloud PLM where you build processes by configuring, not coding**. To keep your commitments to the customer, sales needs to get the concepts right, and consultants need to know the limits in advance. This module covers what to explain in front of a customer in 15 minutes, along with the design pitfalls you need to know before you estimate." },
+
+    { "t": "sec", "id": "pitch", "text": "One-sentence definition and the 15-minute flow" },
+    { "t": "p", "text": "**Fusion Manage = a SaaS cloud PLM that connects product data and processes through configured workspaces.** You use it in a browser, with nothing to install. Responsibilities are clearly split: the customer owns **data and configuration**, and Autodesk owns **infrastructure, the application (maintenance, bug fixes, and updates), and availability** (observed: the SaaS responsibility model in customer training materials)." },
+    { "t": "callout", "kind": "source", "title": "Public positioning messages (quoted from public Autodesk materials)", "items": [
+      "Designed as SaaS from the start, so zero-downtime updates keep every user on the latest version.",
+      "Instant-on: start right away without building servers, and invite suppliers to the same tenant.",
+      "No CAD plug-ins needed. CAD data comes in through Autodesk Vault.",
+      "No limit on the number of workspaces and no extra charge per workspace. Multi-workspace apps from the app store also install at no extra cost.",
+      "Security certifications (ISO 27001, SOC 2) are stated publicly."
+    ], "text": "When you use these in customer materials, add \"(quoted from public Autodesk materials)\", and check the latest license terms with your Autodesk partner manager." },
+    { "t": "list", "title": "Three sentences that work with customers (observed proposal messages)", "items": [
+      "**\"It doesn't replace PDM. It works with PDM and connects it.\"** PDM is a specialist tool for designers; PLM is a process tool for users across the company.",
+      "**\"PLM is what happens before and after PDM.\"** Requests, approvals, quality, purchasing, and manufacturing preparation are PLM territory.",
+      "**\"It turns document-based processes into digital processes.\"** Workflows replace Excel forms and email approvals."
+    ] },
+    { "t": "steps", "title": "15-minute explanation scenario (recommended)", "items": [
+      { "title": "Definition (2 minutes)", "text": "Give the one-sentence definition and the SaaS responsibility model. First ask about the customer's current tools (Excel forms, email approvals, PDM), then position PLM on top of them.", "meta": "Key message: work with, not replace" },
+      { "title": "Building blocks (3 minutes)", "text": "Explain workspaces, fields, workflows, BOMs, and permissions as blocks. Stress that this is configuration, not development.", "meta": "Basis: \"Core building blocks\" in this module" },
+      { "title": "Standard app map (3 minutes)", "text": "Show the 6 areas—change, product development, portfolio, NPI, quality, and supply chain—on one page, and have the customer pick its priority areas.", "meta": "Basis: \"Standard app map and closed loop\"" },
+      { "title": "Closed-loop demo (4 minutes)", "text": "Demo problem report → change request → change order → Items and BOMs revision in a real tenant. Show the fast track path too.", "meta": "Prep: demo tenant and scenario data" },
+      { "title": "System roles (2 minutes)", "text": "PDM = versions, PLM = revisions, ERP = part numbers. Raise the ERP integration question at this point.", "meta": "Next: [[data|10 Data and integration]]" },
+      { "title": "Next steps (1 minute)", "text": "Propose a discovery workshop. Scope and estimates are covered in other modules.", "meta": "Next: [[sell|02 Sales and discovery]] · [[estimate|03 Scoping and estimating]]" }
+    ] },
+
+    { "t": "sec", "id": "blocks", "text": "Core building blocks" },
+    { "t": "p", "text": "Every Fusion Manage app is built from the same blocks. Once you know the blocks, you can immediately sort customer requirements into **possible with configuration, needs scripting, or needs extension development**—and that sorting is the starting point of your estimate." },
+    { "t": "tiles", "title": "Blocks that hold data", "items": [
+      { "tag": "Workspaces", "title": "3 workspace types", "text": "The container for all data and processes. The type determines how it's used.", "items": [
+        "**Basic (classification and reference)**: reference data such as sites, units, classification codes, and approver lists",
+        "**Workflow-based**: processes with a start and an end, such as change requests, change orders, NCRs, and CAPAs",
+        "**Revision-controlled**: objects with revisions and a lifecycle, such as Items and BOMs and documents"
+      ] },
+      { "tag": "Fields and sections", "title": "Fields and sections", "text": "Field types include auto-number, single- and multi-select picklists, integer and decimal, date, text, check box, image, URL, user, derived, and computed. Sections group fields and apply view and edit permissions by group and locking by workflow state.", "items": [
+        "Put integration-only and script-only fields in hidden sections (observed)",
+        "Finalize field types during design, because changing a field type risks data loss"
+      ] },
+      { "tag": "Tabs", "title": "Grid and BOM tabs", "text": "Handle tables inside a record (grids) and product structure (BOMs).", "items": [
+        "Grid: row-based data such as task lists and approved supplier lists",
+        "BOM: BOM views by department, custom BOM fields, revision pinning, comparison of past, present, and future (pending change), and Where Used"
+      ] },
+      { "tag": "Relationships", "title": "Relationships and managed items", "text": "Links between records create the closed loop.", "items": [
+        "Relationships tab: links between processes, such as problem report ↔ change request",
+        "Managed items (affected items): the items a change order revises. An item can be locked to only one revision record at a time",
+        "Attachments: 512 MB per file, previews for about 75 formats, and a file with the same name becomes a new version (observed)"
+      ] }
+    ] },
+    { "t": "table", "title": "Workflow vs. lifecycle", "head": ["Aspect", "Workflow", "Lifecycle"], "rows": [
+      ["Applies to", "Process records such as change requests, change orders, NCRs, and CAPAs", "Revision-controlled objects such as Items and BOMs and documents"],
+      ["Shape", "Has a start and an end (e.g. draft → review → CCB → complete)", "Cycles (e.g. work in progress → released → revised → obsolete)"],
+      ["Driven by", "Permissions, conditions, validations, and action scripts on each transition", "Release of the change order triggers revision and state changes"],
+      ["Talking point", "\"Every workflow ultimately ends in one revision increment\"", "Revision-controlled workspaces have no workflow of their own (observed)"]
+    ], "note": "Observed case: item release was tied to the change order, so item requirements were put on hold unless change management was built before or together with Items and BOMs. In Fusion Manage, a change request (CR) and change order (CO) correspond to an engineering change request (ECR) and engineering change order (ECO). They aren't the same as a commercial scope change request." },
+    { "t": "tiles", "title": "Blocks for behavior and control", "items": [
+      { "tag": "Scripts", "title": "4 script types", "text": "Written in JavaScript. Most custom behavior comes from here.", "items": [
+        "**Condition**: decides whether to show a transition. 4-second execution limit",
+        "**Validation**: checks input and transition conditions. 9-second execution limit",
+        "**Action**: automatic processing on transition, edit, create, or on demand. 9-second execution limit, 90 seconds for a chain",
+        "**Library**: reusable shared functions"
+      ] },
+      { "tag": "Security", "title": "Roles, groups, and permissions", "text": "The structure is user → group → role → workspace permission. Control levels run from tenant (SSO) → workspace → record → tab → section.", "items": [
+        "At least 2 roles per workspace (read/write and read), plus business admin and admin roles (observed)",
+        "Record access granted by adding a group as an additional owner (observed)",
+        "License types: Participant (mainly viewing)/Professional (full functionality)",
+        "Suppliers can be invited too, with permissions at the workspace, record, tab, section, and field level"
+      ] },
+      { "tag": "Workflows", "title": "Workflow features", "text": "Define processes with states and transitions.", "items": [
+        "At least 1 permission per transition, plus preconditions, validations, actions, Outstanding Work display, and notifications",
+        "Notifications, elapsed-time reminders, escalation, delegation, required comments, and electronic signatures (password re-entry)",
+        "Rolling back doesn't undo script results, so design a separate admin-only reset transition"
+      ] }
+    ] },
+    { "t": "tiles", "title": "Blocks for reporting and extension", "items": [
+      { "tag": "Reporting", "title": "Reports and dashboards", "text": "The default tenant has about 49 predefined reports (observed).", "items": [
+        "Report builder: up to 5 grouping levels, sorting on up to 4 columns, aggregation, filters, and charts",
+        "Pin results to a dashboard or call them through the API",
+        "Workspace views, filters, and My Outstanding Work also serve as reporting screens"
+      ] },
+      { "tag": "API", "title": "REST API and webhooks", "text": "The standard path for integration.", "items": [
+        "Centered on REST API v3. 2-legged OAuth (register an APS app and allow its client ID in the tenant) and user impersonation",
+        "Webhooks: subscribe to events such as create and transition, and let middleware retrieve the record details",
+        "An integration-only user needs a Professional license and stays unusable in the API until it signs in once (observed)"
+      ] },
+      { "tag": "Extensions", "title": "Extensions and web apps", "text": "Build screens that configuration can't deliver as extensions.", "items": [
+        "App store: install additional multi-workspace apps",
+        "UI extensions and custom web apps (e.g. an eBOM → mBOM editor): pass workspace and record IDs through a computed-field link and open in a new tab",
+        "Custom code isn't covered by vendor support, so agree on source code licensing, hosting, security review, and support ownership before the contract ([[risk|07 Risks and safeguards]])"
+      ] }
+    ] },
+
+    { "t": "sec", "id": "apps", "text": "Standard app map and closed loop" },
+    { "t": "p", "text": "A standard tenant comes with workspaces preconfigured for each area. Map the customer's requirements onto this map first and **build only what's missing**—that helps both the estimate and the schedule." },
+    { "t": "table", "title": "Standard tenant workspace map", "head": ["Area", "Typical workspaces", "Talking point"], "rows": [
+      ["Change management", "Change Requests, Problem Reports, Change Orders, Change Tasks, Change Approval Templates, Approval List, Quick Releases", "Separate the \"why\" of a change (CR approval) from the \"how\" (CO execution)"],
+      ["Product development", "Items and BOMs, Vault Items and BOMs, Documents, Document Change Order, Manufacturer P/N", "Revision-controlled objects. The change order drives release"],
+      ["Portfolio", "Products, Product Lines, Product Categories, Portfolios", "Product, line, and portfolio hierarchy with lifecycle milestones"],
+      ["NPI", "Projects, Project Templates, Project Phases, Project Tasks, Checklists, Checklist Templates, Design Reviews, Design Review Tasks, Teams, People", "Run phase-gate projects such as APQP from templates"],
+      ["Quality", "Non-Conformances, CAPA, Quality Inspections, Quality Inspection Plans, Claims, Audits, RMA", "Improvement loop from inspection → NCR → CAPA → audit"],
+      ["Supply chain", "Suppliers (linked to audits, supplier packages, and manufacturer P/N)", "Invite suppliers to the tenant to update regulatory information and take part in quotes"]
+    ], "note": "Based on the existing standard tenant configuration (observed). Names and configuration can differ by tenant version, so check them in your demo tenant. Add 8D, FMEA, calibration management, 5S audits, and similar functions as template library apps." },
+    { "t": "flow", "title": "Typical closed loop: from problem to revision", "items": [
+      { "title": "Problem report", "text": "Register problems found in the field, by customers, or in design" },
+      { "title": "Change request (CR)", "text": "Impact analysis and CCB approval. Minor changes take the fast track" },
+      { "title": "Change order (CO)", "text": "Task assignment, review of results, and release", "hi": true },
+      { "title": "Items and BOMs revision", "text": "Revision increment and lifecycle change, passed on to ERP" }
+    ] },
+    { "t": "table", "title": "Three closed-loop chains", "head": ["Starting point", "Chain", "Demo point"], "rows": [
+      ["Problem report", "Problem Report → CR → CO → Items and BOMs revision", "The next record is created and linked automatically, and information carries forward"],
+      ["Nonconformance (NC)", "NC → CAPA → CR → CO", "How a quality problem closes through an engineering change"],
+      ["Return (RMA)", "RMA → CAPA → CR → CO", "How a customer return leads to corrective action and a change"]
+    ] },
+    { "t": "callout", "kind": "tip", "title": "Show the fast track path too", "text": "Most customer SOPs have fast track rules for changes such as typo or number fixes with no physical change, or ERP updates with no cost impact. Demoing a path that skips the CCB eases the concern that the system will add more steps. In the observed design, validations blocked the fast track for customer-specific products (PPAP, copy exact) and for changes that needed external approval." },
+
+    { "t": "sec", "id": "sor", "text": "System roles and Vault integration" },
+    { "t": "p", "text": "The most common misunderstanding when you explain PLM is that it means replacing PDM. First agree on what each of the three systems is the system of record for." },
+    { "t": "table", "title": "System of record split", "head": ["System", "What it owns", "Example", "How to say it"], "rows": [
+      ["PDM", "**Versions**: design iterations and CAD files", "Vault", "Designers create versions every day, and only the approved ones become revisions"],
+      ["PLM", "**Revisions**: approved changes, lifecycle, and company-wide processes", "Fusion Manage", "Change, quality, and NPI all converge on one revision increment"],
+      ["ERP", "**Part numbers**: the key across items, plus purchasing, production, and cost", "SAP, Oracle, and other ERPs", "The part numbering scheme and ERP fields determine the item and BOM model"]
+    ] },
+    { "t": "callout", "kind": "warn", "title": "Raise ERP integration in the first meeting", "text": "Customers tend to underestimate ERP integration as something for later. But because ERP owns part numbers, ERP fields, units, and BOM rules determine the PLM item and BOM model. In the observed case, work that depended on integration finished 8–12 months later than planned. For details, see [[data|10 Data and integration]]." },
+    { "t": "tiles", "title": "3 use cases for Vault–Fusion Manage integration", "items": [
+      { "tag": "Use case 1", "title": "NPI starts in Fusion Manage", "text": "When it's ready, Fusion Manage sends the structure, part number prefix, and template information to Vault. Design iterates in Vault, and the structure and neutral viewer files come back and are added to the product BOM as the eBOM.", "items": ["Fusion Manage controls the whole development process"] },
+      { "tag": "Use case 2", "title": "Publish the Vault BOM to Fusion Manage", "text": "Send the data \"DNA\"—part number, revision, version, description, structure, and related files—to Fusion Manage. Lifecycle control stays in Vault.", "items": ["The starting point that shows value fastest"] },
+      { "tag": "Use case 3", "title": "Closed-loop change from the shop floor to management", "text": "Problem → quality → ECO. Fusion Manage changes the lifecycle state in Vault and releases the file locks. The work happens in Vault, and final approval comes back to Fusion Manage.", "items": ["The most mature stage. Recommended last"] }
+    ] },
+    { "t": "list", "title": "Design questions to agree on before integration", "items": [
+      "How do roles and groups map between the systems?",
+      "Which system masters which attributes (ERP, PDM, and PLM ownership)?",
+      "Do you publish from one PDM vault or from several?",
+      "Is the ECO done in PDM or in PLM (PLM recommended)?",
+      "Who assigns part numbers, and when?",
+      "Which PDM-only functions, such as document management, move to PLM?"
+    ] },
+    { "t": "p", "text": "Integration methods, phased adoption paths, and effort are covered in [[data|10 Data and integration]]." },
+
+    { "t": "sec", "id": "tenant", "text": "Tenant setup" },
+    { "t": "p", "text": "As SaaS, there's nothing to install, but a few early decisions can't be reversed. Add the steps below to your SOW as mobilization items. Estimate baselines: sandbox tenant setup 24/40/60h, production tenant cutover 46/80/156h." },
+    { "t": "steps", "title": "Tenant stand-up sequence", "items": [
+      { "title": "Choose the data center region", "text": "Choose a region that meets data residency laws. In the observed case, the hosting region had to be moved so testing could use real data. Put the production tenant in the same region as the development tenant.", "meta": "Decision: customer IT and legal" },
+      { "title": "Confirm the tenant name", "text": "Once it's set, the tenant name can't be changed. Get the customer's naming convention before mobilization.", "meta": "Decision: customer admin" },
+      { "title": "Conditioning", "text": "Clean up the apps in the standard tenant that you won't use, and add the app store apps you need. Don't delete unused entities; hide them with an [UNUSED] prefix.", "meta": "Output: workspace list" },
+      { "title": "Branding and access", "text": "Set up the customer logo, SSO, and the initial admins and groups. Prepare the integration user and the APS app client ID at this point too.", "meta": "Observed: sandbox setup 40h" },
+      { "title": "Build in the sandbox or development tenant", "text": "Mark entities that haven't passed UAT with a [DEV] prefix and make them visible only to the development group. Remove the prefixes just before go-live.", "meta": "Rule: naming conventions from day 1" },
+      { "title": "Clone development to production", "text": "Autodesk operations creates the first production tenant by cloning the development tenant. Then run smoke tests, finalize groups and roles, purge test records, and migrate in-flight records.", "meta": "Observed: production cutover package about 5 weeks" },
+      { "title": "Move later changes app by app", "text": "Once the production tenant exists, there's no internal migration tool, so you rebuild manually, app by app, from documentation. Use the workspace comparison tool to check differences between development and production.", "meta": "Observed: about 2 days per migration, outside business hours with restricted access" }
+    ] },
+    { "t": "callout", "kind": "rule", "title": "Tenant operating rules (observed → recommended)", "items": [
+      "Block consultant access to the production tenant from day 1. Changes flow from development → change tracking workspace → customer change review → applied by the customer admin.",
+      "Turn off calls to external systems in development and preview tenants.",
+      "Realign the development tenant with production every quarter or every half year.",
+      "Additional sandboxes aren't part of the standard setup, so state them at the contract stage if you need them.",
+      "Always retest in production. In some cases, functions that passed in development failed in production.",
+      "Don't schedule go-live right before a weekend."
+    ] },
+    { "t": "p", "text": "For the detailed steps of the production cutover package, see [[method|08 Delivery method]]." },
+
+    { "t": "sec", "id": "limits", "text": "Platform limits encountered in the project" },
+    { "t": "p", "text": "The limits below actually added schedule or effort in the observed project. The product keeps improving, so recheck them in the current version before you estimate—but start your design **assuming the limits exist**." },
+    { "t": "stats", "items": [
+      { "value": "4s/9s", "label": "Execution limit for condition scripts/validation and action scripts (90s for a chain)" },
+      { "value": "~1,000", "label": "Recommended cap per batch for bulk creates and updates (observed)" },
+      { "value": "1", "label": "Workspaces covered by one standard report (no cross-workspace reporting)" },
+      { "value": "512 MB", "label": "Maximum size per attachment (observed)" }
+    ] },
+    { "t": "table", "title": "Design pitfalls and responses", "head": ["Limit (observed)", "Impact", "Response (recommended)"], "rows": [
+      ["Permissions can't prevent grid row deletion (add, edit, and delete permissions come as one set)", "Users can delete required template tasks", "A cancel state with a required reason, restore by coordinators only, a restore-from-template function, and training. Manage tasks with templates instead of hardcoding them"],
+      ["Renaming workflow states", "Scripts that reference states by name break (in one case, the sequential task function stopped)", "Reference states by ID in scripts. For rename requests, add script review time to the estimate"],
+      ["Items the standard import tool can't load", "Can't load relationships, links, multi-select picklists, BOM fields, duplicate BOM rows, attachments, images, grids, workflow states, minor revisions, or historical created dates and creators", "Use a REST-based delta sync tool for bulk and repeated loads. Plan workflow correction work after the import"],
+      ["Reporting limits", "No cross-workspace reporting, no tracking of time spent in each state, and reports called through the API fail if they have edit-at-runtime filters", "Use scripts to accumulate per-state timestamp fields or a JSON history field on each transition; incremental extract → customer BI (such as Power BI)"],
+      ["Bulk processing volume", "Creating or editing many records at once risks tenant load and mass data corruption", "Batches of about 1,000 records, with safety caps such as maxCreates/maxUpdates"],
+      ["Script execution time", "Timeouts on change orders with many managed items and tasks, and failures in large recursive validations", "Choose a multi-site change pattern (separate CR/CO per site), and move heavy validation to a proxy or middleware"],
+      ["Interaction between imports and scripts", "Depending on the path, scripts may not run and validation is bypassed, or updates rerun scripts and corrupt data", "Back up by exporting before bulk changes, and test on a copy first"],
+      ["Duplicate control is per workspace", "No uniqueness checks across workspaces, and values changed by scripts bypass validation", "Design separate workspaces for code schemes where uniqueness matters (observed: classification codes split into 2 workspaces)"],
+      ["Workflow rollback", "Script results don't roll back, so records are left in an abnormal state", "Instead of rollback, use a hidden, admin-only reset transition"],
+      ["Configuration changes apply immediately", "Workflow edits apply to existing records immediately, field type changes lose data, and changing single-select to multi-select ripples through every script", "Route changes in production through change review, and validate them in development first"]
+    ], "note": "Source: issue logs and design documents from the observed project. Some limits may have improved in later product updates." },
+    { "t": "details", "items": [
+      { "title": "Other observed behavior and cautions", "blocks": [
+        { "t": "list", "items": [
+          "Auto-number fields can't change type and don't guarantee strict sequential numbering.",
+          "The way alphabetic revisions roll over to two letters (such as AA) may not match the revision rules of an existing ERP. Check ERP constraints during discovery.",
+          "Grid tabs don't support derived fields or image fields. Don't put derived fields in non-editable sections.",
+          "There was no standard function to prevent adding an item that's already on an open change order to another change. The lock applies at revision time.",
+          "Many condition scripts slow down the Outstanding Work list. Use precondition scripts first.",
+          "Workflow history records the transition name, not the state name. Keep this in mind when you design reports.",
+          "The print view is HTML-based, so reproducing a paper form exactly takes more time.",
+          "In one case, searching for a part number containing a slash (/) failed (fixed later).",
+          "Vault integration depends on the Vault version. At the time observed, the standard connector required a Vault 2026 or later server, and part numbers had to be identical on both sides and no longer than 25 characters."
+        ] }
+      ] }
+    ] },
+    { "t": "callout", "kind": "warn", "title": "Don't hide the limits—build them into the estimate", "text": "In the observed project, scripts and web apps that worked around platform limits became the critical path of the schedule (for example, repeated rework on a custom mBOM editor and waiting for a source code license). During discovery, sort requirements that hit limits into configuration, scripting, or extension development, and estimate extension development as a separate line item ([[estimate|03 Scoping and estimating]])." },
+
+    { "t": "sec", "id": "ootb", "text": "The OOTB-first principle" },
+    { "t": "p", "text": "The basic principle of a Fusion Manage project is to use the standard configuration (OOTB) first and **change only the differences**. In the observed case, another customer that customized its quality workflows from scratch stalled and eventually went back to OOTB. That's why, before quality management mobilization, the team first shared an OOTB demo and guidelines on what's OK to change and what to leave alone." },
+    { "t": "table", "title": "What you can change and what you shouldn't", "head": ["Area", "OK to change", "Don't change (recommended)"], "rows": [
+      ["Workflows", "State and transition names, notifications, escalation, delegation, and adding states and transitions", "Deleting states and transitions, lock positions, core logic, automatic record creation, and links between workspaces"],
+      ["Forms (fields and sections)", "Field order, section names and order, display names, and picklist values", "Deleting fields and changing data types"],
+      ["Tasks", "Task templates classified by function, and automatic creation from templates", "Hardcoding tasks inside records or scripts"],
+      ["Data", "Archiving, and hiding with [UNUSED]", "Deleting (breaks history and references)"]
+    ], "note": "Renaming states is OK to change, but if scripts reference names instead of IDs, the estimated time grows." },
+    { "t": "list", "title": "Set naming conventions on day 1 (observed → recommended)", "items": [
+      "**[DEV]**: entities that haven't passed UAT. Remove just before go-live",
+      "**[UNUSED]**: unused standard or retired entities. Hidden from everyone except admins",
+      "Name roles in a hierarchy: [R] read, [C] create, [E] edit, [D] delete, [Import], [Business Admin], [Integration]",
+      "Apply the same convention to workspaces, picklists, reports, scripts, and approval lists. In the observed case, inconsistent approval list names made customer maintenance difficult",
+      "Match tab names to workspace names"
+    ] },
+    { "t": "p", "text": "At the start of the future state (To-Be) design document, state the principle of **\"standard configuration + describe only the differences\"**, and write functions as capabilities (what someone can do), not as role names. For the design document structure, see [[method|08 Delivery method]]; for scope wording, see [[sow|05 Writing the SOW]]." },
+    { "t": "checklist", "id": "product-15min", "title": "15-minute explanation prep checklist", "items": [
+      "Be able to give the one-sentence definition of Fusion Manage and the SaaS responsibility model.",
+      "Mark public positioning statements with \"(quoted from public Autodesk materials)\".",
+      "Be able to explain the 3 workspace types and the difference between workflow and lifecycle with examples.",
+      "Be able to demo the problem report → CR → CO → revision closed loop and the fast track path in a demo tenant.",
+      "Explain PDM = versions, PLM = revisions, ERP = part numbers, and prepare your ERP integration questions.",
+      "Add the tenant region, name, conditioning, and branding decisions to the mobilization checklist.",
+      "Be able to explain 5 key platform limits and how to respond to them.",
+      "Share with your team the criteria for sorting customer requirements into configuration, scripting, or extension development."
+    ] },
+    { "t": "quiz", "items": [
+      { "q": "What drives the release and revision of a revision-controlled workspace such as Items and BOMs?", "options": ["The item's own workflow", "The change order (CO) workflow", "A nightly ERP batch job"], "answer": 1, "why": "In the observed design, revision-controlled workspaces had no workflow of their own, and release of the change order triggered revision and lifecycle changes. That's why you need to build change management before or together with Items and BOMs." },
+      { "q": "Which split of system roles is correct?", "options": ["PDM = revisions, PLM = versions, ERP = part numbers", "PDM = versions, PLM = revisions, ERP = part numbers", "PDM = part numbers, PLM = revisions, ERP = versions"], "answer": 1, "why": "PDM owns the versions of design iterations, PLM owns approved revisions and processes, and ERP owns part numbers, the key across items. That's why you need to address ERP integration early." },
+      { "q": "The customer asks you to stop users from deleting required task rows in a grid. What's the best response?", "options": ["Turn off only the grid row delete permission", "Design with a cancel state, a restore function, and training, and manage tasks with templates", "Hardcode all tasks in scripts instead of using a grid"], "answer": 1, "why": "Grid add, edit, and delete permissions come as one set, so you can't block row deletion alone. Respond with a cancel state, coordinator restore, a restore-from-template function, and training." },
+      { "q": "In tenant stand-up, what must you confirm before mobilization because it can't be changed later?", "options": ["Branding logo", "Tenant name", "Report list"], "answer": 1, "why": "The tenant name can't be changed once it's set. Decide the data center region at the start as well, with data residency laws in mind." }
+    ] }
+  ]
+}

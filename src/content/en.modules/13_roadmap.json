@@ -1,0 +1,169 @@
+{
+  "id": "roadmap",
+  "num": "13",
+  "group": "run",
+  "title": "How to build a one-page *program roadmap* from implementation to maintenance",
+  "short": "Roadmap",
+  "goal": "When you finish this module, you can draw the sequence of an Autodesk Fusion Manage program, from sales to renewal, on one page, attach exit criteria, value checks, and customer resource requests to each phase, and explain it to the customer.",
+  "facts": [["Study time", "35 min"], ["Audience", "PMs, sales, and presales"], ["Deliverables", "One-page roadmap for the customer"]],
+  "blocks": [
+    { "t": "lead", "text": "A roadmap isn't a table of dates—it's **a commitment to a sequence**. In the observed projects, the first go-live held when the data model was fixed first and an engineering change pilot that could run without integration was the first win. This module shows that sequence in two forms: a **recommended plan for midsize customers** and an **observed enterprise case**." },
+
+    { "t": "sec", "id": "master", "text": "Master roadmap: recommended plan for midsize customers" },
+    { "t": "p", "text": "The roadmap below is a **recommendation (derived from observed data)** for a midsize customer with one or a few sites. The first go-live target is **about 6–9 months after the SOW is signed**. It's shorter than the observed enterprise case (13–14 months) because there are fewer sites, approval steps, and integration dependencies. When you explain this difference to the customer, always show it together with the second Gantt chart below (observed)." },
+    { "t": "gantt", "title": "24-month roadmap for a midsize customer (recommended)", "subtitle": "1 column = 1 quarter (3 months). Q1 is the quarter in which discovery starts. Integration stays off the critical path for the first go-live", "cols": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8"], "rows": [
+      { "label": "Sales and discovery", "start": 0, "len": 1, "kind": "std", "text": "Qualification, workshops, and SOW" },
+      { "label": "Foundation: mobilization, As-Is, and To-Be design", "start": 0, "len": 2, "kind": "std", "text": "Data model and sandbox tenant" },
+      { "label": "Gate: To-Be approval", "start": 1, "len": 1, "kind": "gate", "text": "M3–4, approval deadline agreed" },
+      { "label": "Foundation: Items and BOMs + engineering change pilot (no integration)", "start": 1, "len": 2, "kind": "std", "text": "Configuration, internal testing, and UAT" },
+      { "label": "Gate: UAT complete", "start": 2, "len": 1, "kind": "gate", "text": "M6–8, customer sign-off" },
+      { "label": "Gate: first go-live", "start": 2, "len": 1, "kind": "gate", "text": "M7–9 go-live" },
+      { "label": "Hypercare and stabilization", "start": 3, "len": 1, "kind": "run", "text": "Handover to the customer admin" },
+      { "label": "Integration: ERP and Autodesk Vault", "start": 2, "len": 3, "kind": "std", "text": "Follow-on release, separate scope" },
+      { "label": "Site expansion waves", "start": 4, "len": 3, "kind": "std", "text": "Quarterly waves" },
+      { "label": "Additional capabilities: quality, supplier, PPM, and assets", "start": 4, "len": 4, "kind": "opt", "text": "Start from Phase 0 after the sponsor is confirmed" },
+      { "label": "AMS operations and quarterly QBRs", "start": 3, "len": 5, "kind": "run", "text": "CCB, release regression testing, and QBRs" },
+      { "label": "Renewal and expansion prep", "start": 4, "len": 4, "kind": "std", "text": "Start about 10 months before expiry" }
+    ], "legend": [{ "kind": "std", "text": "Phase activity" }, { "kind": "run", "text": "Operations and ongoing activity" }, { "kind": "gate", "text": "Gate (written approval)" }, { "kind": "opt", "text": "Optional or expansion" }], "note": "Recommendation (derived from observed data). Assumes a 24-month contract term. Calendar duration can stretch up to ×1.5 depending on customer approvals and tester availability, so present it separately from effort ([[estimate|03 Scoping and estimating]])." },
+    { "t": "table", "title": "Summary by phase (recommended)", "head": ["Phase", "Key activities", "Exit criteria", "Related modules"], "rows": [
+      ["Sales and discovery", "Qualification, discovery workshops, baseline data collection, and the estimate and SOW", "SOW signed, and sponsor and customer PM named", "[[sell|02]], [[estimate|03]], [[sow|05]]"],
+      ["Foundation", "Mobilization, current state (As-Is), future state (To-Be), Master Attribute List, and sandbox tenant", "Written To-Be approval (with the version stated)", "[[method|08]], [[data|10]]"],
+      ["Pilot build and UAT", "Basic Items and BOMs configuration, engineering change (ECR/ECO) configuration without integration, internal testing, and 1–2 rounds of UAT", "UAT signed off, and go/no-go passed", "[[catalog|04]], [[method|08]]"],
+      ["Go-live and hypercare", "Switch to the production tenant, cutover, and hypercare", "Hypercare exit criteria met, and handover to the customer admin", "[[support|12]], [[checklists|15]]"],
+      ["Integration", "ERP and Vault integration definition and support, SIT, and UAT", "Integration UAT signed off, and error handling owner confirmed", "[[data|10]]"],
+      ["Expansion", "Site waves and Phase 0 of additional capabilities", "Go-live for each wave, and sponsor confirmed", "[[catalog|04]], [[training|11]]"],
+      ["Operations and renewal", "AMS, CCB, quarterly QBRs, annual health check, and renewal", "MAU and value validated, and renewal signed", "[[support|12]], [[commercial|06]]"]
+    ] },
+
+    { "t": "sec", "id": "observed", "text": "Observed enterprise case: how long it really took" },
+    { "t": "p", "text": "The following is an **observed record** from a multinational manufacturing customer with dozens of sites. Don't mix it with the recommendation. Use it as evidence when the customer asks “Why does it take so long?” or “Why do integration later?”" },
+    { "t": "stats", "items": [
+      { "value": "13–14 months", "label": "As-Is analysis workshop → engineering change pilot live at 2 sites (no integration)" },
+      { "value": "~25 months", "label": "To the close of Items and BOMs phase 1 (pilot site changes, integration-dependent)" },
+      { "value": "8–12 months", "label": "Delay in integration-dependent work (the plan assumed about 10 weeks)" },
+      { "value": "~48 sites", "label": "Expansion waves planned over 9 quarters after the pilot" }
+    ] },
+    { "t": "gantt", "title": "Observed enterprise timeline", "subtitle": "Month 0 = start of the As-Is analysis workshop. Monthly records converted to quarters", "cols": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9", "Q10", "Q11", "Q12", "Q13", "Q14"], "rows": [
+      { "label": "Discovery and assessment", "start": 0, "len": 1, "kind": "std", "text": "Large workshop, workstreams agreed within about 6 weeks" },
+      { "label": "Engineering change: As-Is → To-Be → build", "start": 0, "len": 3, "kind": "std", "text": "Pilot scope without integration" },
+      { "label": "Gate: UAT complete (18/18 scripts)", "start": 3, "len": 1, "kind": "gate", "text": "~M10" },
+      { "label": "Switch to the production tenant", "start": 3, "len": 1, "kind": "run", "text": "~M11, about 5 weeks" },
+      { "label": "Gate: pilot go-live (2 sites)", "start": 4, "len": 1, "kind": "gate", "text": "~M13–14" },
+      { "label": "Gate: Items and BOMs To-Be approval", "start": 3, "len": 1, "kind": "gate", "text": "~M12, about 3 months late" },
+      { "label": "ERP and Vault integration (customer middleware team)", "start": 1, "len": 7, "kind": "opt", "text": "Planned at about 10 weeks → 8–12 months late" },
+      { "label": "Items and BOMs build and wait for integration", "start": 4, "len": 5, "kind": "std", "text": "Go-live more than 10 months late" },
+      { "label": "Gate: Items and BOMs phase 1 close", "start": 8, "len": 1, "kind": "gate", "text": "~M25" },
+      { "label": "Site expansion waves", "start": 5, "len": 9, "kind": "run", "text": "2/4/8/3/10/8/7/2/4 sites per quarter (planned)" }
+    ], "legend": [{ "kind": "std", "text": "Phase activity" }, { "kind": "run", "text": "Operations and expansion" }, { "kind": "gate", "text": "Gate" }, { "kind": "opt", "text": "External dependency (customer IT)" }], "note": "Observed case. The Items and BOMs bars are approximations that place months counted from that workstream's start on the same axis. Site waves are as planned, and one region was postponed by about 2 quarters because of a competing ERP project. Additional capabilities (supplier Phase 0, assets, and PPM) started in parallel, and some apps without a sponsor were stopped after configuration." },
+    { "t": "table", "title": "Comparing the two roadmaps", "head": ["Item", "Midsize customer recommendation", "Enterprise observed"], "rows": [
+      ["First go-live timing", "6–9 months after SOW signature (recommended)", "13–14 months after As-Is analysis started"],
+      ["First go-live scope", "Basic Items and BOMs + engineering change (no integration)", "Engineering change and deviations (no integration), with Items and BOMs in a temporary workspace"],
+      ["Integration", "Separate release after the first go-live", "Built by the customer middleware team, 8–12 months late"],
+      ["UAT", "1–2 rounds, with caps on rounds and defect fix days", "10–25 weeks late on every major project, and expansion phase UAT took about 7 weeks against a planned 2–3 weeks"],
+      ["Items and BOMs", "Basic scope included in the first go-live", "About 12 months to design approval, and about 25 months to phase 1 close"],
+      ["Site expansion", "1–3 sites per quarterly wave (recommended)", "About 48 sites, planned over 9 quarters"]
+    ], "note": "Even single-capability projects (about 80–330h) took 10–17 months when customer testers, the ERP team, and data owners were part-time (observed). Even when effort is small, customer availability sets the calendar." },
+
+    { "t": "sec", "id": "sequence", "text": "The logic of sequence: what comes first" },
+    { "t": "steps", "items": [
+      { "title": "Fix the data model first", "text": "The Master Attribute List and the field ownership (ERP, PDM, and PLM) matrix determine item layout, data loads, integration mapping, and access permissions. Observed: the data field matrix was estimated at 32h and took 68h. Even so, if it's late, every later phase reopens.", "meta": "Effort: 32–100h · Details: [[data|10 Data and integration]]" },
+      { "title": "Document architecture decisions", "text": "Recommend in writing whether to “use items in Vault,” who creates item numbers, and which integration path to use, and record the customer's choice. Principle: PDM owns versions, PLM owns revisions, and ERP owns part numbers.", "meta": "Timing: before To-Be approval · Owner: lead consultant" },
+      { "title": "Make an engineering change pilot without integration the first win", "text": "Observed: the only capabilities that could go live without integration were engineering change (ECR/ECO) and deviations, and they went live first at 2 sites. The revision-controlled item workspace has no workflow of its own and is released through change orders, so build engineering change together with or before Items and BOMs.", "meta": "Details: [[catalog|04 Project types]]" },
+      { "title": "Keep integration off the critical path of the first go-live", "text": "Observed: the plan made in month 4 after mobilization assumed about 10 weeks for Vault and ERP integration, but the customer middleware team was still learning the API, and integration-dependent work ran 8–12 months late. Do the first go-live with manual or read-only data loads, and plan integration as a follow-on release.", "meta": "Details: [[risk|07 Risks and safeguards]]" },
+      { "title": "Go live read-only, then switch branch by branch", "text": "In a master/branch model, load read-only data for each site first. When integration is ready, switch that site to integration-fed records and edit permissions. Sites don't stall even if integration is late.", "meta": "Observed pattern · recommended" },
+      { "title": "Use a dependency map to start with prerequisite pieces", "text": "Observed: supplier Phase 0 and the asset work cell blocked the Items and BOMs go-live. Draw cross-workstream dependencies on one page, and add a “waiting/alignment” line for each dependent item.", "meta": "Tools: RAID log and dependency map ([[templates|14 Templates]])" },
+      { "title": "Don't start capabilities without a sponsor", "text": "Observed: supplier, asset, PPM, and NPI apps were configured and then stopped because they had no sponsor and no target users. Write the sponsor into the workstream one-pager as a prerequisite, and shrink to an MVP (Phase 0) if business participation is weak.", "meta": "Gate: sponsor sign-off" }
+    ] },
+    { "t": "callout", "kind": "warn", "title": "Don't make integration a condition of the first go-live", "text": "Integration schedules follow the customer's IT schedule (API learning, ticket handling, change freezes, and ERP year-end close). All observed integration-dependent work ran 8–12 months late. Set the first go-live scope to deliver value without integration, and manage integration as a separate release with a separate SOW or a scope change request." },
+    { "t": "table", "title": "Observed durations by integration approach", "head": ["Approach", "Time to go-live", "Project duration", "Roadmap placement (recommended)"], "rows": [
+      ["Dedicated Vault–Fusion Manage connector", "5–15 days", "1–5 months", "Release right after the first go-live"],
+      ["Built directly on a general-purpose iPaaS or middleware", "35–82 days", "About 1 year", "Separate track, off the critical path"],
+      ["Built by the customer middleware team + partner support", "Depends on the customer IT schedule", "Observed: 8–12 months late", "Partner handles definition and advisory (9–14 days per system)"]
+    ], "note": "Observed data. For partner-supported integration effort, use the ERP integration item (120–264h) in [[estimate|03 Scoping and estimating]]." },
+
+    { "t": "sec", "id": "dca", "text": "Define → Construct → Adopt: exit criteria by phase" },
+    { "t": "p", "text": "Show the customer three big phases and their **exit criteria** before the detailed steps. Dates may change, but exit criteria shouldn't." },
+    { "t": "flow", "items": [
+      { "title": "Define", "text": "Agree on business value, build the roadmap and high-level plan, and confirm success metrics" },
+      { "title": "Construct", "text": "Complete design, build, and testing, complete data migration, capture baseline metrics, and build the adoption plan", "hi": true },
+      { "title": "Adopt", "text": "Train all users, provide ongoing mentoring in operation, and prove value with metrics" }
+    ] },
+    { "t": "table", "title": "Gate deliverables and value checks by phase", "head": ["Phase", "Exit criteria", "Gate deliverables", "Value check"], "rows": [
+      ["Define", "Business value agreed, success metrics defined, and high-level plan approved", "Discovery report, SOW, and written approval of the current state (As-Is) and future state (To-Be)", "Confirm goals and outcomes → define metric baselines"],
+      ["Construct", "Design, build, and testing complete, data migration complete, baseline metrics captured, and adoption plan built", "Configuration design document, UAT sign-off, go-live plan, and go/no-go record", "Agree on pilot value metrics"],
+      ["Adopt", "All users trained, operation + mentoring, and value proven with metrics", "Hypercare close, close-out report, and success plan", "Validate actuals → next-phase business case"]
+    ], "note": "Observed value management flow: plan in the sales stage → confirm goals at mobilization → define baselines at value alignment → validate actuals at delivery and close-out → report delivered value in the growth stage." },
+
+    { "t": "sec", "id": "present", "text": "How to present the roadmap to the customer" },
+    { "t": "list", "title": "Rules for a one-page roadmap (recommended)", "items": [
+      "**Keep it to one page.** Rows are phases, columns are quarters, and gates get a prominent marker. Move the detailed WBS to an appendix.",
+      "**Write 2–3 exit criteria for each phase.** Criteria come before dates. Without criteria, a phase never ends.",
+      "**Mark the value check points.** Mobilization (confirm goals), To-Be (baseline), close-out (actuals), and quarterly QBRs (cumulative value).",
+      "**List customer resource requests by phase.** A plan without the customer's effort estimate was the first thing the steering committee questioned (observed).",
+      "**Separate effort from calendar duration.** Present the calendar with customer availability assumptions, and use a default ×1.5 factor.",
+      "**Keep the target date history.** In every status report, show date changes as “A → B → C,” and keep only one backup date. A schedule that slips quietly loses trust (observed).",
+      "**Draw implementation and adoption separately.** The observed proposal pattern was “a 6-month implementation plan including contingency + a 3-year adoption plan.”"
+    ] },
+    { "t": "table", "title": "Customer resource requests by phase (recommended)", "head": ["Phase", "Who to request from the customer", "Participation level", "When they were missing (observed)"], "rows": [
+      ["Discovery", "Executive sponsor and representatives from engineering, manufacturing, quality, and purchasing", "3-hour workshops, and for large customers, one workshop with 40–50 people", "Delays in workstream agreement and executive support"],
+      ["As-Is and To-Be design", "Key users, process owners, and named To-Be reviewers", "About 20% a week", "Consultants designed alone, and approvals waited weeks to months"],
+      ["Data model", "Data owners and ERP functional lead", "4 × 1-hour sessions (2 weeks)", "Master attributes confirmed late, and load and mapping rework"],
+      ["Build and UAT", "Named testers, approver list, and change coordinator", "Protected time during UAT", "UAT 10–25 weeks late, and UAT stopped because the approver list was missing"],
+      ["Integration", "Customer integration lead and middleware team", "Agreed RACI and use cases, and regular meetings", "Integration-dependent work 8–12 months late"],
+      ["Go-live and expansion", "Customer admin and site leads", "Site leads about 10%, key users about 20%", "Site waves postponed"],
+      ["Operations", "6–8 super admins and CCB members", "About 45 days of admin training (to self-sufficiency)", "Continued dependence on the partner, and reduced renewal scope"]
+    ] },
+    { "t": "checklist", "id": "roadmap-present", "title": "Roadmap check before you present to the customer", "items": [
+      "Integration isn't a condition of the first go-live scope",
+      "Every phase has 2–3 exit criteria and a gate approver",
+      "To-Be approval and UAT sign-off deadlines are agreed as dates",
+      "Customer resources for each phase (roles rather than names, and participation rates) are shown",
+      "Effort and calendar duration are separate, and customer availability assumptions are stated",
+      "Value check points (baseline, actuals, and QBRs) are marked",
+      "Each additional capability row has a confirmed sponsor or is marked “after sponsor confirmation”",
+      "The maintenance cycle (release regression, DEV resync, health check, and renewal) is included"
+    ] },
+
+    { "t": "sec", "id": "rollout", "text": "Site expansion waves" },
+    { "t": "p", "text": "After the pilot, run expansion as a **repeatable kit**. The observed effort was about 1 consultant person-day per site (understanding and assessing site needs) + a capped number of improvements. The observed recommendation was that “the partner does the first 1–2 sites, and the customer expands after that,” and pilot sites trained the next sites." },
+    { "t": "table", "title": "Standard site launch schedule (observed)", "head": ["Week", "Step", "Attendees", "Outputs"], "rows": [
+      ["Week 1", "Site leadership engagement call", "Program lead and site leadership", "Roles and effort confirmed, local team formed, and commitment to proceed"],
+      ["Week 3", "Site PM engagement call", "Site PM and implementation lead", "Knowledge transfer, prerequisites, and launch schedule"],
+      ["Week 5", "Launch call", "Key users from engineering, manufacturing, operations, purchasing, planning, and quality", "Workshop agenda and invitations"],
+      ["Week 6", "Discovery and demo workshop", "Key users", "Demo of the configured solution, agreed gaps against the current state, and draft scope"],
+      ["Week 7", "Scope document", "Implementation team", "Signed scope document submitted"],
+      ["After", "Key user training → key user testing → all-user training → go-live", "Key users and all site users", "Old process stopped at go-live"]
+    ], "note": "Items and BOMs waves ran in the order “launch → implementation → ERP integration → PDM integration → go-live,” and sites without PDM or without ERP integration were placed in later waves (observed)." },
+    { "t": "callout", "kind": "tip", "title": "How to get a stalled wave moving again (observed)", "items": [
+      "Name a change owner at each site to strengthen local ownership",
+      "Run a “go-live readiness pulse check”: ready? blocked? need support?",
+      "Fast-track 1–2 sites first to build momentum",
+      "Hand out a reusable kit: a “what to expect” one-pager, short training videos, and a readiness checklist",
+      "Give site heads a one-page benefits summary for sites without ERP integration"
+    ] },
+
+    { "t": "sec", "id": "maintain", "text": "After go-live: the maintenance horizon" },
+    { "t": "p", "text": "The roadmap doesn't end at go-live. Fusion Manage is SaaS and updates continuously, so instead of upgrade projects, fix a **recurring cycle** as one line at the bottom of the roadmap. For details on the support model and running the CCB, follow [[support|12 Support and adoption]]." },
+    { "t": "table", "title": "Maintenance cycle", "head": ["Frequency", "Activities", "Main owner", "Basis"], "rows": [
+      ["Every release", "New-feature briefing for admins, regression testing of core workflows, scripts, and integrations in the sandbox, and training material updates", "Customer admin + partner AMS", "Recommended (observed: 16h admin new-feature training package)"],
+      ["Monthly", "CCB review of change requests, support case and defect review, and MAU check", "Customer CCB, with a partner consultant taking part", "Observed: about 130 requests over 11 months of multi-site operation, with about 1 in 10 rejected"],
+      ["Quarterly", "QBR, site × capability matrix update, and DEV resync from PROD (quarterly or semiannually)", "Partner PM and customer PM", "Observed"],
+      ["Once a year", "Health check: tenant analysis, best practice recommendations, and report", "Partner", "Observed: health checks in the estimate template averaged about 10 person-days"],
+      ["About 10 months before expiry", "Start renewal: agree on success plan and scope → commercial terms → budget → legal and commercial review → internal approval (2–3 weeks)", "Sales and PM", "Observed: signed about 5 weeks before the start date"],
+      ["Ongoing", "Admin self-sufficiency plan: operational self-sufficiency → development self-sufficiency", "Customer admin and partner training lead", "Observed: about 45 days for 6–8 super admins"]
+    ] },
+    { "t": "callout", "kind": "rule", "title": "Update timing rules (recommended, based on observations)", "items": [
+      "Don't apply updates or patches during site go-live periods",
+      "Reserve slots for patch testing in the quarterly plan in advance",
+      "Log the year-end ERP change freeze in the RAID log as a go-live risk",
+      "Clean up unapproved changes and experimental configuration before resyncing DEV"
+    ] },
+
+    { "t": "quiz", "items": [
+      { "q": "What's the most appropriate first go-live scope for a midsize customer?", "options": ["All of Items and BOMs, including ERP and Vault integration", "Basic Items and BOMs and an engineering change pilot without integration", "Building quality, supplier, and PPM all at once"], "answer": 1, "why": "In the observed case, integration-dependent work ran 8–12 months late, and engineering change was what could go live without integration. Leave integration for a follow-on release." },
+      { "q": "In the observed enterprise case, how long did it take from the start of As-Is analysis to the engineering change pilot go-live?", "options": ["13–14 months", "6 months", "25 months"], "answer": 0, "why": "UAT finished around month 10, the switch to the production tenant came around month 11, and the 2-site pilot went live around months 13–14. 25 months is when Items and BOMs phase 1 closed." },
+      { "q": "What must you attach to each phase of a one-page customer roadmap?", "options": ["A daily task list for the assigned consultant", "A price for each phase", "Exit criteria and customer resource requests"], "answer": 2, "why": "Exit criteria should hold even when dates change, and a plan without customer-side effort was the first thing the steering committee questioned." },
+      { "q": "According to the observed pattern, when should renewal preparation start?", "options": ["1 month before expiry", "About 10 months before expiry", "At re-contracting after expiry"], "answer": 1, "why": "The observed renewal started about 10 months before expiry with agreement on the success plan and scope, went through commercial terms, budget, legal review, and internal approval, and was signed about 5 weeks before the start date." }
+    ] }
+  ]
+}

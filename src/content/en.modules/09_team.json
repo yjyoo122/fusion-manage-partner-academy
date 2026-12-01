@@ -1,0 +1,181 @@
+{
+  "id": "team",
+  "num": "09",
+  "group": "deliver",
+  "title": "How to set up team roles, RACI, and *governance*",
+  "short": "Team and governance",
+  "goal": "When you finish this module, you can set partner and customer roles and time commitments, and agree on the RACI, meeting cadence, report set, and escalation path with the customer before mobilization.",
+  "facts": [["Study time", "40 min"], ["Audience", "PMs, sales, and lead consultants"], ["Deliverables", "RACI, meeting cadence, and report set"]],
+  "blocks": [
+    { "t": "lead", "text": "The top cause of observed delays wasn't partner skills—it was **the availability of customer testers and the IT team**. Team design doesn't end with staffing your side. It also means writing into the SOW who the customer will provide and for how much time, and confirming that commitment every week through meetings and reports." },
+    { "t": "sec", "id": "partner", "text": "Partner roles" },
+    { "t": "stats", "items": [
+      { "value": "1–3", "label": "Consultants per project (observed)" },
+      { "value": "~1/3 FTE", "label": "Program management for a portfolio of about 15 projects (observed)" },
+      { "value": "~20%", "label": "Key user weekly time during design and UAT (observed)" },
+      { "value": "10–25 weeks", "label": "UAT delays caused mainly by customer tester availability (observed)" }
+    ] },
+    { "t": "table", "title": "Roles and responsibilities", "head": ["Role", "Key responsibilities", "Observed evidence and cautions"], "rows": [
+      ["Sales and account manager", "Relationship and commercial terms, SOW and scope change request negotiation, and expansion opportunities. At mobilization, a written handover to delivery, including what the customer rejected and why", "When the handover was weak, poor knowledge transfer in the previous phase became an objection in the next sale"],
+      ["Presales solution consultant", "Discovery, demos, draft estimates, value metrics, and the business case for the next phase", "The technical solution lead wrote the success plan and the case for the follow-on phase"],
+      ["PM", "Weekly meetings and summary emails, schedule, RAID, hours burn tracker, scope change request preparation, and running mobilization and close-out", "One PM ran five workstreams in parallel. Mobilization and close-out were each shown separately as 0.5 person-days"],
+      ["Lead consultant and solution architect", "Owns the future state (To-Be) design, design decisions, the four-eyes quality gate, and the integration architecture", "Projects depended heavily on one lead, and the solution architect role was empty. The lesson was “Business consultants don't configure the tenant themselves.”"],
+      ["Configuration and scripting consultant", "Workspace, workflow, and permission configuration, scripts, defect fixes, and tester training", "Each consultant was assigned 2–34h a week, split across 3–4 projects"],
+      ["Integration developer and API SME", "Proxy and middleware support, API training, field mapping reviews, and SIT support", "Joined the customer integration team's weekly meeting for about 1h a week as a second pair of eyes. A web app was built by 3–4 developers"],
+      ["Data migration lead", "Data field matrix, load tool setup, and trial loads and validation", "The one external contractor who built the load tool was logged in the RAID as a single point of failure"],
+      ["Training lead", "Training needs analysis, material design and review, tester and admin training, and train-the-trainer", "Details: [[training|11 Training design]]"],
+      ["Support and AMS lead", "Hypercare, triage of post-go-live change requests, release briefings, and customer admin support", "Details: [[support|12 Support and adoption]]"]
+    ] },
+    { "t": "table", "title": "Staffing by project size (observed + recommended)", "head": ["Role", "Small (~80h, add-on feature)", "Medium (130–330h, single capability)", "Large (530–710h+, multiple capabilities, multi-site)"], "rows": [
+      ["PM", "10–15% of total effort, shared role (recommended)", "15% of total effort (estimate default)", "15–20%, close to full time. For multiple projects, add separate program management"],
+      ["Lead consultant and solution architect", "One person covers lead and configuration", "Name one person (one lead per SOW is the observed norm)", "One dedicated lead + a separate solution architect (recommended)"],
+      ["Configuration and scripting consultant", "Covered by the lead", "1", "1–2"],
+      ["Integration developer and API SME", "As needed", "As needed, ~1h of review a week", "1 + 3–4 developers for a web app (observed)"],
+      ["Data migration lead", "-", "Covered by the configuration consultant", "1"],
+      ["Training lead", "Covered by a consultant", "Covered by a consultant", "Assign separately (recommended)"],
+      ["Σ consultants (excluding PM)", "1", "1–2", "2–3 + developers"]
+    ], "note": "Observed: 1–3 consultants per project, 2–4 per active project + PM, and one consultant split across 3–4 projects (2–34h a week). Program management took about 1/3 FTE for a portfolio of about 15 projects. The observed PM share ranged from about 8% (pure support) to 15–20%, and the estimate default is 15% ([[estimate|03 Scoping and estimating]]). The size bands are observed project sizes (80h / 130–330h / 530–710h); the staffing in each cell is recommended." },
+    { "t": "callout", "kind": "rule", "title": "Handle key-person risk before you sign the contract", "items": [
+      "Shared consultants get pulled onto other customers' projects. The observed compromise was to keep the lead on oversight and key meetings and add a scripting assistant.",
+      "Name a deputy for when the PM is on leave. Meetings without the PM ended as status reports only (observed).",
+      "Make role names clear: business consultant, configuration consultant, and solution architect.",
+      "Announce leave and holidays in advance in email signatures and the schedule (observed practice).",
+      "Log external contractors (such as the load tool author) in the RAID as single points of failure, and mitigate with training and source code agreements."
+    ] },
+    { "t": "sec", "id": "customer", "text": "Customer roles" },
+    { "t": "p", "text": "The observed projects ran under an enterprise agreement based on a prepaid hours pool, and a **single authorized requester** on the customer side approved every work request and effort change. In the partner model, name this person in the contract as the approver for the SOW and scope change requests. With one approval point, the scope and effort history stays clean." },
+    { "t": "table", "title": "Customer roles and time commitment", "head": ["Role", "Responsibilities", "Time commitment (observed/recommended)", "What happened when the role was empty (observed)"], "rows": [
+      ["Executive sponsor", "Direction, priorities, and budget, steering decisions, and executive messaging", "Under 5% (observed charter table)", "After the sponsor left, the program got by on interim governance, and adoption stalled"],
+      ["Program owner and single authorized requester", "Single approval point for the SOW, scope change requests, and effort, and sets customer-side priorities", "1–2h a week + approval replies (recommended)", "Approvals usually came back within the same day to 2 days, and took ~10 days when wording was disputed"],
+      ["Customer PM (per project or site)", "Coordinates the customer-side schedule and participants, internal escalation, and leave and freeze information", "Required for medium projects and larger (recommended)", "The role was often empty, so the partner ended up acting as PM for UAT and rollout"],
+      ["Site lead", "Approves the site plan, scope, milestones, and go-live", "Site leader under 1h a week, site project lead ~10% a week (observed)", "For sites that wouldn't commit to go-live, the recommendation was to stop work"],
+      ["Key user", "Requirements, To-Be review, UAT execution, and end-user training in the local language", "~20% a week during design and UAT (observed)", "With no testers, UAT slipped 10–25 weeks, and 3 key users left within 6 months"],
+      ["Customer admin", "Owns the configuration, promotes from DEV to production, manages users and groups, provides first- and second-line support, and writes UAT scripts and training guides", "Self-sufficiency target: 6–8 super admins (observed)", "The admin effectively doubled as customer PM and became a bottleneck"],
+      ["IT, ERP, and middleware team", "APIs, permissions, freeze schedule, integration build and testing, and master data", "Biweekly meetings + integration work during the integration period (recommended)", "15 business days of API work delayed go-live by 2 weeks, and an ERP permission change stayed open for months"],
+      ["Change management and training lead", "Communication campaigns, end-user training delivery, and the champion network", "Assigned for the rollout period (recommended)", "Without change management, only 147 of a target 3,000–5,000 users were active after 2 years"],
+      ["Works council and HR (codetermination countries)", "Reviews monitoring and traceability concerns, and worker agreements", "Engage early, before go-live (recommended)", "Sites in one country were on hold for about 12 months awaiting approval"]
+    ] },
+    { "t": "callout", "kind": "tip", "title": "Submit a participant SOW (customer effort estimate) with yours", "text": "The first thing the observed program's steering committee asked for was a **participant SOW that estimated the customer team's time**. It also asked for named owners with protected time, time-bound feedback and sign-off, confirmation of the sponsor and decision rights, and a review of whether a dedicated customer PM was needed. Use it together with the customer responsibilities clause in your partner SOW ([[sow|05 Writing the SOW]]). Contract clauses must always go through your company's legal review." },
+    { "t": "callout", "kind": "warn", "title": "Without a customer PM, your team ends up acting as PM", "text": "Observed customers often left the PM for each project or site as “to be assigned.” In the end, the partner stood in as PM for UAT and rollout, knowledge piled up with a single customer admin, and rework followed. For medium projects and larger, make **naming a customer PM a mobilization gate**." },
+    { "t": "sec", "id": "raci", "text": "RACI matrix" },
+    { "t": "p", "text": "The observed RACI existed only as a grid in the mobilization deck, and most cells were empty. Fill it in at the kickoff meeting and attach it to the SOW as an appendix. Each activity has exactly one A (accountable). Below is a recommended example for a medium project where the customer builds integrations on its own middleware." },
+    { "t": "raci", "title": "RACI for core activities (recommended example)", "roles": ["Customer sponsor", "Program owner", "Customer admin", "Key user", "Customer IT and ERP", "Partner PM", "Lead consultant"], "rows": [
+      ["Write and approve the SOW and scope change requests", "I", "A", "I", "-", "-", "R", "C"],
+      ["Kickoff meeting and RAID setup", "C", "C", "C", "I", "I", "R/A", "C"],
+      ["Current state (As-Is) workshops and documentation", "I", "A", "C", "C", "C", "I", "R"],
+      ["Future state (To-Be) design approval", "C", "A", "C", "C", "C", "I", "R"],
+      ["Data field matrix and ownership", "-", "A", "R", "C", "R", "I", "C"],
+      ["Sandbox configuration and scripts", "-", "I", "C", "I", "-", "I", "R/A"],
+      ["Integration build and SIT (customer middleware)", "-", "A", "C", "-", "R", "I", "C"],
+      ["Write and run UAT scripts", "-", "A", "R", "R", "C", "I", "C"],
+      ["Defect prioritization and fixes (within the cap)", "-", "A", "C", "C", "-", "C", "R"],
+      ["Go-live go/no-go", "A", "R", "C", "C", "C", "C", "C"],
+      ["Promotion to the production tenant (cutover)", "I", "A", "R", "I", "C", "C", "R"],
+      ["End-user training (train-the-trainer)", "I", "A", "C", "R", "-", "I", "C"],
+      ["Weekly reports and hours burn reports", "I", "I", "I", "-", "-", "R/A", "C"]
+    ] },
+    { "t": "list", "title": "What to watch when you use the RACI", "items": [
+      "The customer program owner is A for defect fixes because **the customer sets the priorities**. The partner does the work (R) within the cap.",
+      "When the customer builds the integration, the partner is C. The SOW stated, “The partner doesn't test integrations the customer builds” (observed).",
+      "The customer admin is R for promotion to production. This matches the principle that the partner never changes the production tenant directly ([[method|08 Delivery method]]).",
+      "The close-out meeting attendee table also showed each person's RACI letter (observed). This makes it clear who confirms the results."
+    ] },
+    { "t": "sec", "id": "meetings", "text": "Governance meeting cadence" },
+    { "t": "p", "text": "The observed program stacked its meetings in layers. Project-level meetings were short and frequent, and decisions moved up to be handled in one place. For new partners, we recommend the five layers below (six with the technical deep dive) as the default." },
+    { "t": "table", "title": "Meeting cadence (observed setup)", "head": ["Meeting", "Frequency and length", "Attendees", "Agenda", "Outputs"], "rows": [
+      ["Weekly project call", "Weekly, 15–30 min, on a fixed day for each project", "Partner consultants, customer key users and configuration owner, and both PMs", "Last week's progress and the next 2 weeks' plan, issues, plans and actions, risk review (every time), escalations to agree, and other business", "Summary email (within 1–3 days) and RAID update"],
+      ["Weekly core team meeting", "Weekly, 45–60 min", "Customer program owner and admin, partner PM, and lead consultant", "Plan (last week, next 2 weeks, and milestones for the next 8 weeks), actions, issues, risks, decisions, and lessons learned", "Decision log, RAID, and early agreement on new requests"],
+      ["Biweekly integration meeting", "Every 2 weeks, 30–60 min", "Customer IT, ERP, and middleware team, integration SME, and lead consultant", "Use cases, field mapping changes (“live” column), API issues, freeze schedule, and error handling", "Updated field mapping sheet and integration actions"],
+      ["Technical deep dive", "As needed, 30–60 min", "Testers, customer admin, and consultants", "Demos, build work, and design details. Keeps the weekly call from overloading", "Design notes and issue log"],
+      ["Monthly steering", "Monthly, 60 min", "Sponsor, program owner, partner executive, and PM", "One page of top risks, issues, and decisions (priority / risks and issues / recommended response / decision requested / outcome needed), budget and staffing, and upcoming deadlines", "Decision record and escalation outcomes"],
+      ["QBR", "Quarterly, 90 min, or 2–3h in person", "Sponsor, program owner, partner account manager, and PM", "One program page: key metrics (effort burn vs plan), last quarter's results, upcoming milestones, risks and mitigations, next steps and strategic recommendations, and a recheck of items from the last QBR", "QBR deck and actions (what, who, and when)"]
+    ], "note": "Observed variations: weekly or biweekly project calls run by the customer (30/60 min), a quarterly in-person technical meeting of about 5 hours, and the partner's own quarterly delivery review. Small projects can start with just the weekly call and monthly steering (recommended)." },
+    { "t": "details", "items": [
+      { "title": "Sample 90-minute QBR agenda (observed)", "blocks": [
+        { "t": "table", "head": ["Minutes", "Agenda item"], "num": [0], "rows": [
+          ["5", "Welcome and goals"],
+          ["10", "Customer update: priorities / progress and value / support and alignment"],
+          ["10", "Performance and adoption metrics"],
+          ["15", "Progress and value over the last 90 days"],
+          ["15", "Risks to value realization: risks / joint response / decisions requested"],
+          ["15", "New features and improvement ideas"],
+          ["15", "Next 90 days"],
+          ["5", "Agreement on joint priorities"]
+        ] }
+      ] }
+    ] },
+    { "t": "list", "title": "Meeting rules (observed)", "items": [
+      "Put the customer's short name, the project number and short name, and the topic in the invite subject. In the body, state the purpose, expected outputs, and agenda.",
+      "Turn on recording and send the summary within 1–3 days. Move actions and decisions into the RAID. AI-generated summaries carried a “please verify accuracy” note.",
+      "Set up a chat channel for each project, and agree on a response within 1 business day as the expectation.",
+      "When the PM was absent, meetings ended as status reports only. Name a deputy.",
+      "Some meetings started late because consultants ran over from earlier meetings. Leave a buffer between meetings.",
+      "During UAT, consultants joined only when needed, and the weekly call was cut to 15 minutes.",
+      "Have a peer review anything you send to the customer program owner before it goes out."
+    ] },
+    { "t": "sec", "id": "reporting", "text": "Report set" },
+    { "t": "table", "title": "Five core reports", "head": ["Report", "Frequency", "Audience", "Columns and structure"], "rows": [
+      ["Weekly summary email", "1–3 days after the meeting", "Project team", "Follow-ups (topic: action (@owner) due date [status]), milestone table (phase / start / end / notes, with previous dates kept), notes by topic, and leave notices"],
+      ["Hours burn tracker", "Weekly (internal), monthly (customer, 3–8 days after month-end)", "Program owner", "# / project / planned (h, person-days) / used (h, person-days) / remaining (h, person-days) / % burned / status / % complete. Plan change history at the bottom (“changed to X, previously Y”)"],
+      ["UAT and go-live date tracker", "Biweekly or on change", "Sponsor and program owner", "Project / latest UAT completion date / latest go-live date / RAG / status notes / reason for change and schedule risk. Sources recorded on a supporting sheet"],
+      ["RAID log", "Updated at every meeting", "Project team", "Risks: number / description / impact / probability (1–5) / impact score (1–5) / exposure (P×I, max 25) / strategy / mitigation / owner / date. Issues, actions, and decisions (who / when / why) on separate sheets"],
+      ["Monthly sponsor one-pager", "Monthly (within the first week)", "Sponsor", "Status and a one-line diagnosis, results from the last 90 days, top 3 risks, sponsor decisions and support requested, next 30 days, target date history, effort burn % vs baseline, and RAG by dimension"]
+    ], "note": "For risk response strategies, use avoid / transfer / mitigate / accept / contingency plan for threats, and exploit / share / enhance / accept for opportunities (observed). Write each risk statement in the form “Because of [cause], [event] occurs, resulting in [consequence].” Detailed templates are in [[templates|14 Templates]]." },
+    { "t": "callout", "kind": "rule", "title": "Don't hide the target date history", "text": "Moving dates quietly destroys trust. Keep the target date history (A → B → C) in every status report, and instead of slipping again and again, set one backup date and a fixed 2-week test buffer. Also, **% burned and % complete are different numbers**. The observed program had used 70% of its effort at 51% of its timeline, yet monthly active users were about 7% of target. Report adoption metrics alongside burn." },
+    { "t": "template", "title": "Monthly sponsor one-pager (per project)", "intro": "This is the observed structure of the monthly one-page status report. At the customer's request, assumptions and dependencies and close-out and adoption readiness criteria were added.", "sections": [
+      { "h": "Header", "items": ["Project name and code, overall status (on track / delayed / at risk / stopped), and a one-line diagnosis", "Customer sponsor, project leads on both sides, and last updated date"] },
+      { "h": "Background and scope", "items": ["Business goal: the problem and its strategic value", "Scope, boundaries, and ownership: in scope / out of scope / RACI", "Assumptions and dependencies"] },
+      { "h": "Progress and risks", "items": ["Key results in the last 90 days", "Top 3 risks and issues: risk / owner and impact / mitigation", "Sponsor decisions and support requested", "Next 30 days: in progress / up next"] },
+      { "h": "Milestones and go-live readiness", "items": ["Key milestones, target date history (A → B → C), and current target date", "Go-live readiness criteria, and close-out and adoption readiness criteria"] },
+      { "h": "Schedule and effort", "items": ["Phase bars (mobilization / discovery / build / UAT / go-live / close-out) with dates", "Percent complete, burn rate against baseline effort, and forecast"] },
+      { "h": "RAG by dimension and benefits", "items": ["Scope / schedule / effort / staffing", "Benefit metrics and post-go-live targets"] }
+    ] },
+    { "t": "sec", "id": "escalation", "text": "Escalation and delay response" },
+    { "t": "p", "text": "The observed escalation had three levels—project team → customer program owner + partner program lead → sponsor or steering—and the trigger to go up a level was “no response for about a week.” We recommend using the observed customer's governance rules as-is for project escalation: amber goes to the PM immediately, red goes to steering within 2–5 business days, and target changes go to site leaders within 1–2 weeks." },
+    { "t": "steps", "title": "Escalation path (recommended, based on observed rules)", "items": [
+      { "title": "Amber (caution): to the PM immediately", "text": "When you see a warning sign for schedule, scope, or quality, tell the PM the same day and log it in the RAID with an owner and due date.", "meta": "Deadline: immediately" },
+      { "title": "Red (at risk): to steering within 2–5 business days", "text": "A red issue the project team can't resolve goes through the customer program owner and the partner program lead, then up to steering on the one-page steering template (recommended response, decision requested).", "meta": "Deadline: 2–5 business days" },
+      { "title": "Major target changes: to the sponsor or site leader within 1–2 weeks", "text": "When scope or schedule targets change materially, get a decision from the sponsor or site leader and record it.", "meta": "Deadline: 1–2 weeks" },
+      { "title": "No response for about a week: go up one level", "text": "In the formal escalation email, state the facts, impact, and request, and copy senior management.", "meta": "Observed example: “The integration team has no confirmed plan, integration is on the critical path, participation is low, and we ask senior management to take note”" },
+      { "title": "Keep a separate internal partner path", "text": "The order is consultant → PM → program lead → account manager. Hand new business opportunities to sales and presales.", "meta": "Observed" }
+    ] },
+    { "t": "table", "title": "Delay causes ranked, with responses", "head": ["Rank", "Delay cause", "Observed cases", "Response (SOW and operations)"], "num": [0], "rows": [
+      ["1", "Customer tester and key user availability", "UAT delayed 10–25 weeks, testing run with 2 of 3 testers, holiday and festival periods, and sessions nobody joined", "Named testers and protected time (~20%) in the SOW, leave calendars built into the schedule, reserved blocks of test days, and deemed approval"],
+      ["2", "Dependence on customer integration and ERP teams", "15 business days of API work delayed go-live by 2 weeks, an ERP permission change stayed open for months, and a proprietary interface version caused 2–4 weeks of rework", "Integration RACI, biweekly integration meeting, a formal ticket channel, and formal escalation that leaves a dated record"],
+      ["3", "Change freezes (year-end ERP, security, and IT)", "A freeze started earlier than expected", "Collect freeze schedules at mobilization, mark them on the critical path, and set backup dates"],
+      ["4", "Legal and commercial approvals", "Launch and UAT on hold awaiting a web app source code license, and waiting for the customer to approve additional budget", "Start the contract track at mobilization, and get your company's legal team to review early"],
+      ["5", "Slow To-Be approval and repeated revisions", "About 3 months to approve, revisions v4–v7", "Review deadlines, walkthroughs, and deemed approval. Changes after approval go through a scope change request ([[method|08 Delivery method]])"],
+      ["6", "Cross-project dependencies", "Supplier phase 1 and the asset work cell blocked the Items and BOMs go-live", "Dependency map, schedule prerequisite scope first, and manage waiting and alignment items"],
+      ["7", "Data readiness", "Tabs and line breaks in extract files, part number cleansing, and unverified legacy data", "Sample migration and a customer cleansing plan ([[data|10 Data and integration]])"],
+      ["8", "Usability and complexity found late", "A new end-of-life process was judged slower than the old one", "Involve end users in design, demo mockups, and offer a fast track for small cases"],
+      ["9", "External bodies (works council)", "Sites in one country on hold for about 12 months awaiting approval", "Consult early, before go-live, and commit to purpose limits and aggregated dashboards"],
+      ["10", "Large concurrent programs", "Legacy migration on hold for 12–18 months because of an ERP upgrade", "Before mobilization, confirm the 24-month ERP and middleware roadmap in writing"],
+      ["11", "Platform behavior changes", "An asynchronous change order setting broke existing scripts", "Review release notes and run regression tests in the sandbox"],
+      ["12", "Partner staff reassignment", "Shared consultants pulled onto other customers' projects", "Name deputies, add support staff, and manage booking status (tentative or confirmed)"]
+    ], "note": "Ranks 1–4 are ordered by how often they were observed across multiple projects; rank 5 and below group the other observed causes. In the observed program, the planned effort for 9 projects was mostly raised by 1.5–4.5 times. For risk management as a whole, see [[risk|07 Risks and safeguards]]." },
+    { "t": "callout", "kind": "tip", "title": "Keep evidence of customer-caused delays", "items": [
+      "Store customer delay notices (such as “on hold until additional budget is approved”) in a separate folder (observed: a dedicated “Delays” folder).",
+      "The SOW required 2 weeks' notice of date and time changes (observed).",
+      "Save every customer approval email.",
+      "Stop work at sites that won't commit to go-live, and move the effort to sites that will go live soon (observed recommendation)."
+    ] },
+    { "t": "checklist", "id": "team-setup", "title": "Team and governance checklist before mobilization", "items": [
+      "Named the partner lead consultant, the PM, and a PM deputy",
+      "Named the customer's single authorized requester in the SOW",
+      "Received the customer PM, the key user and tester list, and their protected hours per week",
+      "Presented the participant estimate of customer effort with the SOW",
+      "Filled in the RACI at the kickoff meeting and attached it to the SOW as an appendix",
+      "Fixed the weekly project call day, core team and integration meetings, monthly steering, and QBR dates",
+      "Shared the hours burn tracker, date tracker, RAID, and monthly sponsor one-pager templates",
+      "Agreed on escalation deadlines (amber immediately, red within 2–5 business days, 1 week with no response)",
+      "Put change freeze, leave, and legal track dates on the critical path of the schedule",
+      "Scheduled the works council consultation before go-live in countries that have one"
+    ] },
+    { "t": "quiz", "items": [
+      { "q": "What is the best approval point for the SOW and scope change requests?", "options": ["Each site lead approves separately", "The customer's single authorized requester, named in the contract, approves", "The partner PM approves on the customer's behalf"], "answer": 1, "why": "In the observed projects, a single authorized requester approved every work request and effort change. With one approval point, the scope and effort history stays clean." },
+      { "q": "In the observed projects, what caused schedule delays most often?", "options": ["Partner consultants' configuration skills", "Customer tester and key user availability", "Autodesk Fusion Manage performance"], "answer": 1, "why": "UAT slipped 10–25 weeks on every major project, and the biggest cause was customer tester availability. Write named testers and protected time into the SOW." },
+      { "q": "What is the recommended escalation deadline for a red (at-risk) issue?", "options": ["The next quarterly QBR", "To steering within 2–5 business days (through the program owner + partner program lead)", "The close-out meeting"], "answer": 1, "why": "Amber goes to the PM immediately, and red goes to steering within 2–5 business days. If you wait for the QBR, you lose more schedule." },
+      { "q": "When a target date changes in the monthly sponsor report, how should you show it?", "options": ["Show only the new date", "Show the target date history (A → B → C) with the reason for the change", "Leave the date blank until it's confirmed"], "answer": 1, "why": "Quietly moved dates destroy trust. The observed one-page template showed the target date history together with the reason for the change." }
+    ] }
+  ]
+}
