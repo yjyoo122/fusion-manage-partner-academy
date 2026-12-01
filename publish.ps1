@@ -28,7 +28,7 @@ $ver = [int](Get-Content VERSION -Raw).Trim()
 $lastTag = (git tag --list "v*" --sort=-v:refname | Select-Object -First 1)
 $bumped = $false
 if ($lastTag) {
-  $ErrorActionPreference = "Continue"; git diff --quiet $lastTag -- src; $changed = ($LASTEXITCODE -ne 0); $ErrorActionPreference = "Stop"
+  $ErrorActionPreference = "Continue"; git diff --quiet $lastTag -- src; $changed = ($LASTEXITCODE -ne 0) -or [bool](git ls-files --others --exclude-standard -- src); $ErrorActionPreference = "Stop"
   if ($changed -and -not $NoBump) { $ver++; Set-Content VERSION "$ver" -NoNewline; $bumped = $true }
 } else { $bumped = $true }   # first release keeps the current VERSION
 if ($bumped -and -not $Notes) { throw "Give -Notes ""what changed"" for a new version." }
