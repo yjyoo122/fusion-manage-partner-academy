@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## v6 - 2026-12-01
+
+- Language navigation redesign: one language choice carried from GitHub to the guide (language door cards with cover previews on README and landing page; per-language READMEs; maintainer docs collapsed); single language switch at top of the guide sidebar that keeps your current module; red disclaimer boxes with warning icon on landing page and entry notice
+
 ## v5 - 2026-12-01
 
 - New animated cover page (はじめに / 소개): rotating dotted planet with digital-thread arcs, orbits, starfield, course map of the 5 stages and toolkit cards; module 00 renamed to 90-day start guide; clearer Korean title for module 00

@@ -47,9 +47,9 @@ def build(lang):
     for l in m['langs']:
         href = f'../{l["code"]}/' if PAGES else l['file']
         if l['code'] == lang:
-            langs.append(f'<a class="cur" href="{href}">{html.escape(l["label"])}</a>')
+            langs.append(f'<a class="cur" data-base="{href}" href="{href}" aria-current="true">{html.escape(l["label"])}</a>')
         elif os.path.exists(os.path.join(SRC, 'content', l['code'] + '.json')):
-            langs.append(f'<a href="{href}">{html.escape(l["label"])}</a>')
+            langs.append(f'<a data-base="{href}" href="{href}" lang="{l["code"]}">{html.escape(l["label"])}</a>')
         else:
             langs.append(f'<span class="na" title="{html.escape(m.get("soon", ""))}">{html.escape(l["label"])}</span>')
     t = rd(os.path.join(SRC, 'template.html'))

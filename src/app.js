@@ -298,7 +298,7 @@
   function gate(viewOnly) {
     var DS = D.meta.disclaimer, ov = document.createElement('div');
     ov.className = 'gate'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
-    ov.innerHTML = '<div class="gbox"><div class="gk">' + esc(DS.kicker) + '</div><h2>' + esc(DS.title).replace(/\*(.+?)\*/g, '<em>$1</em>') + '</h2><ol>' + DS.items.map(function (t) { return '<li>' + md(t) + '</li>'; }).join('') + '</ol>' +
+    ov.innerHTML = '<div class="gbox"><svg class="gico" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L60 56 H4 Z" fill="#D34621" stroke="#D34621" stroke-width="4" stroke-linejoin="round"/><rect x="29" y="22" width="6" height="18" rx="3" fill="#fff"/><circle cx="32" cy="47" r="3.6" fill="#fff"/></svg><div class="gk">' + esc(DS.kicker) + '</div><h2>' + esc(DS.title).replace(/\*(.+?)\*/g, '<em>$1</em>') + '</h2><ol>' + DS.items.map(function (t) { return '<li>' + md(t) + '</li>'; }).join('') + '</ol>' +
       (viewOnly ? '<div class="gact"><button type="button" class="gbtn" id="gclose">' + esc(DS.close) + '</button></div>' :
         '<label class="gchk"><input type="checkbox" id="gck"><span>' + esc(DS.check) + '</span></label><div class="gact"><button type="button" class="gbtn" id="genter" disabled>' + esc(DS.enter) + '</button></div>') + '</div>';
     document.body.appendChild(ov); document.body.classList.add('gated');
@@ -561,7 +561,9 @@
     }).join('') + '</div>';
   });
   document.getElementById('menubtn').onclick = function () { document.body.classList.toggle('menu'); };
-  function route() { var h = location.hash.replace(/^#m-/, ''); show(h || (CV ? 'home' : mods[0].id)); progress(); }
+  function langLinks() { Array.prototype.forEach.call(document.querySelectorAll('.langs a[data-base]'), function (a) { a.href = a.getAttribute('data-base') + (location.hash || ''); }); }
+  try { localStorage.setItem('fmacad:lang', L); } catch (e) {}
+  function route() { var h = location.hash.replace(/^#m-/, ''); show(h || (CV ? 'home' : mods[0].id)); progress(); langLinks(); }
   window.addEventListener('hashchange', function () { sInput.value = ''; route(); });
   route();
 })();

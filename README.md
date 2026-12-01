@@ -1,34 +1,51 @@
-# Fusion Manage パートナーアカデミー · 파트너 아카데미 · Partner Academy
+<div align="center">
 
-**[한국어 문서](README.ko.md) · [日本語ドキュメント](README.ja.md) · [English](#english)**
+# Fusion Manage Partner Academy
 
-## 👉 [yjyoo122.github.io/fusion-manage-partner-academy](https://yjyoo122.github.io/fusion-manage-partner-academy/)
+**언어를 선택하세요 · 言語を選択してください · Choose your language**
 
-[![한국어로 열기](https://img.shields.io/badge/%F0%9F%91%89%20%EA%B0%80%EC%9D%B4%EB%93%9C%20%EC%97%B4%EA%B8%B0-%ED%95%9C%EA%B5%AD%EC%96%B4-000000?style=for-the-badge&labelColor=FFFF00)](https://yjyoo122.github.io/fusion-manage-partner-academy/ko/)
-[![日本語で開く](https://img.shields.io/badge/%F0%9F%91%89%20%E3%82%AC%E3%82%A4%E3%83%89%E3%82%92%E9%96%8B%E3%81%8F-%E6%97%A5%E6%9C%AC%E8%AA%9E-000000?style=for-the-badge&labelColor=FFFF00)](https://yjyoo122.github.io/fusion-manage-partner-academy/ja/)
-[![Latest release](https://img.shields.io/github/v/release/yjyoo122/fusion-manage-partner-academy?label=version&style=for-the-badge)](https://github.com/yjyoo122/fusion-manage-partner-academy/releases)
+</div>
 
-| 언어 · 言語 · Language | 링크 · リンク · Link |
-|---|---|
-| 한국어 | **[가이드 열기 →](https://yjyoo122.github.io/fusion-manage-partner-academy/ko/)** |
-| 日本語 | **[ガイドを開く →](https://yjyoo122.github.io/fusion-manage-partner-academy/ja/)** |
-| English | 준비 중 · 準備中 · Planned |
+<table>
+<tr>
+<td width="33%" valign="top" align="center">
+<a href="https://yjyoo122.github.io/fusion-manage-partner-academy/ko/"><img src="docs/assets/door-ko.png" alt="한국어 가이드 미리보기"></a>
+<h2>한국어</h2>
+파트너를 위한 Fusion Manage 구현 실전 가이드<br><br>
+<a href="https://yjyoo122.github.io/fusion-manage-partner-academy/ko/"><b>👉 가이드 열기</b></a><br>
+<sub><a href="README.ko.md">이 가이드에 대해 (한국어 안내)</a></sub>
+</td>
+<td width="33%" valign="top" align="center">
+<a href="https://yjyoo122.github.io/fusion-manage-partner-academy/ja/"><img src="docs/assets/door-ja.png" alt="日本語ガイドのプレビュー"></a>
+<h2>日本語</h2>
+Fusion Manage 導入パートナー実践ガイド<br><br>
+<a href="https://yjyoo122.github.io/fusion-manage-partner-academy/ja/"><b>👉 ガイドを開く</b></a><br>
+<sub><a href="README.ja.md">このガイドについて（日本語の説明）</a></sub>
+</td>
+<td width="33%" valign="top" align="center">
+<img src="docs/assets/door-en.png" alt="English edition preview">
+<h2>English</h2>
+Fusion Manage partner implementation guide<br><br>
+<b>Coming soon</b><br>
+<sub><a href="#about-english">About this guide (English)</a></sub>
+</td>
+</tr>
+</table>
 
-### 한국어
-Fusion Manage를 처음 다루는 구현·서비스 파트너를 위한 **비공식 참고 가이드**입니다. 영업·스코핑·견적·SOW·구현·교육·지원·유지보수를 다룹니다. 브라우저에서 바로 열리며 설치·로그인이 필요 없습니다.
-> [!WARNING]
-> **Autodesk 공식 자료가 아닙니다.** Autodesk 공식·보증 자료로 소개·배포하지 마십시오. 실제 견적·SOW·계약에 그대로 쓰지 말고 귀사 검토·고객 디스커버리·법무 검토를 거치십시오. 성공을 보장하지 않으며 법률 자문이 아닙니다. → [한국어 전체 문서](README.ko.md)
+> [!CAUTION]
+> **비공식 참고 자료 · 非公式の参考資料 · Unofficial reference**
+> - **한국어** — Autodesk 공식 자료가 아닙니다. 실제 견적·SOW·계약에 그대로 쓰지 말고 귀사·법무 검토를 거치십시오. 성공을 보장하지 않습니다. [전문 보기](README.ko.md)
+> - **日本語** — Autodesk の公式資料ではありません。実際の見積・SOW・契約にそのまま使わず、貴社と法務のレビューを経てください。成功を保証するものではありません。[全文を見る](README.ja.md)
+> - **English** — Not Autodesk material. Do not use it as-is for real quotes, SOWs or contracts; review it yourself and with legal. No guarantee of success. [Full notice](#about-english)
 
-### 日本語
-Fusion Manage に初めて取り組む導入・サービスパートナー向けの**非公式参考ガイド**です。営業・スコーピング・見積・SOW・導入・トレーニング・サポート・保守を扱います。ブラウザですぐに開け、インストールやログインは不要です。
-> [!WARNING]
-> **Autodesk の公式資料ではありません。** Autodesk 公式・保証済みの資料として紹介・配布しないでください。実際の見積・SOW・契約にそのまま使わず、貴社のレビュー・顧客ヒアリング・法務レビューを経てください。成功を保証するものではなく、法律上の助言でもありません。→ [日本語の詳細ドキュメント](README.ja.md)
+<p align="center"><a href="https://yjyoo122.github.io/fusion-manage-partner-academy/">yjyoo122.github.io/fusion-manage-partner-academy</a> · <a href="https://github.com/yjyoo122/fusion-manage-partner-academy/releases">Releases</a> · <a href="CHANGELOG.md">Changelog</a></p>
 
 ---
 
-## English
+<a id="about-english"></a>
+## About (English)
 
-> [!WARNING]
+> [!CAUTION]
 > **This is an unofficial reference. It is not Autodesk material.**
 > - It has not been reviewed, approved or endorsed by Autodesk. Do not present, cite or distribute it as official or Autodesk-backed material. The Autodesk logo and product names are used for identification only.
 > - Do not use it as-is for real quotes, statements of work, proposals, contracts or customer commitments. Every number, template and clause is a reference only. Each one needs your own review, customer discovery and legal review.
@@ -47,7 +64,10 @@ The content was distilled from long-running enterprise project records. All cust
 - **First visit:** you must acknowledge the reference-only notice before you can enter.
 - **Saving progress:** each person's progress, checklists, quiz answers, and estimator and builder inputs are saved in their own browser on their own device. Nothing is sent to a server, and nobody else can see it. When they come back on the same browser, a **이어서 학습하기** (resume) card returns them to the module and position where they stopped. Progress does **not** follow them to another device or browser, and it is lost in private or incognito windows or if browser data is cleared. Use **내보내기 / 불러오기** (export/import) to move it.
 
-## Structure
+<details>
+<summary><b>For maintainers: structure, build and publish</b></summary>
+
+### Structure
 
 ```
 VERSION                    current version (integer)
@@ -71,7 +91,7 @@ tools/
   landing.py               generate docs/index.html
 ```
 
-## Publish a new version
+### Publish a new version
 
 ```
 .\publish.ps1 -Notes "What changed"
@@ -79,7 +99,7 @@ tools/
 
 The version bumps only when something under `src/` changed since the last release. The script builds every language, archives the version, regenerates the landing page and runs the privacy gate (it stops if anything is found). It then updates `CHANGELOG.md`, commits, tags `vN`, pushes and creates a GitHub release. GitHub Pages updates about a minute later.
 
-## Build
+### Build
 
 Requires Python 3.10 or later. The build uses only the standard library.
 
@@ -90,6 +110,8 @@ python tools/scan_patterns.py src site --denylist <path-outside-repo>/denylist.t
 ```
 
 Run the privacy scan before every push. It must print `TOTAL HITS 0`. Never commit the denylist, raw source extracts or analyst notes; `.gitignore` blocks the common paths.
+
+</details>
 
 ## Trademarks
 

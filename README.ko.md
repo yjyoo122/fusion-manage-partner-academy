@@ -1,21 +1,14 @@
-[English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md)
+[← 언어 선택 · Language](README.md)
 
 # Fusion Manage 파트너 아카데미 (비공식 참고 자료)
 
-## 👉 [가이드 열기: yjyoo122.github.io/fusion-manage-partner-academy](https://yjyoo122.github.io/fusion-manage-partner-academy/)
+<a href="https://yjyoo122.github.io/fusion-manage-partner-academy/ko/"><img src="docs/assets/door-ko.png" alt="한국어 가이드 미리보기" width="640"></a>
 
-[![가이드 열기](https://img.shields.io/badge/%F0%9F%91%89%20%EA%B0%80%EC%9D%B4%EB%93%9C%20%EC%97%B4%EA%B8%B0-%ED%95%9C%EA%B5%AD%EC%96%B4-000000?style=for-the-badge&labelColor=FFFF00)](https://yjyoo122.github.io/fusion-manage-partner-academy/ko/)
-[![최신 릴리스](https://img.shields.io/github/v/release/yjyoo122/fusion-manage-partner-academy?label=version&style=for-the-badge)](https://github.com/yjyoo122/fusion-manage-partner-academy/releases)
-
-| 언어 | 링크 |
-|---|---|
-| 한국어 (Korean) | **[열기 →](https://yjyoo122.github.io/fusion-manage-partner-academy/ko/)** |
-| 日本語 (Japanese) | **[열기 →](https://yjyoo122.github.io/fusion-manage-partner-academy/ja/)** |
-| English | 준비 중 |
+### 👉 [가이드 열기](https://yjyoo122.github.io/fusion-manage-partner-academy/ko/)
 
 설치나 로그인 없이 최신 브라우저에서 바로 열립니다. 이전 버전은 랜딩 페이지에서 볼 수 있습니다.
 
-> [!WARNING]
+> [!CAUTION]
 > **본 자료는 비공식 참고 자료이며 Autodesk 자료가 아닙니다.**
 > - Autodesk의 검토·승인·보증을 받지 않았습니다. Autodesk 공식 자료나 Autodesk가 보증한 자료로 소개·인용·배포하지 마십시오. Autodesk 로고와 제품명은 식별 목적으로만 사용했습니다.
 > - 실제 견적, SOW, 제안서, 계약, 고객 약속에 그대로 사용하지 마십시오. 모든 수치·템플릿·문구는 참고용이며, 각각 귀사의 검토, 고객 디스커버리, 법무 검토가 필요합니다.
@@ -34,7 +27,10 @@
 - **첫 방문:** 참고 전용 고지에 동의해야 입장할 수 있습니다.
 - **진행 저장:** 각 사용자의 진행, 체크리스트, 퀴즈 답, 견적·빌더 입력은 해당 브라우저·기기에만 저장됩니다. 서버로 전송되지 않습니다. 같은 브라우저로 돌아오면 **이어서 학습하기** 카드로 중단 지점으로 돌아갑니다. 다른 기기·브라우저나 시크릿 창, 데이터 삭제 시에는 이어지지 않습니다. **내보내기 / 불러오기**로 옮길 수 있습니다.
 
-## 구조
+<details>
+<summary><b>관리자용: 구조·빌드·배포</b></summary>
+
+### 구조
 
 ```
 VERSION                    현재 버전(정수)
@@ -58,7 +54,7 @@ tools/
   landing.py               docs/index.html 생성
 ```
 
-## 새 버전 배포
+### 새 버전 배포
 
 ```
 .\publish.ps1 -Notes "변경 내용"
@@ -66,7 +62,7 @@ tools/
 
 `src/` 변경이 있을 때만 VERSION이 올라갑니다. 모든 언어를 빌드하고, 버전을 아카이브하고, 랜딩 페이지를 재생성하며, 프라이버시 게이트를 실행합니다(히트 시 중단). CHANGELOG 갱신, 커밋, `vN` 태그, 푸시, GitHub 릴리스 후 Pages가 약 1분 내 갱신됩니다.
 
-## 빌드
+### 빌드
 
 Python 3.10 이상. 표준 라이브러리만 사용합니다.
 
@@ -77,6 +73,8 @@ python tools/scan_patterns.py src site --denylist <repo외부>/denylist.txt
 ```
 
 푸시 전마다 프라이버시 스캔을 실행하고 `TOTAL HITS 0`이어야 합니다. denylist·원본 추출·분석 메모는 커밋하지 마십시오. `.gitignore`가 일반 경로를 차단합니다.
+
+</details>
 
 ## 상표
 
