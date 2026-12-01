@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## v5 - 2026-12-01
+
+- New animated cover page (はじめに / 소개): rotating dotted planet with digital-thread arcs, orbits, starfield, course map of the 5 stages and toolkit cards; module 00 renamed to 90-day start guide; clearer Korean title for module 00
+
 ## v4 - 2026-12-01
 
 - Clearer Japanese module titles (state what each module covers); trilingual GitHub README front page (KO/JA/EN); bilingual landing page with language switch (auto-selects Japanese for Japanese browsers)

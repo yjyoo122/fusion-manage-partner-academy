@@ -119,12 +119,12 @@
   }
 
   // ---------- shell ----------
-  var mods = D.modules, done = store.get('done', {});
+  var mods = D.modules, done = store.get('done', {}), CV = D.cover;
   var totalMin = mods.reduce(function (s, m) { var f = (m.facts || [])[0]; var n = f ? parseInt(String(f[1]).replace(/[^\d]/g, ''), 10) : 0; return s + (isNaN(n) ? 0 : n); }, 0);
   document.getElementById('tottime').textContent = U.totalTime.replace('{h}', Math.floor(totalMin / 60)).replace('{m}', totalMin % 60);
   var side = document.getElementById('side'), main = document.getElementById('main');
   function navHTML() {
-    var h = '', g = null;
+    var h = CV ? '<a href="#m-home" data-id="home" class="homelink"><span class="n">◎</span><span>' + esc(CV.nav) + '</span><span class="ok"></span></a>' : '', g = null;
     mods.forEach(function (m) {
       if (m.group !== g) { g = m.group; h += '<div class="grp">' + esc(D.groups[g] || g) + '</div>'; }
       h += '<a href="#m-' + m.id + '" data-id="' + m.id + '"><span class="n">' + esc(m.num) + '</span><span>' + esc(m.short || m.title.replace(/\*/g, '')) + '</span><span class="ok">' + (done[m.id] ? '✓' : '') + '</span></a>';
@@ -138,9 +138,106 @@
   }
   document.getElementById('nav').innerHTML = navHTML();
   function title(m) { return esc(m.title).replace(/\*(.+?)\*/g, '<em>$1</em>'); }
+  // ---------- cover (はじめに / 소개) ----------
+  var ANIM = null;
+  function stopAnim() { if (ANIM) { ANIM.stop(); ANIM = null; } }
+  function modById(id) { return mods.filter(function (x) { return x.id === id; })[0]; }
+  function showCover() {
+    stopAnim(); CUR = 'home';
+    var DS = D.meta.disclaimer;
+    var h = '<div class="banner" role="note"><span>⚠ ' + esc(DS.banner) + '</span><button type="button" class="lnk" id="showdisc">' + esc(DS.bannerLink) + '</button></div>' +
+      '<section class="cv"><canvas id="cvs" aria-hidden="true"></canvas><div class="cv-in">' +
+      '<div class="cv-k">UNOFFICIAL REFERENCE · ' + esc(CV.kicker) + '</div>' +
+      '<h1 class="cv-t">' + esc(CV.title).replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>') + '</h1>' +
+      '<p class="cv-s">' + esc(CV.sub) + '</p>' +
+      '<div class="cv-cta"><a class="cv-b1" href="#m-start">' + esc(CV.start) + '</a><a class="cv-b2" href="#m-builder">' + esc(CV.builder) + '</a></div>' +
+      '<div class="cv-st">' + CV.stats.map(function (s) { return '<div><b data-to="' + esc(s[0]) + '">0</b><span>' + esc(s[1]) + '</span></div>'; }).join('') + '</div>' +
+      '<div class="cv-first">' + esc(CV.first) + '</div></div>' +
+      '<a class="cv-down" href="#cvj" id="cvdown"><span>' + esc(CV.scroll) + '</span><i></i></a></section>' +
+      '<section class="cvj" id="cvj"><div class="cvj-k">' + esc(CV.journeyK) + '</div><h2>' + esc(CV.journeyTitle) + '</h2><div class="cvj-track"><div class="cvj-line"></div>' +
+      CV.phases.map(function (p, k) {
+        return '<div class="cvj-p" style="--d:' + (k * 0.12) + 's"><div class="cvj-n">' + (k + 1 < 10 ? '0' : '') + (k + 1) + '</div><div class="cvj-dot"></div><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p><ul>' +
+          p[2].map(function (id) { var m = modById(id); return m ? '<li><a href="#m-' + m.id + '"><span>' + esc(m.num) + '</span>' + esc(m.short) + '</a></li>' : ''; }).join('') + '</ul></div>';
+      }).join('') + '</div></section>' +
+      '<section class="cvt"><div class="cvj-k">' + esc(CV.toolsK) + '</div><h2>' + esc(CV.toolsTitle) + '</h2><div class="cvt-g">' +
+      CV.tools.map(function (t, k) { return '<a class="cvt-c" href="#m-' + esc(t[0]) + '"><span class="cvt-i">' + (k + 1 < 10 ? '0' : '') + (k + 1) + '</span><b>' + esc(t[1]) + '</b><span>' + esc(t[2]) + '</span><i>→</i></a>'; }).join('') +
+      '</div></section><div class="legal" style="padding-top:32px">' + md(D.meta.legal) + '</div>';
+    var last = store.get('last', null);
+    if (FIRST && last && last.id !== 'home') { var lm = modById(last.id); if (lm) h = h.replace('<section class="cv">', '<div class="resume" id="resume"><span>' + esc(U.resume.replace('{n}', lm.num).replace('{title}', lm.short || '')) + '</span><a class="btn dark" href="#m-' + lm.id + '" id="resumego">' + esc(U.resumeBtn) + '</a><button type="button" class="lnk" id="resumex">' + esc(U.dismiss) + '</button></div><section class="cv">'); }
+    FIRST = false;
+    main.innerHTML = h;
+    var rx = document.getElementById('resumex'); if (rx) rx.onclick = function () { document.getElementById('resume').remove(); };
+    var rg = document.getElementById('resumego'); if (rg) rg.onclick = function () { RESTORE = true; };
+    Array.prototype.forEach.call(document.querySelectorAll('#nav a'), function (a) { a.classList.toggle('on', a.getAttribute('data-id') === 'home'); });
+    document.getElementById('showdisc').onclick = function () { gate(true); };
+    document.getElementById('cvdown').onclick = function (e) { e.preventDefault(); document.getElementById('cvj').scrollIntoView({ behavior: 'smooth' }); };
+    window.scrollTo(0, 0); document.body.classList.remove('menu');
+    document.title = CV.title.replace(/\*/g, '').replace(/\n/g, ' ') + ' · ' + D.meta.title;
+    countUp(); ANIM = planet(document.getElementById('cvs'));
+    var io = window.IntersectionObserver ? new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) x.target.classList.add('in'); }); }, { threshold: 0.15 }) : null;
+    Array.prototype.forEach.call(main.querySelectorAll('.cvj, .cvt'), function (s) { if (io) io.observe(s); else s.classList.add('in'); });
+  }
+  function countUp() {
+    var els = main.querySelectorAll('.cv-st b'), t0 = performance.now();
+    function f(t) { var p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 3); Array.prototype.forEach.call(els, function (b) { b.textContent = Math.round(+b.getAttribute('data-to') * e); }); if (p < 1) requestAnimationFrame(f); }
+    requestAnimationFrame(f);
+  }
+  function planet(cv) {
+    var ctx = cv.getContext('2d'), W = 0, H = 0, DPR = Math.min(2, window.devicePixelRatio || 1), run = true, raf = 0;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var rnd = (function (s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; })(7);
+    function noise(x, y, z) {
+      return Math.sin(x * 2.1 + 1.3) * Math.cos(y * 2.7 - 0.4) + 0.6 * Math.sin(z * 3.3 + x * 1.7) + 0.4 * Math.cos(y * 5.1 + z * 2.3) + 0.25 * Math.sin(x * 7.7 - y * 3.1 + z * 4.9);
+    }
+    var N = 2600, P = [], g = Math.PI * (3 - Math.sqrt(5));
+    for (var i = 0; i < N; i++) { var y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = g * i, x = Math.cos(th) * r, z = Math.sin(th) * r; P.push([x, y, z, noise(x, y, z) > 0.35]); }
+    var land = P.filter(function (p) { return p[3]; }), sites = [];
+    for (var k = 0; k < 8; k++) sites.push(land[Math.floor(rnd() * land.length)]);
+    var arcs = [[0, 1], [1, 2], [2, 3], [3, 4], [1, 5], [5, 6], [6, 7], [0, 6]];
+    var stars = []; for (var s = 0; s < 260; s++) stars.push({ x: rnd(), y: rnd(), z: 0.2 + rnd() * 0.8, p: rnd() * 6.28 });
+    var shoot = null, nextShoot = 2500, mx = 0, my = 0, rot = 0.6, last = performance.now(), T = 0;
+    function size() { var b = cv.getBoundingClientRect(); W = b.width; H = b.height; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+    function onMove(e) { mx = (e.clientX / window.innerWidth - 0.5); my = (e.clientY / window.innerHeight - 0.5); }
+    window.addEventListener('resize', size); window.addEventListener('mousemove', onMove); size();
+    var tilt = 0.38, ct = Math.cos(tilt), st = Math.sin(tilt);
+    function proj(p, cx, cy, R) { var ca = Math.cos(rot), sa = Math.sin(rot), x = p[0] * ca + p[2] * sa, z = -p[0] * sa + p[2] * ca, y = p[1] * ct - z * st, zz = p[1] * st + z * ct; return [cx + x * R, cy - y * R, zz]; }
+    function slerp(a, b, t) { var d = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))) || 1e-6, s0 = Math.sin((1 - t) * d) / Math.sin(d), s1 = Math.sin(t * d) / Math.sin(d), h = 1 + 0.18 * Math.sin(Math.PI * t); return [(a[0] * s0 + b[0] * s1) * h, (a[1] * s0 + b[1] * s1) * h, (a[2] * s0 + b[2] * s1) * h]; }
+    function frame(now) {
+      var dt = Math.min(50, now - last); last = now; T += dt; if (!reduce) rot += dt * 0.00012;
+      ctx.clearRect(0, 0, W, H);
+      var narrow = W < 900, R = Math.min(W, H) * (narrow ? 0.4 : 0.34), cx = narrow ? W * 0.5 : W * 0.79 + mx * 18, cy = H * (narrow ? 0.72 : 0.5) + my * 12;
+      stars.forEach(function (o) { var a = 0.35 + 0.45 * Math.sin(o.p + T * 0.0015 * o.z); ctx.fillStyle = 'rgba(255,255,255,' + (a * o.z).toFixed(3) + ')'; var sx = ((o.x * W - mx * 30 * o.z) % W + W) % W, sy = ((o.y * H - my * 20 * o.z) % H + H) % H; ctx.fillRect(sx, sy, o.z * 1.6, o.z * 1.6); });
+      if (!reduce) { nextShoot -= dt; if (nextShoot < 0 && !shoot) { shoot = { x: W * (0.1 + rnd() * 0.5), y: H * rnd() * 0.4, t: 0 }; nextShoot = 4000 + rnd() * 5000; } }
+      if (shoot) { shoot.t += dt; var q = shoot.t / 900, x1 = shoot.x + q * 260, y1 = shoot.y + q * 110; ctx.strokeStyle = 'rgba(255,255,255,' + Math.max(0, 0.8 - q).toFixed(3) + ')'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - 70, y1 - 30); ctx.stroke(); if (q > 1) shoot = null; }
+      function orbit(front, rx, ry, rotA, sp, n) {
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(rotA); ctx.setLineDash([2, 6]); ctx.strokeStyle = 'rgba(213,213,203,' + (front ? 0.55 : 0.18) + ')'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, front ? 0 : Math.PI, front ? Math.PI : 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
+        for (var j = 0; j < n; j++) { var a = ((T * sp + j * 6.283 / n) % 6.283 + 6.283) % 6.283, isFront = Math.sin(a) > 0; if (isFront !== front) continue; var px = Math.cos(a) * rx, py = Math.sin(a) * ry; ctx.fillStyle = j === 0 ? '#FFFF00' : 'rgba(255,255,255,0.9)'; ctx.fillRect(px - 3, py - 3, 6, 6); }
+        ctx.restore();
+      }
+      orbit(false, R * 1.38, R * 0.4, -0.32, 0.00018, 3); orbit(false, R * 1.18, R * 0.28, 0.42, -0.00026, 2);
+      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, R + 6, 0, 6.283); ctx.stroke();
+      for (var i = 0; i < N; i++) { var p = P[i], s = proj(p, cx, cy, R); if (s[2] < 0) continue; var d = s[2]; if (p[3]) { ctx.fillStyle = 'rgba(255,255,255,' + (0.25 + 0.7 * d).toFixed(3) + ')'; ctx.fillRect(s[0] - 1, s[1] - 1, 1.4 + d * 1.2, 1.4 + d * 1.2); } else { ctx.fillStyle = 'rgba(133,133,133,' + (0.08 + 0.18 * d).toFixed(3) + ')'; ctx.fillRect(s[0] - 0.6, s[1] - 0.6, 1.1, 1.1); } }
+      arcs.forEach(function (ab, k) {
+        var a = sites[ab[0]], b = sites[ab[1]], prev = null, head = ((T * 0.00035 + k * 0.17) % 1); ctx.lineWidth = 1.4;
+        for (var t = 0; t <= 1.0001; t += 1 / 36) { var s = proj(slerp(a, b, t), cx, cy, R); if (prev && s[2] > -0.05 && prev[2] > -0.05) { ctx.strokeStyle = 'rgba(255,255,0,' + (Math.abs(t - head) < 0.12 ? 1 : 0.35) + ')'; ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(s[0], s[1]); ctx.stroke(); } prev = s; }
+      });
+      sites.forEach(function (p, k) { var s = proj(p, cx, cy, R); if (s[2] < 0) return; var pulse = (T * 0.001 + k * 0.4) % 1; ctx.strokeStyle = 'rgba(255,255,0,' + ((1 - pulse) * s[2]).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(s[0], s[1], 3 + pulse * 14, 0, 6.283); ctx.stroke(); ctx.fillStyle = '#FFFF00'; ctx.fillRect(s[0] - 2.5, s[1] - 2.5, 5, 5); });
+      orbit(true, R * 1.38, R * 0.4, -0.32, 0.00018, 3); orbit(true, R * 1.18, R * 0.28, 0.42, -0.00026, 2);
+      if (!narrow) { var sh = ctx.createLinearGradient(0, 0, W * 0.62, 0); sh.addColorStop(0, 'rgba(0,0,0,0.92)'); sh.addColorStop(0.75, 'rgba(0,0,0,0.6)'); sh.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = sh; ctx.fillRect(0, 0, W * 0.62, H); }
+      if (run && !reduce) raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+    function vis() { if (!document.hidden && run && !reduce) { last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); } }
+    document.addEventListener('visibilitychange', vis);
+    return { stop: function () { run = false; cancelAnimationFrame(raf); window.removeEventListener('resize', size); window.removeEventListener('mousemove', onMove); document.removeEventListener('visibilitychange', vis); } };
+  }
   function show(id) {
+    if (CV && (id === 'home' || !id)) { showCover(); return; }
+    stopAnim();
     var i = mods.findIndex(function (m) { return m.id === id; }); if (i < 0) i = 0;
-    var m = mods[i], prev = mods[i - 1], next = mods[i + 1];
+    var m = mods[i], prev = mods[i - 1] || (CV ? { id: 'home', short: CV.nav, title: CV.nav } : null), next = mods[i + 1];
     CUR = m.id; QN = 0;
     var DS = D.meta.disclaimer;
     var banner = '<div class="banner" role="note"><span>⚠ ' + esc(DS.banner) + '</span><button type="button" class="lnk" id="showdisc">' + esc(DS.bannerLink) + '</button></div>';
@@ -176,7 +273,7 @@
   var scrollT = null;
   window.addEventListener('scroll', function () {
     clearTimeout(scrollT);
-    scrollT = setTimeout(function () { if (CUR) store.set('last', { id: CUR, y: window.scrollY, ts: Date.now() }); }, 400);
+    scrollT = setTimeout(function () { if (CUR && CUR !== 'home') store.set('last', { id: CUR, y: window.scrollY, ts: Date.now() }); }, 400);
   });
   function stamp() { var d = new Date(); return d.toLocaleString(); }
   document.getElementById('savebtn').onclick = function () {
@@ -464,7 +561,7 @@
     }).join('') + '</div>';
   });
   document.getElementById('menubtn').onclick = function () { document.body.classList.toggle('menu'); };
-  function route() { var h = location.hash.replace(/^#m-/, ''); show(h || mods[0].id); progress(); }
+  function route() { var h = location.hash.replace(/^#m-/, ''); show(h || (CV ? 'home' : mods[0].id)); progress(); }
   window.addEventListener('hashchange', function () { sInput.value = ''; route(); });
   route();
 })();
