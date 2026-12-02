@@ -2,13 +2,44 @@
   "watermark": "Draft for reference · Unofficial material · Not official Autodesk material · Don't use before your own review, customer validation, and legal review",
   "extraItems": [
     { "id": "sitecfg", "group": "build", "phase": "build", "label": "Site configuration and reference data cleanup", "desc": "Metadata-level configuration such as site defaults, approvers, and picklists (observed: about 1 consultant person-day per site)", "h": { "S": 8, "M": 8, "L": 16 }, "perSiteFull": true },
-    { "id": "siteenh", "group": "build", "phase": "build", "label": "Site-requested enhancements (up to N)", "desc": "Observed: 7.5–10 person-days per request. State the number of requests as a cap", "h": { "S": 60, "M": 80, "L": 160 } },
+    { "id": "siteenh", "group": "build", "phase": "build", "label": "Site-requested enhancements (up to N)", "desc": "Observed: 7.5–10 person-days per request. Stating the number of requests as a cap is recommended", "h": { "S": 60, "M": 80, "L": 160 } },
     { "id": "sitetrain", "group": "train", "phase": "train", "label": "Key user training per site", "desc": "2h × 2 sessions per track, plus preparation", "h": { "S": 8, "M": 12, "L": 16 }, "perSiteFull": true },
-    { "id": "sitehyper", "group": "test", "phase": "test", "label": "Go-live support per site", "desc": "State a cap per site", "h": { "S": 8, "M": 16, "L": 24 }, "perSiteFull": true },
+    { "id": "sitehyper", "group": "test", "phase": "test", "label": "Go-live support per site", "desc": "Stating a cap on support hours per site is recommended", "h": { "S": 8, "M": 16, "L": 24 }, "perSiteFull": true },
     { "id": "amshealth", "group": "close", "phase": "close", "label": "Monthly tenant health check and report", "desc": "Configuration change log, usage, and risk report (recommended)", "h": { "S": 4, "M": 6, "L": 8 }, "perMonth": true },
-    { "id": "amsbucket", "group": "build", "phase": "build", "label": "Bucket for small enhancements and requests", "desc": "Drawn down through the additional request log, with a monthly cap (recommended)", "h": { "S": 16, "M": 24, "L": 40 }, "perMonth": true },
+    { "id": "amsbucket", "group": "build", "phase": "build", "label": "Bucket for small enhancements and requests", "desc": "Drawn down through the additional request log, with a monthly hours cap (recommended)", "h": { "S": 16, "M": 24, "L": 40 }, "perMonth": true },
     { "id": "amsadmin", "group": "train", "phase": "train", "label": "Customer admin support (second line)", "desc": "Admin questions and problem analysis; response targets agreed separately (recommended)", "h": { "S": 8, "M": 12, "L": 16 }, "perMonth": true },
-    { "id": "amsrel", "group": "test", "phase": "test", "label": "Release regression check", "desc": "Check scripts and integrations after product updates (recommended)", "h": { "S": 2, "M": 4, "L": 8 }, "perMonth": true }
+    { "id": "amsrel", "group": "test", "phase": "test", "label": "Release regression check", "desc": "Checking scripts and integrations after product updates (recommended)", "h": { "S": 2, "M": 4, "L": 8 }, "perMonth": true },
+    { "id": "qsdesign", "group": "discover", "phase": "discover", "label": "Fit-to-standard discovery and solution design", "desc": "Walking through the standard workspaces, agreeing on the gaps, and signing the scope cap table", "h": { "S": 16, "M": 32, "L": 48 } },
+    { "id": "qsplat", "group": "platform", "phase": "platform", "label": "Tenant, users, and roles setup (within the caps)", "desc": "Sandbox and production settings, groups, and roles within the scope cap table", "h": { "S": 8, "M": 16, "L": 24 } },
+    { "id": "qsibom", "group": "build", "phase": "build", "label": "Items and BOMs: standard workspace configuration", "desc": "Standard item and BOM workspaces with capped fields and lifecycle states. No custom scripts", "h": { "S": 16, "M": 40, "L": 80 } },
+    { "id": "qsecm", "group": "build", "phase": "build", "label": "One standard engineering change workflow", "desc": "Standard change request and change order workflow, approvers, and notifications within the capped states", "h": { "S": 16, "M": 40, "L": 80 } },
+    { "id": "qsrep", "group": "build", "phase": "build", "label": "Standard views and dashboards (within the caps)", "desc": "Workspace views and up to 3 dashboards", "h": { "S": 4, "M": 8, "L": 16 } },
+    { "id": "qsload", "group": "integrate", "phase": "integrate", "label": "Sample data load (items and BOMs)", "desc": "Customer-prepared import files within the capped rows. The customer owns data quality", "h": { "S": 8, "M": 24, "L": 40 } },
+    { "id": "qsuat", "group": "test", "phase": "test", "label": "UAT support (1 round)", "desc": "Test scenarios, 1 UAT round, and fixes within the configured scope", "h": { "S": 8, "M": 16, "L": 32 } },
+    { "id": "qsgo", "group": "test", "phase": "test", "label": "Production cutover", "desc": "Moving the approved configuration to production and running a go-live check", "h": { "S": 4, "M": 8, "L": 16 } },
+    { "id": "qsadmin", "group": "train", "phase": "train", "label": "Customer admin training and handover", "desc": "2 sessions plus a configuration handover walkthrough", "h": { "S": 8, "M": 16, "L": 24 } },
+    { "id": "wfreq", "group": "discover", "phase": "discover", "label": "Requirements and MVP priority workshop", "desc": "Current pain points, must-have vs later requirements (MVP priority table), and success measures", "h": { "S": 8, "M": 16, "L": 24 } },
+    { "id": "wfdesign", "group": "discover", "phase": "discover", "label": "Workflow and workspace design", "desc": "States, transitions, approvers, fields, and notifications for one process", "h": { "S": 8, "M": 16, "L": 32 } },
+    { "id": "wfcfg", "group": "build", "phase": "build", "label": "Guided configuration with the customer admin", "desc": "You configure together with the customer admin, who builds part of it. Knowledge transfer is built in", "h": { "S": 24, "M": 40, "L": 64 } },
+    { "id": "wfscript", "group": "build", "phase": "build", "label": "Simple scripts and notifications", "desc": "Condition, validation, or action scripts and email notifications. Integrations excluded", "h": { "S": 8, "M": 16, "L": 40 } },
+    { "id": "wfpromo", "group": "platform", "phase": "platform", "label": "Sandbox-to-production promotion", "desc": "Moving or repeating the configuration in production and checking it", "h": { "S": 4, "M": 8, "L": 16 } },
+    { "id": "wfuat", "group": "test", "phase": "test", "label": "UAT support", "desc": "Support for the customer's test of the process; fixes stay within the agreed design", "h": { "S": 4, "M": 8, "L": 16 } },
+    { "id": "wfkt", "group": "train", "phase": "train", "label": "Admin knowledge transfer", "desc": "A walkthrough of the configuration so the customer admin can maintain it", "h": { "S": 4, "M": 8, "L": 16 } },
+    { "id": "wfgo", "group": "test", "phase": "test", "label": "Go-live support", "desc": "Support for the first live records, up to the go-live support hours cap", "h": { "S": 4, "M": 8, "L": 16 } },
+    { "id": "npidisc", "group": "discover", "phase": "discover", "label": "NPI discovery and alignment workshops", "desc": "Pain points, current stage-gate map, roles, and the deliverables inventory", "h": { "S": 12, "M": 24, "L": 48 } },
+    { "id": "npidesign", "group": "discover", "phase": "discover", "label": "Stage-gate design", "desc": "Stages, gate criteria, approvers, deliverables matrix, and reject or archive rules. Signed before the build", "h": { "S": 12, "M": 24, "L": 48 } },
+    { "id": "npiroles", "group": "platform", "phase": "platform", "label": "Project team roles and permissions", "desc": "Groups and roles for project leads, team members, and gate approvers", "h": { "S": 4, "M": 8, "L": 16 } },
+    { "id": "npitpl", "group": "build", "phase": "build", "label": "Project template build (per template)", "desc": "Phases, tasks, milestones, and checklists for one project template (product line)", "h": { "S": 24, "M": 48, "L": 96 } },
+    { "id": "npigate", "group": "build", "phase": "build", "label": "Gate review workflow", "desc": "Gate approvals, notifications, review records, and the link to design reviews", "h": { "S": 12, "M": 24, "L": 40 } },
+    { "id": "npirules", "group": "build", "phase": "build", "label": "Business rules and scripts", "desc": "Deliverable completeness checks, progress roll-up, stage aging and escalation, and create from template", "h": { "S": 8, "M": 24, "L": 48 } },
+    { "id": "npirisk", "group": "build", "phase": "build", "label": "Risks, lessons learned, and project summary", "desc": "Tabs or linked records for risks, lessons learned, and summary information", "h": { "S": 4, "M": 8, "L": 16 } },
+    { "id": "npistage", "group": "build", "phase": "build", "label": "Additional stage workspace", "desc": "A separate workspace for a sub-process with its own deliverables, such as technology maturity", "h": { "S": 16, "M": 24, "L": 40 } },
+    { "id": "npidash", "group": "build", "phase": "build", "label": "NPI dashboards and reports", "desc": "Portfolio view, gate status, and overdue deliverables inside Fusion Manage", "h": { "S": 4, "M": 12, "L": 24 } },
+    { "id": "npiimport", "group": "integrate", "phase": "integrate", "label": "Import of in-flight projects", "desc": "Loading active projects from customer-prepared files. Closed projects are excluded", "h": { "S": 8, "M": 16, "L": 24 } },
+    { "id": "npibi", "group": "integrate", "phase": "integrate", "label": "External BI reporting (Power BI) proof of concept", "desc": "Extraction through the REST API into a reporting database, plus dashboards. One observed case took 40h over 3 weeks", "h": { "S": 40, "M": 80, "L": 160 } },
+    { "id": "npiapqp", "group": "build", "phase": "build", "label": "APQP quality elements", "desc": "PPAP, control plan, and FMEA links. No observed actuals: M (standard) is an estimate (about 240h), and S (simple) and L (complex) are derived from it", "h": { "S": 120, "M": 240, "L": 360 } },
+    { "id": "npiuat", "group": "test", "phase": "test", "label": "UAT with one pilot project", "desc": "Running one real pilot project through the gates in the sandbox", "h": { "S": 4, "M": 16, "L": 32 } },
+    { "id": "npitrain", "group": "train", "phase": "train", "label": "Key user training and admin knowledge transfer", "desc": "Project leads, gate approvers, and the customer admin, not all users", "h": { "S": 4, "M": 12, "L": 24 } }
   ],
   "common": {
     "assumptions": [
@@ -36,9 +67,9 @@
       "Any work beyond the total estimated effort in this SOW"
     ],
     "changeControl": [
-      "Request and approve changes to scope, schedule, or effort with a written scope change request.",
+      "Changes to scope, schedule, or effort are requested and approved through a written scope change request.",
       "Each scope change request states the reason for the change, its impact (effort, schedule, and risk), and a revision history (+/− effort).",
-      "Log small requests of 4–20 hours in the additional request log. When the total reaches the 10% allowance, convert them into a scope change request."
+      "Small requests of 4–20 hours are logged in the additional request log. When their total reaches the 10% overrun allowance (10% of the estimated effort), they are converted into a scope change request."
     ]
   },
   "templates": [
@@ -47,10 +78,10 @@
       "model": "Discovery as capped T&M; build and go-live as fixed price (mixed by phase)",
       "items": [["mob","S"],["asis","M"],["tobe","M"],["plan","S"],["sandbox","S"],["access","S"],["ecm","S"],["uat","S"],["prod","S"],["hyper","S"],["admin","S"],["keyuser","S"],["close","S"]],
       "optional": [["dev","S"],["report","S"],["material","S"]],
-      "scope": ["Analysis of the current change process and future state (To-Be) design", "Configuration of the standard engineering change request (CR), engineering change order (CO), and change task workspaces, plus approval workflows", "Configuration of reference workspaces such as sites and approver lists", "UAT support, production tenant cutover, and hypercare", "Customer admin and key user training"],
+      "scope": ["Analysis of the current change process and future state (To-Be) design", "Configuration of the standard engineering change request (ECR), engineering change order (ECO), and change task workspaces, plus approval workflows", "Configuration of reference workspaces such as sites and approver lists", "UAT support, production tenant cutover, and hypercare", "Customer admin and key user training"],
       "deliverables": ["Current state (As-Is) analysis", "Future state (To-Be) design document", "Detailed implementation plan", "Configured engineering change workspaces (production tenant)", "UAT support materials", "Close-out report"],
-      "caps": ["Kickoff meeting up to 1 hour", "Current state analysis workshops up to 4 × 2 hours", "1 UAT round up to 2 days + defect fixes up to 5 days", "Tester training 2 hours × 2 sessions × 2 tracks", "Go-live support up to 16 hours"],
-      "exclusions": ["ERP and Vault integration", "Deviation (optional)", "Bulk migration of legacy change records", "End-user training"],
+      "caps": ["Kickoff meeting up to 1 hour", "Current state analysis workshops up to 4 × 2 hours", "1 UAT round with up to 2 person-days of support + defect fixes up to 5 person-days", "Tester training 2 hours × 2 sessions × 2 tracks", "Go-live support up to 16 hours"],
+      "exclusions": ["ERP and Vault integration", "Deviation unless the optional line is selected", "Bulk migration of legacy change records", "End-user training"],
       "milestones": [["Contract signed and mobilization", 20], ["Future state (To-Be) design approved", 30], ["UAT complete", 30], ["Go-live and close-out", 20]]
     },
     {
@@ -60,8 +91,8 @@
       "optional": [["webapp","S"],["report","S"],["admin","S"]],
       "scope": ["Current state analysis of items and BOMs, and definition of field ownership (ERP, PDM, PLM)", "Configuration of master and branch item workspaces and standard BOM views", "1 initial data load (based on data the customer prepares)", "1 validation round, UAT support, go-live, and hypercare"],
       "deliverables": ["Current state (As-Is) analysis", "Data field matrix", "Future state (To-Be) design document", "Configured Items and BOMs workspaces", "Data load results report", "Close-out report"],
-      "caps": ["Up to 1 validation round", "Defect fixes up to 5 days per UAT stage", "Up to 2 trial data loads + 1 production load", "Hypercare up to 16 hours"],
-      "exclusions": ["Web apps and extensions (optional: from mockup to PoC)", "ERP integration", "Portfolio, supplier, and quality functions (only attributes needed for the data load are included)", "Data cleansing (customer responsibility)"],
+      "caps": ["Up to 1 validation round", "Defect fixes up to 5 person-days per UAT stage", "Up to 2 trial data loads + 1 production load", "Hypercare up to 16 hours"],
+      "exclusions": ["Web apps and extensions (mockup to PoC) unless the optional line is selected", "ERP integration", "Portfolio, supplier, and quality functions (only attributes needed for the data load are included)", "Data cleansing (customer responsibility)"],
       "milestones": [["Contract signed and mobilization", 20], ["Future state (To-Be) design approved", 30], ["Initial data load and UAT complete", 30], ["Go-live and close-out", 20]]
     },
     {
@@ -76,24 +107,24 @@
       "milestones": [["Contract signed and mobilization", 30], ["Mapping confirmed", 30], ["Go-live and close-out", 40]]
     },
     {
-      "id": "found", "tag": "D", "name": "PLM foundation package", "desc": "Engineering change + Items and BOMs + Vault integration (A+B+C combined, duplicates removed)",
+      "id": "found", "tag": "D", "name": "PLM foundation package", "desc": "Engineering change + Items and BOMs + Vault integration (templates A, B, and C combined, with duplicate items removed)",
       "model": "Discovery as capped T&M → fixed price per function (mixed by phase; a SOW per phase is recommended)",
       "items": [["mob","M"],["asis","M"],["tobe","M"],["plan","M"],["matrix","S"],["sandbox","S"],["access","S"],["ecm","S"],["ibom","S"],["vault","M"],["load","S"],["uat","M"],["prod","M"],["hyper","S"],["admin","M"],["keyuser","M"],["close","M"]],
       "optional": [["dev","S"],["report","S"],["erp","M"],["webapp","S"],["material","S"]],
       "scope": ["Current state analysis of engineering change, items, and BOMs, and an integrated future state design", "Configuration of engineering change workspaces and workflows", "Configuration of master and branch items and BOMs, plus the initial data load", "Integration with Vault through the standard connector", "UAT, go-live, hypercare, and admin and key user training"],
       "deliverables": ["Current state analysis and future state design document", "Data field matrix", "Detailed implementation plan", "Configured engineering change, Items and BOMs, and integration (production)", "UAT support materials", "Close-out report"],
-      "caps": ["Workshops up to 8 × 2 hours", "2 UAT rounds, with defect fixes up to 5 days per round", "Go-live support up to 24 hours"],
-      "exclusions": ["ERP integration (optional)", "Web apps and extensions (optional)", "End-user training", "Legacy data cleansing"],
+      "caps": ["Workshops up to 8 × 2 hours", "2 UAT rounds, with defect fixes up to 5 person-days per round", "Go-live support up to 24 hours"],
+      "exclusions": ["ERP integration unless the optional line is selected", "Web apps and extensions unless the optional line is selected", "End-user training", "Legacy data cleansing"],
       "milestones": [["Contract signed and mobilization", 15], ["Future state design approved", 25], ["Build complete and UAT start", 25], ["UAT complete", 20], ["Go-live and close-out", 15]]
     },
     {
-      "id": "qms", "tag": "E", "name": "Quality management rollout", "desc": "Audit, NCR, CAPA, and RMA, OOTB first",
+      "id": "qms", "tag": "E", "name": "Quality management rollout", "desc": "Audit, NCR, CAPA, and RMA, starting from the standard (OOTB) configuration",
       "model": "Fixed price (based on the approved To-Be), train-the-trainer",
       "items": [["mob","S"],["asis","S"],["tobe","S"],["plan","S"],["qms","M"],["uat","S"],["prod","S"],["hyper","S"],["admin","S"],["keyuser","S"],["close","S"]],
       "optional": [["report","S"],["material","S"]],
       "scope": ["Current state analysis of quality processes and future state design", "Configuration of audit, nonconformance (NCR), corrective and preventive action (CAPA), and return (RMA) workspaces", "Links to items, suppliers, and engineering change", "UAT, go-live, and train-the-trainer for business champions"],
       "deliverables": ["Future state (To-Be) design document", "Configured quality workspaces", "Guidelines on what can and can't be changed", "Training materials (for trainers)", "Close-out report"],
-      "caps": ["1 pilot site", "1 UAT round + defect fixes up to 3 days", "Hypercare up to 16 hours"],
+      "caps": ["1 pilot site", "1 UAT round + defect fixes up to 3 person-days", "Hypercare up to 16 hours"],
       "exclusions": ["Migration of legacy quality records", "Integration with non-Autodesk systems", "Redesign of items and BOMs", "SOP revision and regulatory validation (customer responsibility)"],
       "milestones": [["Contract signed and mobilization", 20], ["Future state design approved", 30], ["UAT complete", 30], ["Go-live and close-out", 20]]
     },
@@ -104,7 +135,7 @@
       "optional": [["report","S"],["access","S"]],
       "scope": ["Current and future state design of supplier processes", "Configuration of supplier onboarding, approved vendor list (AVL) and performance, and supplier part numbers", "UAT support and go-live"],
       "deliverables": ["Current and future state design document", "Configured supplier workspaces", "Close-out report"],
-      "caps": ["1 alignment workshop of up to 3 hours", "UAT defect fixes up to 1 day"],
+      "caps": ["1 alignment workshop of up to 3 hours", "UAT defect fixes up to 1 person-day"],
       "exclusions": ["Internal supplier audits", "ERP integration of suppliers and supplier items (built by the customer)", "Scope from phase 2 onward (estimated separately)"],
       "milestones": [["Contract signed and mobilization", 25], ["Future state design approved", 35], ["Go-live and close-out", 40]]
     },
@@ -115,13 +146,13 @@
       "optional": [["load","S"],["uat","S"]],
       "scope": ["Configuration of reference data, approvers, and picklists for each target site", "Key user training per site", "Go-live support per site", "Site-requested enhancements (capped number)"],
       "deliverables": ["Site rollout plan (waves)", "Configuration completion sign-off per site", "Training records per site", "Close-out report"],
-      "caps": ["Metadata-level configuration only", "Up to N enhancements (state the number in the SOW)", "Cap on go-live support per site"],
+      "caps": ["Metadata-level configuration only", "Up to N enhancements (state the number in the SOW)", "Cap on go-live support hours per site (state the number in the SOW)"],
       "exclusions": ["Process and workflow changes", "New integrations", "Site data cleansing (customer responsibility)"],
-      "milestones": [["Contract signed", 20], ["Wave 1 complete", 40], ["All sites complete and close-out", 40]]
+      "milestones": [["Contract signed", 20], ["Site wave 1 complete", 40], ["All sites complete and close-out", 40]]
     },
     {
       "id": "ams", "tag": "H", "name": "Application support (AMS) retainer", "desc": "Monthly hours pool after go-live (recommended setup)",
-      "model": "Retainer (prepaid hours pool): monthly cap, unused hours expire at the end date, 15-day rule",
+      "model": "Retainer (prepaid hours pool): monthly cap, unused hours expire at the end date, 15-day rule (rescheduling or canceling within 15 days of the start date counts as use)",
       "items": [["amshealth","M"],["amsbucket","M"],["amsadmin","M"],["amsrel","M"]],
       "optional": [["admin","S"]],
       "scope": ["Monthly tenant health check and report", "Small enhancements and requests (drawn down through the additional request log)", "Second-line support for customer admins", "Regression checks of scripts and integrations after product updates"],
@@ -129,6 +160,39 @@
       "caps": ["Monthly usage cap = contracted monthly hours", "Response targets agreed separately in a support tier table", "No carryover of unused hours (or a one-time carryover to the next month only, as agreed)"],
       "exclusions": ["New functional projects (separate SOW)", "Autodesk product support (covered by the Autodesk support contract)", "First-line user support on the customer side"],
       "milestones": [["Prepaid for the term (or billed monthly)", 100]]
+    },
+    {
+      "id": "qstart", "tag": "I", "pm": 10, "name": "Quick-start pilot (capped)", "desc": "Standard Items and BOMs plus one change workflow on a capped scope; the customer tests",
+      "model": "Fixed price against a scope cap table; milestone payments tied to acceptance",
+      "items": [["mob","S"],["qsdesign","M"],["qsplat","M"],["qsibom","M"],["qsecm","M"],["qsrep","M"],["qsload","M"],["qsuat","M"],["qsgo","M"],["qsadmin","M"],["keyuser","M"],["hyper","S"],["close","S"]],
+      "optional": [["vault","S"],["material","S"]],
+      "scope": ["Fit-to-standard discovery and solution design for Items and BOMs and one engineering change process", "Configuration of the standard item, BOM, and change workspaces within the scope cap table", "Sample data load from customer-prepared files", "One UAT round, production cutover, and hypercare up to the cap", "Customer admin and key user training"],
+      "deliverables": ["Solution design document with the signed scope cap table", "Configured standard workspaces and one change workflow (production tenant)", "Import templates and load log", "UAT scenarios and results log", "Admin handover notes", "Close-out report"],
+      "caps": ["Users and roles: up to <N> named users and up to 5 roles", "Workspaces: standard item, BOM, and change workspaces only; up to <N> added fields in total", "Workflow: 1 change workflow with up to 8 states", "Dashboards: up to 3", "Data: up to <N> items and <N> BOM rows from customer-prepared files", "Training: 2 sessions per audience (admins and key users)", "Hypercare: up to 16 hours within 10 business days after go-live"],
+      "exclusions": ["Custom scripts, web apps, and extensions", "ERP integration (the Vault connector is optional)", "Migration of legacy change records and documents", "End-user training", "Anything beyond the scope cap table (handled by a scope change request)"],
+      "milestones": [["Contract signed and mobilization", 20], ["Solution design and scope cap table approved", 30], ["UAT complete", 30], ["Go-live and close-out", 20]]
+    },
+    {
+      "id": "wflow", "tag": "J", "pm": 8, "cont": 10, "name": "Single-process workflow (guided)", "desc": "One new process, such as a purchase request or NCR flow; the customer admin builds alongside you",
+      "model": "Prepaid hours or capped T&M on a best-effort basis; guided delivery (the customer admin builds alongside)",
+      "items": [["mob","S"],["wfreq","M"],["wfdesign","M"],["wfcfg","M"],["wfpromo","M"],["wfuat","M"],["wfkt","M"],["wfgo","M"],["close","S"]],
+      "optional": [["wfscript","M"],["keyuser","S"]],
+      "scope": ["Requirements and MVP priority for one business process", "Design of one workspace and workflow (states, approvers, fields, and notifications)", "Guided configuration in the sandbox with the customer admin, then promotion to production", "UAT support, admin knowledge transfer, and go-live support"],
+      "deliverables": ["MVP priority table and success measures", "Workflow design (states, transitions, and approvers)", "Configured workspace and workflow (production tenant)", "Admin knowledge-transfer notes", "Close-out note with the remaining backlog"],
+      "caps": ["Requirements workshops up to 2 × 2 hours", "1 workspace and 1 workflow with up to 10 states", "Guided configuration sessions up to 2 hours each, weekly", "1 UAT round", "Go-live support up to 8 hours"],
+      "exclusions": ["Integration with ERP or other systems", "Custom web apps or extensions", "Data migration", "End-user training", "Production hardening of any proof-of-concept code"],
+      "milestones": [["Requirements and MVP priority agreed", 30], ["Workflow demo approved in the sandbox", 40], ["Production go-live and handover", 30]]
+    },
+    {
+      "id": "npi", "tag": "K", "name": "NPI stage-gate projects", "desc": "Project templates with gates, deliverables, and approvals for new product introduction",
+      "model": "Discovery and stage-gate design as capped T&M; template build at fixed price after the gate and deliverables matrix is signed",
+      "items": [["mob","S"],["npidisc","M"],["npidesign","M"],["npiroles","M"],["npitpl","M"],["npigate","M"],["npirules","M"],["npirisk","M"],["npidash","M"],["npiuat","M"],["npitrain","M"],["hyper","S"],["close","S"]],
+      "optional": [["npistage","M"],["npiimport","M"],["npibi","S"],["npiapqp","M"],["vault","S"]],
+      "scope": ["NPI discovery and stage-gate design (stages, gates, deliverables, and approvers)", "Configuration of the project template, gate review workflow, and business rules", "Risks, lessons learned, and NPI dashboards", "UAT with one pilot project, and go-live support for the first live gates", "Key user training and admin knowledge transfer"],
+      "deliverables": ["Stage-gate design with the signed gate and deliverables matrix", "Configured project template, gate workflow, and rules (production tenant)", "NPI dashboards", "Pilot project UAT log", "Training materials for project leads and gate approvers", "Close-out report with value received and next steps"],
+      "caps": ["Project templates: <N> (each additional template is a scope change)", "Stages and gates: up to <N>, as defined in the signed matrix", "Discovery workshops up to 3 × 2 hours", "1 pilot project through UAT", "Go-live support up to 16 hours during the first live gates"],
+      "exclusions": ["APQP quality elements (PPAP, control plan, and FMEA) unless the optional line is selected", "Migration of closed or historical projects", "ERP or PDM integration unless the optional line is selected", "External BI reporting unless the optional line is selected", "Training for all users"],
+      "milestones": [["Mobilization (sponsor and pilot project named)", 15], ["Stage-gate design and deliverables matrix signed", 25], ["Project template demo approved", 25], ["UAT with the pilot project complete", 20], ["First live gate and close-out", 15]]
     }
   ],
   "ui": {
@@ -152,7 +216,7 @@
     "print": "Print or save as PDF",
     "model": "Recommended commercial model",
     "milestones": "Billing milestones (recommended)",
-    "pct": "Share",
+    "pct": "Share of total",
     "amount": "Reference amount",
     "phase": "Phase",
     "item": "Line item",

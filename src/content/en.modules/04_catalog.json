@@ -4,64 +4,64 @@
   "group": "sell",
   "title": "Scope, effort, and duration of the *17 most common* project types",
   "short": "Project types",
-  "goal": "Learn the purpose, line items, observed effort, duration, and pitfalls of 17 types of Autodesk Fusion Manage projects, so you can put together the fixed-scope packages a new partner can sell first.",
+  "goal": "Learn the purpose, line items, effort and duration seen in real project records, and pitfalls of 17 types of Autodesk Fusion Manage projects, so you can put together the fixed-scope packages a new partner can sell first.",
   "facts": [["Study time", "40 min"], ["Audience", "Sales, PMs, and consultants"], ["Outputs", "2–3 first packages"]],
   "blocks": [
-    { "t": "lead", "text": "The observed program spanned dozens of projects, but they group into 17 types. Each type has **recurring line items, recurring causes of delay, and recurring pitfalls**. Once you know the type, half of the estimate and SOW is already done." },
+    { "t": "lead", "text": "The real program this guide is based on (one multinational manufacturer with dozens of sites, about 10 years of records) spanned dozens of projects, but they group into 17 types. Each type has **recurring line items, recurring causes of delay, and recurring pitfalls**. Once you know the type, half of the estimate and SOW is already done." },
 
-    { "t": "sec", "id": "overview", "text": "At a glance" },
+    { "t": "sec", "id": "overview", "text": "17 project types at a glance" },
     { "t": "table", "title": "Project type summary", "head": ["Type", "Typical effort range", "Observed duration", "Difficulty"], "rows": [
-      ["Tenant setup and go-live", "Sandbox 24–60h + go-live 46–156h", "About 5 weeks to go-live", "Low"],
-      ["Engineering change (ECR/ECO) pilot", "Build 180–540h; about 1,070h for the full chain including deviation", "13–14 months to go-live at 2 sites", "Medium"],
-      ["Items and BOMs", "Build 280–760h; about 960h including assessment, design, and mockup", "About 12 months to an approved design", "High"],
-      ["Deviation", "112–240h + UAT support 112h", "Deviation UAT planned at about 2 weeks → about 4 weeks actual", "Medium"],
-      ["Engineering change extension (sequential tasks, multiple ECOs)", "Started at 40h → 536h", "15–20 months or more", "High"],
-      ["Product hierarchy and classification", "60–200h", "Planned about 7 weeks → about 15 months", "Low–medium"],
-      ["Product portfolio and obsolescence (PPM)", "160–709h", "More than 18 months", "High"],
-      ["Supplier management", "200–450h", "Planned about 6 months → still in UAT at about month 17", "Medium"],
+      ["Tenant setup and go-live", "Sandbox 24–60h + go-live 46–156h", "About 5 weeks from the end of UAT to go-live", "Low"],
+      ["Engineering change (ECR/ECO) pilot", "Build 180–540h; about 1,070h for the whole pilot including deviation, plus current-state analysis", "13–14 months from current-state analysis to go-live at 2 sites", "Medium"],
+      ["Items and BOMs", "Build 280–760h; about 960h including assessment, design, and mockup", "About 12 months from workstream start to an approved design; about 25 months to the end of phase 1", "High"],
+      ["Deviation", "112–240h + UAT support 112h", "Deviation UAT at a new site: planned about 2 weeks, took about 4 weeks", "Medium"],
+      ["Engineering change extension (sequential tasks, multiple ECOs)", "Started as a 40h request and grew to 536h (13×)", "About 15 months from the first future-state design draft to go-live at existing sites; more than 20 months at a newly added site", "High"],
+      ["Product hierarchy and classification", "60–200h", "Planned about 7 weeks; took about 15 months from mobilization to close-out (see the type details)", "Low–medium"],
+      ["Product portfolio and obsolescence (PPM)", "160–709h", "Scope still not final after more than 18 months", "High"],
+      ["Supplier management", "200–450h", "Planned about 6 months; still in UAT about 17 months after mobilization", "Medium"],
       ["Quality management (audit, NCR, CAPA, RMA)", "240–480h", "Planned about 5 months", "Medium"],
-      ["Asset management (calibration, preventive maintenance) PoC", "368–800h", "Planned about 7 months → UAT at about month 11", "Medium–high"],
+      ["Asset management (calibration, preventive maintenance) PoC", "368–800h", "Planned about 7 months; customer testing and UAT started about 11 months after mobilization (estimated)", "Medium–high"],
       ["Initial data load", "48–200h", "About 3 weeks for the mBOM load", "Medium"],
       ["Autodesk Vault–Fusion Manage integration", "40–176h", "1–5 months with the connector approach", "Medium"],
-      ["ERP integration", "120–264h per interface (support model)", "About 3 months per milestone; about 1 year with a general-purpose iPaaS", "High"],
+      ["ERP integration", "120–264h per interface (support model)", "About 3 months per milestone, from \"integration ready\" to close-out; about 1 year as a project on a general-purpose integration platform (iPaaS)", "High"],
       ["Reports and dashboards", "40–160h (estimated)", "Not recorded", "Low"],
-      ["Legacy PLM migration", "Discovery 200–721h", "Put on hold at about 7.5 months", "Very high"],
+      ["Legacy PLM migration", "Discovery 200–721h", "Planned about 6 months; put on hold about 7.5 months after mobilization, after the ERP upgrade roadmap surfaced late", "Very high"],
       ["Admin training and self-sufficiency", "16–360h", "3–5 months", "Low–medium"],
       ["Site expansion (rollout)", "About 1 person-day per site + 7.5–10 person-days per enhancement", "Quarterly waves, 9 quarters planned", "Medium"]
-    ], "note": "Effort uses the S–L benchmarks from [[estimate|03 Scoping and estimating]]; durations are observed at enterprise multi-site customers. Difficulty is a recommended rating based on the observed size of overruns and delays." },
-    { "t": "tiles", "title": "What comes first", "items": [
-      { "tag": "1 · Foundation", "title": "Three things to set up first", "text": "Every later capability builds on these.", "items": ["Tenant setup and go-live", "Engineering change (ECR/ECO) pilot", "Items and BOMs"] },
-      { "tag": "2 · Extend", "title": "Add processes", "text": "Add them one at a time after the foundation is live.", "items": ["Deviation", "Engineering change extension", "Product hierarchy and PPM", "Supplier, quality, and asset management"] },
-      { "tag": "3 · Connect", "title": "Integration and data", "text": "Prove them at the pilot site first, then connect.", "items": ["Initial data load", "Vault integration", "ERP integration", "Reports and dashboards", "Legacy PLM migration"] },
-      { "tag": "4 · Self-sufficiency", "title": "Customer self-sufficiency and expansion", "text": "Put these in the contract from the start so the next phase can open.", "items": ["Admin training and self-sufficiency", "Site expansion (rollout)"] }
+    ], "note": "Effort uses the S (small) to L (large) benchmarks from [[estimate|03 Scoping and estimating]]; durations are observed at enterprise multi-site customers. Difficulty is a recommended rating based on the observed size of overruns and delays." },
+    { "t": "tiles", "title": "Which project types to start with", "items": [
+      { "icon": "gear", "tag": "1 · Foundation", "title": "Three things to set up first", "text": "Every later capability builds on these.", "items": ["Tenant setup and go-live", "Engineering change (ECR/ECO) pilot", "Items and BOMs"] },
+      { "icon": "expand", "tag": "2 · Extend", "title": "Adding processes", "text": "Best added one at a time after the foundation is live.", "items": ["Deviation", "Engineering change extension", "Product hierarchy and PPM", "Supplier, quality, and asset management"] },
+      { "icon": "network", "tag": "3 · Connect", "title": "Integration and data", "text": "We suggest proving them at the pilot site first, then connecting.", "items": ["Initial data load", "Vault integration", "ERP integration", "Reports and dashboards", "Legacy PLM migration"] },
+      { "icon": "personal-development", "tag": "4 · Self-sufficiency", "title": "Customer self-sufficiency and expansion", "text": "Including these in the contract from the start helps open the next phase.", "items": ["Admin training and self-sufficiency", "Site expansion (rollout)"] }
     ] },
-    { "t": "p", "text": "The observed sequence was: define data field ownership first, build development workspaces in the sandbox, and run **non-integrated engineering change** at the pilot site first. Integrations came after that, and the production tenant was set up last. Because item release is possible only through a change order (CO), run **engineering change before or alongside Items and BOMs**. The customer's priorities followed the same order: \"Items and BOMs at the center → portfolio → assets and suppliers.\"" },
+    { "t": "p", "text": "The observed sequence was: define data field ownership first, build development workspaces in the sandbox, and run **non-integrated engineering change** at the pilot site first. Integrations came after that, and the production tenant was set up last. Because item release is possible only through a change order (CO), we recommend running **engineering change before or alongside Items and BOMs**. The customer's priorities followed the same order: \"Items and BOMs at the center → portfolio → assets and suppliers.\"" },
 
-    { "t": "sec", "id": "foundation", "text": "Foundation types" },
+    { "t": "sec", "id": "foundation", "text": "Foundation project types" },
     { "t": "details", "items": [
       { "title": "Tenant setup and go-live", "blocks": [
         { "t": "p", "text": "**Purpose** Set up the sandbox (development) tenant, move the configuration that passed UAT to the production tenant, and start operations." },
         { "t": "list", "title": "Typical line items", "ordered": true, "items": [
-          "Choose the data center (region) to match the customer's data protection requirements",
-          "Confirm the tenant name (it can't be changed later), set up partner access, remove unneeded apps, and apply branding",
-          "Post-UAT cleanup: tidy the script library, consolidate approver lists, and set numbering start values",
+          "Data center (region) selection to match the customer's data protection requirements",
+          "Tenant name confirmation (it can't be changed later), partner access setup, removal of unneeded apps, and branding",
+          "Post-UAT cleanup: script library tidy-up, approver list consolidation, and numbering start values",
           "Autodesk operations clones dev to production; smoke test (including the customer's full approval scenario, about 30 minutes)",
-          "Confirm groups and roles; purge test records",
-          "Migrate in-flight change records; coordinators set up task templates and site approvers",
-          "Deactivate consultant accounts in the production tenant"
+          "Group and role confirmation; purge of test records",
+          "Migration of in-flight change records; coordinators set up task templates and site approvers",
+          "Deactivation of consultant accounts in the production tenant"
         ] },
         { "t": "table", "head": ["Item", "Details"], "rows": [
           ["Deliverables", "Tenant setup record, smoke test results, go-live checklist, as-built configuration document"],
-          ["Observed effort", "Sandbox estimate 40h (actual 58h), development workspaces in the sandbox 88h, pilot go-live 46h. Task sheet including in-flight record migration 78h → stated total 156h (19.5 person-days). Post-UAT cleanup 16h, go-live support 16h"],
-          ["Observed duration", "About 5 weeks to go-live (week 1 cleanup, week 2 clone and smoke test, week 3 groups and training, weeks 4–5 migration and coordinator setup). After that, each dev-to-production release took about 2 days outside business hours + about 2 weeks of production verification testing"],
+          ["Observed effort", "Sandbox estimate 40h (actual 58h), development workspaces in the sandbox 88h. Pilot go-live 46h (production tenant setup including in-flight record migration). The go-live task sheet lists 78h of tasks (post-UAT cleanup 16h + those 46h + go-live support 16h) but states a total of 156h (19.5 person-days), twice the listed tasks, without giving a reason"],
+          ["Observed duration", "About 5 weeks from the end of UAT to go-live (week 1 cleanup, week 2 clone and smoke test, week 3 groups and training, weeks 4–5 migration and coordinator setup). After that, each dev-to-production release took about 2 days outside business hours + about 2 weeks of production verification testing"],
           ["Roles needed", "PM, implementation consultant, customer admin, coordinator, Autodesk operations (clone)"],
           ["Prerequisites and dependencies", "UAT complete; production sites, users, coordinators, and approver lists confirmed in writing; same data center as the development tenant"]
         ] },
         { "t": "list", "title": "Common pitfalls", "items": [
-          "Unclear pilot scope: whether a third site was included flipped a few days before go-live, and its users weren't registered. Confirm the scope in writing before go-live.",
-          "Features that passed in dev failed only in production. Retesting in production is mandatory, but you can shorten it to a 1-day focused check of core templates, approval lists, and 1–2 core scenarios.",
-          "Additional sandboxes are nonstandard and paid. Confirm the number and type of tenants at the contract stage.",
-          "In one case, the hosting region had to be moved to test with real data. Decide the region on day one."
+          "Unclear pilot scope: whether a third site was included flipped a few days before go-live, and its users weren't registered. We recommend confirming the scope in writing before go-live.",
+          "Features that passed in dev failed only in production. Retesting in production is strongly recommended, but you can shorten it to a 1-day focused check of core templates, approval lists, and 1–2 core scenarios.",
+          "Additional sandboxes are nonstandard and paid. It helps to confirm the number and type of tenants at the contract stage.",
+          "In one case, the hosting region had to be moved to test with real data. We recommend deciding the region on day one."
         ] }
       ] },
       { "title": "Engineering change (ECR/ECO) pilot", "blocks": [
@@ -76,16 +76,16 @@
         ] },
         { "t": "table", "head": ["Item", "Details"], "rows": [
           ["Deliverables", "Current-state and future-state design documents, configuration document, 18 UAT scripts, 3-level training materials (general, advanced, admin), import template for in-flight records"],
-          ["Observed effort", "About 1,070h for the chain including deviation, plus current-state analysis. Build estimate 384h → actual 385h; future-state design 120h → 129h"],
-          ["Observed duration", "About 13–14 months from current-state analysis to pilot go-live at 2 sites. UAT passed 18/18 at about month 10"],
+          ["Observed effort", "About 1,070h for the whole pilot including deviation, plus current-state analysis. Build: estimate 384h, actual 385h. Future-state design: estimate 120h, actual 129h"],
+          ["Observed duration", "About 13–14 months from current-state analysis to pilot go-live at 2 sites. All 18 UAT scripts passed about 10 months after current-state analysis began"],
           ["Roles needed", "PM, business consultant (change management lead, scripts), implementation consultant. Customer: change coordinators, site key users, CCB, admin team"],
-          ["Prerequisites and dependencies", "Approver lists per site, numbering scheme decision, production tenant. Plan together with Items and BOMs, since the two connect through release"]
+          ["Prerequisites and dependencies", "Approver lists per site, numbering scheme decision, production tenant. Best planned together with Items and BOMs, since the two connect through release"]
         ] },
         { "t": "list", "title": "Common pitfalls", "items": [
-          "Changing workspaces and scripts during UAT broke links in existing test records. Freeze the configuration during UAT.",
-          "Users who didn't belong to a group got no notifications or task lists. Add group assignment to the pre-UAT checks.",
-          "In discovery, ask early about three gaps the standard change template leaves: a single change register, multiple approval boards per site, and task list review before approval.",
-          "In about 11 months after go-live, about 130 change requests came in, and about 1 in 10 was rejected by the CCB. Propose an operations support contract alongside the project ([[support|12 Support and adoption]])."
+          "Changing workspaces and scripts during UAT broke links in existing test records. We recommend freezing the configuration during UAT.",
+          "Users who didn't belong to a group got no notifications or task lists. It helps to add group assignment to the pre-UAT checks.",
+          "In discovery, it helps to ask early about three gaps the standard change template leaves: a single change register, multiple approval boards per site, and task list review before approval.",
+          "Change requests kept coming after go-live: about 130 in about 11 months, and the CCB rejected about 1 in 10. Without a request tracker and a CCB, they turn into runaway customization, so we recommend proposing an operations support contract alongside the project ([[support|12 Support and adoption]])."
         ] }
       ] },
       { "title": "Items and BOMs (master/branch, eBOM → mBOM, web apps)", "blocks": [
@@ -103,50 +103,50 @@
         ] },
         { "t": "table", "head": ["Item", "Details"], "rows": [
           ["Deliverables", "Current-state document, Future State, To-Be configuration specification, as-built configuration document, web apps and installation guide, ERP field mapping workbook, UAT issue log"],
-          ["Observed effort", "Assessment 244h (actual 277.75h), future-state design 40h → 125.25h, mockup 42h, build 552h (69 person-days). Expansion-site UAT and production release 256h. Remaining pilot UAT 145h → 664h including expansion"],
-          ["Observed duration", "About 12 months to an approved design (about 3 months behind plan), about 21 months to UAT readiness, about 25 months to the end of phase 1. The first site go-live in the expansion phase slipped by more than 10 months"],
+          ["Observed effort", "Assessment 244h (actual 277.75h), future-state design 40h → 125.25h, mockup 42h, build 552h (69 person-days). First contract cycle: expansion-site UAT and production release 256h. Second contract cycle: a separate request to finish the pilot's remaining UAT steps and then the expansion started at 145h and was raised to 664h to match the program budget, with no scope change (the 664h doesn't include the 256h)"],
+          ["Observed duration", "Counted from the start of the workstream: about 12 months to an approved design (about 3 months behind plan), about 21 months to UAT readiness, and about 25 months to the end of phase 1. The first site go-live in the expansion phase slipped more than 10 months past its plan date. For why this program slipped and what you can control, see [[roadmap|13 Roadmap]]"],
           ["Roles needed", "Implementation consultant (architect), business consultant (web app design, scripts), web developer. Customer: master data team, ERP team, integration team, key users (about 20% per week)"],
           ["Prerequisites and dependencies", "Engineering change (the release path), part numbering decision, data load tool, ERP and Vault integration schedule"]
         ] },
         { "t": "list", "title": "Common pitfalls", "items": [
-          "The web apps became the critical path for UAT. Source code licensing, a security review (13 recommended actions, about 31h of development and testing), and developer availability stalled UAT. Agree on licensing, hosting, security, and support ownership before mobilization.",
-          "Auto-numbering wasn't possible because the part numbering scheme hadn't been decided. Lock it in as a discovery deliverable.",
-          "The pilot site closed, so the pilot moved to another site at about month 16. Document your pilot site selection criteria.",
-          "The ERP side built a separate interface version, causing 2–4 weeks of integration rework. Leave immature components out of UAT round 1."
+          "The web apps became the critical path for UAT. Source code licensing, a security review (13 recommended actions, about 31h of development and testing), and developer availability stalled UAT. We recommend agreeing on licensing, hosting, security, and support ownership before mobilization.",
+          "Auto-numbering wasn't possible because the part numbering scheme hadn't been decided. We suggest locking it in as a discovery deliverable.",
+          "The pilot site closed, so the pilot moved to another site at about month 16, one of the three reasons this program slipped. We recommend documenting your pilot site selection criteria.",
+          "The ERP side built a separate interface version, causing 2–4 weeks of integration rework. It's safer to leave immature components out of UAT round 1."
         ] }
       ] }
     ] },
 
-    { "t": "sec", "id": "process", "text": "Process extension types" },
+    { "t": "sec", "id": "process", "text": "Process extension project types" },
     { "t": "details", "items": [
       { "title": "Deviation", "blocks": [
         { "t": "p", "text": "**Purpose** Approve time-limited temporary changes (deviations) and manage pre-expiry alerts, automatic expiry, and renewal." },
         { "t": "list", "title": "Typical line items", "ordered": true, "items": [
           "Basic workspace configuration",
-          "Task automation: automatically create adjustment tasks for each design authority and affected-site coordinator",
+          "Task automation: automatic creation of adjustment tasks for each design authority and affected-site coordinator",
           "Workflow automation: warning 1 week before expiry, automatic expiry",
           "Renewal workflow: reapproval and a renewal count",
-          "Create a CR from a deviation (reason required, linked both ways)",
+          "CR creation from a deviation (reason required, linked both ways)",
           "UAT support: training materials (about 2 weeks), 1 tester training session × 2h, 1 round up to 3 days, defect fixes up to 2 days"
         ] },
         { "t": "table", "head": ["Item", "Details"], "rows": [
           ["Deliverables", "Configuration, deviation UAT training materials (with presenter notes), UAT scripts"],
           ["Observed effort", "Build 228h (actual 220h, approved the same day), UAT support 112h. The UAT support block alone is about 14 person-days"],
-          ["Observed duration", "Deviation UAT at about month 12 of the engineering change pilot. Deviation UAT at a new site: planned about 2 weeks → about 4 weeks actual"],
+          ["Observed duration", "Deviation UAT at about month 12 of the engineering change pilot (counted from its current-state analysis). Deviation UAT at a new site: planned about 2 weeks, took about 4 weeks"],
           ["Roles needed", "Business consultant. Customer: coordinators, design authority owners, approvers"],
-          ["Prerequisites and dependencies", "CR workspace (deviation → CR), approver lists. Without ERP integration, replace it with a manual \"block ERP item\" step"]
+          ["Prerequisites and dependencies", "CR workspace (deviation → CR), approver lists. Without ERP integration, a manual \"block ERP item\" step can replace it"]
         ] },
         { "t": "list", "title": "Common pitfalls", "items": [
-          "Deviation UAT slipped because there was no approver list. List the approver list as a prerequisite.",
-          "If you build from another consultant's requirements, check for mismatches with the testers before UAT.",
-          "Matching production-line printouts to the paper forms required print view rework. State output format requirements in the scope.",
-          "Merge the live ECR/ECO code and the deviation code before deviation UAT to avoid retesting."
+          "Deviation UAT slipped because there was no approver list. We recommend listing the approver list as a prerequisite.",
+          "If you build from another consultant's requirements, it helps to check for mismatches with the testers before UAT.",
+          "Matching production-line printouts to the paper forms required print view rework. We recommend stating output format requirements in the scope.",
+          "Merging the live ECR/ECO code and the deviation code before deviation UAT helps avoid retesting."
         ] }
       ] },
       { "title": "Engineering change extension (sequential tasks, multiple ECOs per ECR)", "blocks": [
         { "t": "p", "text": "**Purpose** Extend the live ECR/ECO and deviation solution so a new plant that issued tasks in sequence can adopt it too. The core features are sequential tasks, multiple ECOs per ECR, and stage-by-stage approval." },
         { "t": "list", "title": "Typical line items", "ordered": true, "items": [
-          "Document current problems: notification floods from bulk task creation, no task order, wrong ECO due dates, deletion of required template tasks",
+          "Documentation of current problems: notification floods from bulk task creation, no task order, wrong ECO due dates, deletion of required template tasks",
           "Onsite workshop (48h)",
           "Future-state design updates (v1 → v7, about 12 months to formal approval)",
           "Configuration: sequential task library script, multiple ECOs, stage-by-stage approval",
@@ -155,39 +155,39 @@
         ] },
         { "t": "table", "head": ["Item", "Details"], "rows": [
           ["Deliverables", "Future-state design v1–v7, implementation tracker, feature map, quick-start manual (up to 10 pages), close-out materials"],
-          ["Observed effort", "Started at 40h \"to get going\" → 536h (13×). Sequential tasks and multiple ECOs alone +288h"],
-          ["Observed duration", "About 15 months to go-live at existing sites, more than 20 months at the new site. Key user UAT planned 2–3 weeks → about 7 weeks; production UAT planned 1 week → about 3 weeks due to production-only defects"],
+          ["Observed effort", "Started as a 40h request \"to get going\" and grew to 536h (13×). Sequential tasks and multiple ECOs alone added 288h"],
+          ["Observed duration", "Counted from the first future-state design draft (v1): about 15 months to go-live at existing sites, more than 20 months at the new site. Key user UAT planned 2–3 weeks → about 7 weeks; production UAT planned 1 week → about 3 weeks due to production-only defects"],
           ["Roles needed", "Business consultant, implementation consultant. Customer: site change leads, key users, plant management (go-live approval), customer admin"],
           ["Prerequisites and dependencies", "A live engineering change solution; task templates and approval lists for the new site ready (customer's responsibility)"]
         ] },
         { "t": "list", "title": "Common pitfalls", "items": [
-          "Multiple ECOs were added to scope at future-state design v6. Freeze the approved future-state design and record later differences in the configuration document.",
-          "You can't block grid row deletion with permissions. A task in the middle of the sequence was deleted, and the record stalled. Prepare with a canceled status, a template restore function, and training.",
-          "Plant management postponed go-live approval four times. Agree in advance on a rule such as \"no response by the deadline counts as approval.\"",
-          "An estimate that started small grew 13 times. Sell discovery first as a fixed scope, then re-estimate the build ([[estimate|03 Scoping and estimating]])."
+          "Multiple ECOs were added to scope late, at future-state design v6 (the design went through v1–v7 and took about 12 months to approve). Sequential tasks and multiple ECOs alone added 288h. We recommend freezing the approved future-state design and recording later differences in the configuration document.",
+          "You can't block grid row deletion with permissions. A task in the middle of the sequence was deleted, and the record stalled. It helps to prepare with a canceled status, a template restore function, and training.",
+          "Plant management postponed go-live approval four times. Consider agreeing in advance on a rule such as \"no response by the deadline counts as approval.\"",
+          "An estimate that started small grew 13 times. We recommend selling discovery first as a fixed scope, then re-estimating the build ([[estimate|03 Scoping and estimating]])."
         ] }
       ] },
       { "title": "Product hierarchy and classification", "blocks": [
         { "t": "p", "text": "**Purpose** Replace scattered Excel classification registers (more than about 300,000 codes) with Fusion Manage workspaces that have approvals and ownership." },
         { "t": "list", "title": "Typical line items", "ordered": true, "items": [
           "Mobilization: stakeholders, roles, prerequisites, schedule, communication",
-          "Alignment workshops: align on the future-state design, define workflows, update the future-state design",
-          "Implementation: review input data, configure, import the hierarchy, validate and test, transfer knowledge to admins, support test script writing",
+          "Alignment workshops: alignment on the future-state design, workflow definition, future-state design update",
+          "Implementation: input data review, configuration, hierarchy import, validation and testing, knowledge transfer to admins, test script writing support",
           "UAT: run by the customer, defect fixes up to 1 day",
           "Go-live → 2 weeks of hypercare → close-out (outcomes, success criteria, next steps)"
         ] },
         { "t": "table", "head": ["Item", "Details"], "rows": [
           ["Deliverables", "Future-state design, import files, role-based training (about 32 authors, about 95 viewers), close-out materials"],
-          ["Observed effort", "62h → 133.5h (2.15×). The customer's extended testing added 57h"],
-          ["Observed duration", "Planned about 7 weeks → about 15 months from mobilization to close-out"],
+          ["Observed effort", "Estimate 62h, final 133.5h (2.15×). The customer's extended testing added 57h"],
+          ["Observed duration", "Planned about 7 weeks; took about 15 months from mobilization to close-out (see the pitfalls below)"],
           ["Roles needed", "Implementation consultant. Customer: product managers (authors), admin, data owners"],
           ["Prerequisites and dependencies", "Classification scheme finalized, data load by the customer. Attaching codes to products and items is out of scope"]
         ] },
         { "t": "list", "title": "Common pitfalls", "items": [
-          "The design changed from a 9-level hierarchy to the existing 5-digit code scheme. Make the scheme decision a condition for mobilization.",
-          "Duplicate-control limits in a single workspace forced a switch to a two-workspace structure.",
-          "The import files went through more than 7 cleansing passes and were split into 7 files because of their size. Set a cap on the number of cleansing iterations.",
-          "After go-live, a bulk owner change by the customer corrupted categories and required a purge and reload. Before bulk operations, export and test on a copy. Don't go live on the last day of the week."
+          "During design, the scheme changed from a 9-level hierarchy to the customer's existing classification codes, one of the reasons the work took about 15 months against a plan of about 7 weeks. We recommend making the scheme decision a condition for mobilization.",
+          "Duplicate control works only within a single workspace, so the design had to switch to a two-workspace structure. Where codes must be unique, consider separate workspaces from the start.",
+          "The import files went through more than 7 cleansing passes and were split into 7 files because of their size. We suggest setting a cap on the number of cleansing iterations.",
+          "After go-live, a bulk owner change by the customer corrupted categories and required a purge and reload. Before bulk operations, we recommend exporting and testing on a copy. It's safer not to go live on the last day of the week."
         ] }
       ] },
       { "title": "Product portfolio and obsolescence management (PPM)", "blocks": [
@@ -202,16 +202,16 @@
         ] },
         { "t": "table", "head": ["Item", "Details"], "rows": [
           ["Deliverables", "Future-state design, use cases, sprint backlog (about 55 tasks), configuration"],
-          ["Observed effort", "80h → 709h (8.9×), including +150h to correct PM hours missed during revisions"],
-          ["Observed duration", "Grew over about 20 months. PPM scope for phases 1 and 2 was still not final after more than 18 months; the actual obsolescence work took about 10 months"],
+          ["Observed effort", "First estimate 80h, final 709h (8.9×), including 150h added to correct PM hours missed during revisions"],
+          ["Observed duration", "Effort grew over about 20 months. PPM scope for phases 1 and 2 was still not final after more than 18 months; the actual obsolescence work took about 10 months"],
           ["Roles needed", "Senior implementation consultant, business consultant. Customer: product managers, S&OP and demand planning, IT lead"],
           ["Prerequisites and dependencies", "Product hierarchy and classification, Items and BOMs (SKU linking), engineering change (obsolescence → ECR)"]
         ] },
         { "t": "list", "title": "Common pitfalls", "items": [
-          "An extra 160h was approved before attributes and use cases were final. When items are still open, quote that part only as a range (band).",
-          "A design meeting concluded that \"revenue and margin KPIs don't belong in PLM,\" yet the KPI sprint stayed in the plan. Decide where KPIs live at mobilization.",
-          "Training a wide audience before UAT caused confusion. Run UAT with core product managers first, then widen by region.",
-          "Users pushed back that the obsolescence process was too complex for small cases. Design in a lightweight path (recommended)."
+          "The PPM work (160h) was added as a fixed number of hours while its attributes and use cases were still undefined. The scope then kept changing: it still wasn't final after more than 18 months, and the capability ended at 709h against a first estimate of 80h. While items are still open, we recommend quoting that part as a range (band), not a fixed number.",
+          "A design meeting concluded that \"revenue and margin KPIs don't belong in PLM,\" yet the KPI sprint stayed in the plan. It helps to decide where KPIs live at mobilization.",
+          "Training a wide audience before UAT caused confusion. We suggest running UAT with core product managers first, then widening by region.",
+          "Users pushed back that the obsolescence process was too complex for small cases. We recommend designing in a lightweight path."
         ] }
       ] },
       { "title": "Supplier management", "blocks": [
@@ -225,15 +225,15 @@
         ] },
         { "t": "table", "head": ["Item", "Details"], "rows": [
           ["Deliverables", "Future-state design V1 and V2, supplier workspaces and item relationships, review comments on UAT scripts"],
-          ["Observed effort", "Draft 80h → 200h → final 327.5h. Restart with a new core team +80h. 231.5h of 280h used before Phase 0 was rescoped. Phase 0 breakdown: requirements 16h, future-state design update 16h (actual 31.5h), implementation 26h, training support 4h, UAT support 6h, post-go-live support 4h, close-out 4h"],
-          ["Observed duration", "Planned about 6 months → still in UAT at about month 17"],
+          ["Observed effort", "First draft 80h, estimate 200h, final 327.5h. A restart with a new core team added 80h. Before Phase 0 was rescoped, 231.5h of 280h had been used. Phase 0 breakdown: requirements 16h, future-state design update 16h (actual 31.5h), implementation 26h, training support 4h, UAT support 6h, post-go-live support 4h, close-out 4h"],
+          ["Observed duration", "Planned about 6 months; still in UAT about 17 months after mobilization"],
           ["Roles needed", "Implementation consultant. Customer: purchasing and supplier development, admin (configures directly; the partner advises), contractor writing training materials"],
           ["Prerequisites and dependencies", "Items and BOMs branch items. Supplier master data migration and ERP sync are the customer's responsibility and out of scope"]
         ] },
         { "t": "list", "title": "Common pitfalls", "items": [
-          "After the onsite workshop, the customer widened the scope to sourcing, selection, and audit, and it was eventually cut back to a Phase 0 MVP. Define the scope required for go-live in writing first.",
-          "The future-state design had no business reviewer, so the consultant designed it alone. Make a named business reviewer a condition for mobilization.",
-          "The 4h of post-go-live support was dropped to fit the remaining hours. Protect support hours as a separate line item from the start.",
+          "After the onsite workshop, the customer widened the scope to sourcing, selection, and audit. By the time it was cut back to a Phase 0 MVP, 231.5h of the 280h had been used. We recommend defining the scope required for go-live in writing first.",
+          "The future-state design had no business reviewer, so the consultant designed it alone. We recommend making a named business reviewer a condition for mobilization.",
+          "The 4h of post-go-live support was dropped to fit the remaining hours. It helps to protect support hours as a separate line item from the start.",
           "The recommendation was to merge 3–4 UAT scripts into one end-to-end flow (branch item → supplier creation → supplier request → purchased part number)."
         ] }
       ] },
@@ -254,10 +254,10 @@
           ["Prerequisites and dependencies", "2 pilot sites confirmed, support from site leaders, quality modules prioritized into stages 1–3 (\"you can't build everything at once\")"]
         ] },
         { "t": "list", "title": "Common pitfalls", "items": [
-          "At another customer, customizing the quality workflows stalled, and they reverted to OOTB. Use the existing states, transitions, fields, and automation as they are, and train on OOTB.",
+          "At another customer, customizing the quality workflows stalled, and they reverted to OOTB. We recommend using the existing states, transitions, fields, and automation as they are, and training on OOTB.",
           "If scripts use state names instead of IDs, renaming a state becomes expensive.",
-          "State explicitly as out of scope: legacy record migration, integration with non-Autodesk systems, historical data cleanup, item and BOM redesign, and end-user training.",
-          "Record quality SOP updates and regulatory compliance validation as the customer's responsibility."
+          "We recommend stating explicitly as out of scope: legacy record migration, integration with non-Autodesk systems, historical data cleanup, item and BOM redesign, and end-user training.",
+          "It helps to record quality SOP updates and regulatory compliance validation as the customer's responsibility."
         ] }
       ] },
       { "title": "Asset management (equipment, calibration, preventive maintenance) PoC", "blocks": [
@@ -272,24 +272,24 @@
         ] },
         { "t": "table", "head": ["Item", "Details"], "rows": [
           ["Deliverables", "Current-state and future-state documents, test scripts, admin configuration guide"],
-          ["Observed effort", "368h → 610h (1.66×). +182h after future-state design, including 11 automation scripts (7 excluded); UAT and scripts +36h; 10% buffer used for notification changes and a 2-week UAT extension +24h"],
-          ["Observed duration", "Planned about 7 months → customer system testing and UAT started at about month 11 (estimated)"],
+          ["Observed effort", "Estimate 368h, final 610h (1.66×), after three revisions: +182h after future-state design, including 11 automation scripts (7 others explicitly excluded); +36h for UAT and script refinements; +24h for notification changes (using the 10% buffer, the overrun allowed without reapproval) and a 2-week UAT extension"],
+          ["Observed duration", "Planned about 7 months; customer system testing and UAT started about 11 months after mobilization (estimated)"],
           ["Roles needed", "Over 17 weeks: implementation consultant 2–16h per week, solution architect about 8h per week, business consultant 2–7h per week. Customer: facilities and quality staff, admin"],
           ["Prerequisites and dependencies", "Asset structure RFI (areas, buildings, equipment, tools, work centers, lines, service requests). Links to items and change come in phase 2"]
         ] },
         { "t": "list", "title": "Common pitfalls", "items": [
-          "The scope of automation scripts drives the effort. List included and excluded scripts by name (observed: 11 included, such as schedule calculation, recurring calibration and preventive maintenance creation, pass/fail evaluation, and notification routing).",
-          "Each plant had different processes and data. Set up a small global standardization group.",
-          "Existing asset data was thin. Fill the gaps with interviews and a standard collection template.",
-          "The customer asked when they'd take over the workspaces so they could write training guides and test scripts. Put the handover date in the plan."
+          "The scope of automation scripts drives the effort. We recommend listing included and excluded scripts by name (observed: 11 included, such as schedule calculation, recurring calibration and preventive maintenance creation, pass/fail evaluation, and notification routing).",
+          "Each plant had different processes and data. Consider setting up a small global standardization group.",
+          "Existing asset data was thin. Interviews and a standard collection template can fill the gaps.",
+          "The customer asked when they'd take over the workspaces so they could write training guides and test scripts. We recommend putting the handover date in the plan."
         ] }
       ] }
     ] },
 
-    { "t": "sec", "id": "connect", "text": "Integration and data types" },
+    { "t": "sec", "id": "connect", "text": "Integration and data project types" },
     { "t": "details", "items": [
       { "title": "Initial data load (master data, BOM)", "blocks": [
-        { "t": "p", "text": "**Purpose** Load the item master and BOMs, first as an initial load and then as updates. Use site filters so you don't overwrite data that integrations manage, and don't write back to the source." },
+        { "t": "p", "text": "**Purpose** Load the item master and BOMs, first as an initial load and then as updates. Site filters keep the load from overwriting data that integrations manage, and nothing is written back to the source." },
         { "t": "list", "title": "Typical line items", "ordered": true, "items": [
           "Current-state analysis (80h): alignment and mobilization, capability overview, requirement validation, gap analysis, findings and options",
           "Detailed planning (60h)",
@@ -299,40 +299,40 @@
         ] },
         { "t": "table", "head": ["Item", "Details"], "rows": [
           ["Deliverables", "Data structure and source documentation, field ownership matrix, import templates, sync tool operations guide"],
-          ["Observed effort", "Current state 80h (actual 89.5h), planning 60h, field matrix 32h → 68h, sync tool 48h. 163h used of a 200h fixed pool for subcontracted development"],
+          ["Observed effort", "Current state 80h (actual 89.5h), planning 60h, field matrix 32h (actual 68h), sync tool 48h. 163h used of a 200h fixed pool for subcontracted development"],
           ["Observed duration", "About 3 weeks for the mBOM load. Tool handover at about month 7 of the Items and BOMs build"],
           ["Roles needed", "Data consultant, tool developer. Customer: global data management team, ERP extract owner, admin"],
           ["Prerequisites and dependencies", "Stable source during the load window, a single extract format, frozen target definitions, attribute mapping approved and tested, upload schedule confirmed"]
         ] },
         { "t": "list", "title": "Common pitfalls", "items": [
-          "Scripts run during imports too. Before bulk operations, take an export or snapshot and test on a copy first.",
-          "Spaces in match keys created near-duplicate records, and leading zeros in codes were lost. Clean these up at the source extract.",
-          "In one case, ERP extract values were stored 100 times too large. Fix this in the extract query, not in a script.",
-          "Conservatively limit the number of records created or updated at once (for example, 1,000). Default values in a sync overwrite user edits.",
-          "In the production trial load (about 3,600 master and about 3,600 branch records), about 300 records lacked ownership or permission keys. Validate required fields before loading."
+          "Scripts run during imports too. Before bulk operations, we recommend taking an export or snapshot and testing on a copy first.",
+          "Spaces in match keys created near-duplicate records, and leading zeros in codes were lost. It helps to clean these up at the source extract.",
+          "In one case, ERP extract values were stored 100 times too large. We recommend fixing this in the extract query, not in a script.",
+          "We recommend conservatively limiting the number of records created or updated at once (for example, 1,000). Default values in a sync overwrite user edits.",
+          "In the production trial load (about 3,600 master and about 3,600 branch records), about 300 records lacked ownership or permission keys. It helps to validate required fields before loading."
         ] }
       ] },
       { "title": "Vault–Fusion Manage integration", "blocks": [
-        { "t": "p", "text": "**Purpose** Connect Vault (files) and Fusion Manage (records). Treat push or pull direction, the neutral viewer format for the cloud, and part number ownership as architecture decisions." },
+        { "t": "p", "text": "**Purpose** Connect Vault (files) and Fusion Manage (records). Push or pull direction, the neutral viewer format for the cloud, and part number ownership are treated as architecture decisions." },
         { "t": "list", "title": "Typical line items", "ordered": true, "items": [
-          "Decide integration direction and part number ownership (for example, a \"create in PLM first\" rule)",
-          "Check the Vault server and connector versions, and plan an upgrade strategy if needed",
-          "Classify how each Vault property is handled: field mapping / reference only / for permissions / not needed",
-          "Configure the standard connector (Vault → Fusion Manage)",
+          "Decision on integration direction and part number ownership (for example, a \"create in PLM first\" rule)",
+          "Vault server and connector version check, and an upgrade strategy if needed",
+          "Classification of how each Vault property is handled: field mapping / reference only / for permissions / not needed",
+          "Standard connector configuration (Vault → Fusion Manage)",
           "If needed, a Fusion Manage → Vault create button or webhook (separate scope)",
           "Functional testing → UAT → training on manually linking documents to items"
         ] },
         { "t": "table", "head": ["Item", "Details"], "rows": [
           ["Deliverables", "Property handling list, integration configuration, UAT scripts, user training materials"],
-          ["Observed effort", "5–15 days to go-live with the connector approach. Support for the customer's middleware build 176h, Vault proxy 80h, option-by-option estimates up to 20 person-days. A 960h draft for a partner-built approach was dropped"],
-          ["Observed duration", "1–5 months for connector-based projects. A general-purpose iPaaS took 35–82 days to go-live and about 1 year as a project. In one case, Vault version issues pushed the go-live target out by several months"],
+          ["Observed effort", "5–15 person-days of effort to go-live with the connector approach. Support for the customer's middleware build 176h, Vault proxy 80h, option-by-option estimates up to 20 person-days. A 960h draft for a partner-built approach was dropped"],
+          ["Observed duration", "1–5 months for connector-based projects. A general-purpose iPaaS took 35–82 person-days of effort to go-live and about 1 year as a project. In one case, Vault version issues pushed the go-live target out by several months"],
           ["Roles needed", "Solution architect, Vault specialist. Customer: Vault admin, infrastructure owner"],
           ["Prerequisites and dependencies", "Vault version, part number rules (25 characters or fewer, same format on both sides), Items and BOMs item workspace"]
         ] },
         { "t": "list", "title": "Common pitfalls", "items": [
-          "The Vault version was too old for the connector, so a server upgrade had to come first. Check the version during scoping.",
-          "The next connector release didn't support lifecycle state sync, so a proxy enhancement was requested and then canceled. Check product gaps before you estimate.",
-          "Manually linking documents to items was logged as a risk because of the burden on engineers. Estimate user training and the working time together."
+          "The Vault version was too old for the connector, so a server upgrade had to come first. We recommend checking the version during scoping.",
+          "The next connector release didn't support lifecycle state sync, so a proxy enhancement was requested and then canceled. It helps to check product gaps before you estimate.",
+          "Manually linking documents to items was logged as a risk because of the burden on engineers. We suggest estimating user training and the working time together."
         ] }
       ] },
       { "title": "ERP integration", "blocks": [
@@ -347,16 +347,16 @@
         ] },
         { "t": "table", "head": ["Item", "Details"], "rows": [
           ["Deliverables", "Current-state and future-state integration documents, master attribute list, use case document, SIT and UAT reports (approved by the customer), proxy (PoC)"],
-          ["Observed effort", "Support model 176–184h per interface, 104h → 264h with a proxy (2.5×), integration pool 400h. Definition advisory 9–14 person-days per system. A 145 person-day full-build estimate was rescoped to a support model of about 50 person-days"],
+          ["Observed effort", "Support model: 176–184h per interface. With a proxy added, one estimate grew from 104h to 264h (2.5×). Integration pool: 400h. Definition advisory: 9–14 person-days (72–112h) per system. A full-build estimate of 145 person-days (1,160h) was rescoped to a support model of about 50 person-days (400h)"],
           ["Observed duration", "About 3 months per milestone from \"integration ready\" to close-out. About 1 week for the ERP-side change approval for the integration account, and a defect support window of about 3 weeks"],
           ["Roles needed", "Integration SME, API specialist, solution architect. Customer: middleware team, ERP technical team, data platform team"],
           ["Prerequisites and dependencies", "Decision on the item master system, field ownership matrix, written ERP roadmap, ERP team time secured"]
         ] },
         { "t": "list", "title": "Common pitfalls", "items": [
-          "The proxy and the middleware both handled errors and overwrote each other. Agree that the proxy returns errors in the payload and the middleware handles them.",
-          "Resending an mBOM created duplicate rows in ERP, and an ECO sent without a BOM created a mixed BOM. Validate unreleased child items before the change board meets.",
-          "Operation number formats didn't match (5 digits declared vs. 3 digits in ERP). Align formats during mapping too.",
-          "Customer budget approval and ERP team availability were the most frequent causes of delay. Write customer test weeks into the contract as assumptions."
+          "The proxy and the middleware both handled errors and overwrote each other. A good practice is to agree that the proxy returns errors in the payload and the middleware handles them.",
+          "Resending an mBOM created duplicate rows in ERP, and an ECO sent without a BOM created a mixed BOM. We recommend validating unreleased child items before the change board meets.",
+          "Operation number formats didn't match (5 digits declared vs. 3 digits in ERP). It helps to align formats during mapping too.",
+          "Customer budget approval and ERP team availability were the most frequent causes of delay. We recommend writing customer test weeks into the contract as assumptions."
         ] }
       ] },
       { "title": "Reports and dashboards", "blocks": [
@@ -370,15 +370,15 @@
         ] },
         { "t": "table", "head": ["Item", "Details"], "rows": [
           ["Deliverables", "Reporting requirements list, sample dashboards and reports, reporting data model"],
-          ["Observed effort", "Current-state analysis 80h (actual 76.5h). No record of build effort. In another estimate, \"up to 5 dashboards\" swung widely during estimating: 45 → 2 → 10 person-days"],
-          ["Observed duration", "Not recorded. A dedicated reporting consultant joined at about month 8"],
+          ["Observed effort", "Current-state analysis 80h (actual 76.5h). No record of build effort. In another estimate, \"up to 5 dashboards\" swung widely between estimate versions: 45, then 2, then 10 person-days"],
+          ["Observed duration", "Not recorded. A dedicated reporting consultant joined at about month 8 of the 3-year agreement"],
           ["Roles needed", "Reporting consultant. Customer: BI and data team, management reporting owner"],
           ["Prerequisites and dependencies", "Reporting requirements reflected in the data model from day one; picklists instead of free text"]
         ] },
         { "t": "list", "title": "Common pitfalls", "items": [
-          "Standard reports are based on a single workspace and can't track time spent in each state. Capture timestamp fields with scripts.",
-          "The reporting workstream stalled while waiting for approval of extra hours for standard report training. Include training in scope from the start.",
-          "Metrics such as rankings of individual processing time can become subject to works council review. Design for aggregation at the process, team, or site level."
+          "Standard reports are based on a single workspace and can't track time spent in each state. Consider capturing timestamp fields with scripts.",
+          "The reporting workstream stalled while waiting for approval of extra hours for standard report training. We recommend including training in scope from the start.",
+          "Metrics such as rankings of individual processing time can become subject to works council review. It's safer to design for aggregation at the process, team, or site level."
         ] }
       ] },
       { "title": "Legacy PLM migration", "blocks": [
@@ -393,21 +393,21 @@
         ] },
         { "t": "table", "head": ["Item", "Details"], "rows": [
           ["Deliverables", "Gap analysis (documents and materials), future-state design v1–v3, master attribute list, effort and RACI workbook, session summaries"],
-          ["Observed effort", "About 60% of the 416h estimate went to discovery and current-state and future-state design. Re-estimate 721h (+73%); an additional 645h was split off as a separate request. Put on hold after 297h used; unused hours returned"],
-          ["Observed duration", "Planned about 6 months → on hold at about month 7.5 (for more than a year). About 5 months for leaders at 3 sites to approve the future-state design"],
+          ["Observed effort", "About 60% of the 416h estimate went to discovery and current-state and future-state design. The re-estimate was 721h (+73% over the 416h estimate); an additional 645h was split off as a separate request. Put on hold after 297h had been used; unused hours were returned"],
+          ["Observed duration", "Planned about 6 months; put on hold about 7.5 months after mobilization and stayed on hold for more than a year. Leaders at 3 sites took about 5 months to approve the future-state design"],
           ["Roles needed", "Solution architect, business consultant. Customer: site leaders, ERP lead, key users, admin"],
           ["Prerequisites and dependencies", "A written 24-month roadmap for ERP, middleware, and legacy support; a named customer integration lead; whether a connector exists for the ERP version in question"]
         ] },
         { "t": "list", "title": "Common pitfalls", "items": [
-          "The ERP upgrade roadmap (about 9 months + 12–15 months) surfaced only in month 5, and the project was put on hold. Get the roadmap before you estimate.",
-          "The demand to \"find every legacy process\" kept widening the scope. Move newly surfaced must-haves into a separate scope change request.",
-          "Fusion Manage automatic revisioning goes from Z to AA, but the existing ERP accepted only the A1 style. Check revision scheme constraints in discovery.",
-          "The legacy admin console ran on a single VM and allowed only 1–2 concurrent users. Factor access constraints into the schedule."
+          "The customer's ERP upgrade roadmap surfaced late: first patches, an OS upgrade, and a database upgrade over about 9 months, then a 12–15-month application upgrade. The project was put on hold about 7.5 months after mobilization. We recommend getting the roadmap before you estimate.",
+          "The demand to \"find every legacy process\" kept widening the scope. We suggest moving newly surfaced must-haves into a separate scope change request.",
+          "Fusion Manage automatic revisioning goes from Z to AA, but the existing ERP accepted only the A1 style. It helps to check revision scheme constraints in discovery.",
+          "The legacy admin console ran on a single VM and allowed only 1–2 concurrent users. We recommend factoring access constraints into the schedule."
         ] }
       ] }
     ] },
 
-    { "t": "sec", "id": "scale", "text": "Self-sufficiency and expansion types" },
+    { "t": "sec", "id": "scale", "text": "Self-sufficiency and expansion project types" },
     { "t": "details", "items": [
       { "title": "Admin training and self-sufficiency", "blocks": [
         { "t": "p", "text": "**Purpose** Get customer admins running the solution without the partner, in this order: **operational self-sufficiency (stage 1) → development self-sufficiency (stage 2)**." },
@@ -421,15 +421,15 @@
         ] },
         { "t": "table", "head": ["Item", "Details"], "rows": [
           ["Deliverables", "Admin guide, runbooks, recorded sessions, ownership and governance model (including a definition of \"low-risk change\")"],
-          ["Observed effort", "New feature briefings 16h. User access tool 80h (+24h for enhancements). Sync tool self-sufficiency 80h (8 days of self-sufficiency + 2 days of enhancements). 360h including admin tools. About 45 days planned for 6–8 super admins"],
+          ["Observed effort", "New feature briefings 16h. User access tool 80h (+24h for enhancements). Sync tool self-sufficiency 80h (8 person-days of self-sufficiency + 2 person-days of enhancements). 360h including admin tools. About 45 person-days in total over 3 years (about 15 a year) planned for 6–8 super admins"],
           ["Observed duration", "About 3–4 months for sync tool self-sufficiency. User access tool: planned about 6 weeks → about 5 months actual"],
           ["Roles needed", "Implementation consultant, original tool author. Customer: admin team"],
           ["Prerequisites and dependencies", "Source code license for custom tools, tool documentation, named admins"]
         ] },
         { "t": "list", "title": "Common pitfalls", "items": [
-          "Scripting was left out of admin training because it can't be taught in a day. Run script training as a separate track.",
-          "A third-party tool author became a single point of failure. Mitigate with training, licensing, and simplification.",
-          "Custom tools aren't covered by Autodesk support. Write the post-handover support owner into the contract ([[training|11 Training design]])."
+          "Scripting was left out of admin training because it can't be taught in a day. We suggest running script training as a separate track.",
+          "A third-party tool author became a single point of failure. Training, licensing, and simplification can mitigate this.",
+          "Custom tools aren't covered by Autodesk support. We recommend writing the post-handover support owner into the contract ([[training|11 Training design]])."
         ] }
       ] },
       { "title": "Site expansion (rollout)", "blocks": [
@@ -444,57 +444,87 @@
         { "t": "table", "head": ["Item", "Details"], "rows": [
           ["Deliverables", "Site expansion template (journey map), wave plan, per-site readiness checklist"],
           ["Observed effort", "About 1 person-day per site + 7.5–10 person-days per enhancement. Example: 33 sites × 1 day + 2 enhancements × 7.5 days = 48 person-days (57.6 person-days with 20% PM added)"],
-          ["Observed duration", "Quarterly waves (2/4/8/3/10/8/7/2/4 sites), about 48 sites planned over 9 quarters. In practice, many sites slipped by 5–14 months"],
+          ["Observed duration", "Quarterly waves of 2, 4, 8, 3, 10, 8, 7, 2, and 4 sites: about 48 sites planned over 9 quarters. In practice, many sites slipped 5–14 months behind their planned wave, waiting for works council approval or ERP upgrades (see the pitfalls below)"],
           ["Roles needed", "PM, implementation consultant. Customer: site change leads, pilot site key users, change management team"],
           ["Prerequisites and dependencies", "Pilot closed out, site data present in Fusion Manage, PDM and ERP status known for each site"]
         ] },
         { "t": "list", "title": "Common pitfalls", "items": [
-          "Expanding without change management left only 147 active users two years later, against a target of 3,000–5,000. Sell change management, champions, and active-user measurement together ([[support|12 Support and adoption]]).",
-          "Requests from new sites tried to change workflows at sites that were already live. Put a change request process and a CCB in place first.",
-          "Waves slipped while waiting for works council approval and because of ERP upgrades. Write site-specific prerequisites into the wave plan.",
-          "The contract stated that training and knowledge transfer weren't included unless listed as items. State what's included line by line."
+          "Expanding without change management left only 147 active users two years after go-live, against a target of 3,000–5,000. We recommend selling change management, champions, and active-user measurement together ([[support|12 Support and adoption]]).",
+          "Requests from new sites tried to change workflows at sites that were already live. It helps to put a change request process and a CCB in place first.",
+          "Waves slipped while waiting for works council approval and because of ERP upgrades. We recommend writing site-specific prerequisites into the wave plan.",
+          "The contract excluded training and knowledge transfer unless they were listed as items, so anything left off the list wasn't covered. We recommend stating what's included line by line."
         ] }
       ] }
     ] },
 
+    { "t": "sec", "id": "more", "text": "Project types in other Fusion Manage service records" },
+    { "t": "p", "text": "Other Fusion Manage service records show two things that the main program behind this guide doesn't: much smaller single-capability services, and delivered NPI work. They're useful for sizing first deals with smaller customers. Templates I–K in [[builder|17 SOW and estimate builder]] (quick-start pilot, single-process workflow, and NPI stage-gate projects) are built from them." },
+    { "t": "table", "title": "Single-capability services (observed)", "head": ["Service", "Effort and duration", "Delivery mode"], "rows": [
+      ["Pilot: standard Items and BOMs, change, and quality (proposal)", "52h", "Assisted pilot"],
+      ["Sandbox workflow configuration", "72h", "Delivered build"],
+      ["Custom app moved to the new UI", "80h", "Rework"],
+      ["Engineering purchase request, including knowledge transfer", "96h", "Guided (customer builds)"],
+      ["Panel production flow and NCR", "120h", "Guided (customer builds)"],
+      ["Full deployment, discovery to training", "120h + PM, about 3 months", "Assisted pilot"],
+      ["Vault–Fusion Manage connector (partner)", "120h, about 8 weeks", "Delivered build"],
+      ["Vault + Fusion Manage + connector baseline (sample SOW)", "About 416h, 12–14 weeks", "Capped fixed price"],
+      ["NPD stage-gate process, 4 stages", "432h (80–128h per stage)", "Delivered build"]
+    ], "note": "Most values are planned effort from request forms, task orders, and proposals, not final actuals. Proposal calendars are optimistic, so we recommend keeping the ×1.5 customer wait allowance on duration ([[estimate|03 Scoping and estimating]])." },
+    { "t": "callout", "kind": "rule", "title": "Stating the delivery mode in the SOW (recommended)", "items": ["**Assisted pilot**: you configure standard defaults and coach, and the customer tests.", "**Guided**: the customer admin builds alongside you, and knowledge transfer is part of the work.", "**Delivered build**: you design, configure, and test it yourself.", "The same scope can differ several times over in effort between these modes. The benchmarks in [[estimate|03 Scoping and estimating]] are delivered builds."] },
+    { "t": "details", "items": [
+      { "title": "NPI stage-gate projects", "blocks": [
+        { "t": "p", "text": "**Purpose** Run new product introduction as stage-gate projects from templates (phases, tasks, deliverables, gate reviews, and approvals), with status visible on dashboards." },
+        { "t": "list", "title": "Typical line items", "ordered": true, "items": ["Discovery: pain points, current stage-gate map, roles, and deliverables inventory", "Stage-gate design: stages, gate criteria, approvers, deliverables matrix, and reject and archive rules (signed before the build)", "Build: project template, gate review workflow, completeness and aging rules, risks and lessons learned, and dashboards", "UAT with one real pilot project", "Go-live support on the first live gates → close-out"] },
+        { "t": "table", "head": ["Item", "Details"], "rows": [
+          ["Deliverables", "Signed gate and deliverables matrix, configured project template and gate workflow, NPI dashboards, pilot UAT log, and training for project leads and approvers"],
+          ["Observed effort", "120h support bucket; 432h for a 4-stage process (80–128h per stage); external BI reporting proof of concept 40h. Estimates elsewhere: about 288–336h"],
+          ["Observed duration", "Business gates kept running for about a year after the build. Plan S (small) 6–10 weeks, M (medium) 3–5 months, L (large) 6–9 months (derived)"],
+          ["Roles needed", "Implementation consultant; optional reporting developer. Customer: NPI sponsor, project leads, gate approvers, and admin"],
+          ["Prerequisites and dependencies", "Named sponsor and pilot project; deliverables and approvers decided; Items and BOMs and documents in place if deliverables link to them"],
+          ["Size drivers", "Number of stages and gates, number of project templates, automation depth, separate sub-process workspaces, import of in-flight projects, and reporting relationships"]
+        ] },
+        { "t": "list", "title": "Common pitfalls", "items": ["NPI apps stalled when no sponsor or target users were named. We recommend making the sponsor and a pilot project conditions for mobilization.", "Decisions about gates and archive rules that were still open at the start added hours. It helps to get the matrix signed before the build.", "Reporting across related records (change → affected items → BOM) costs more than flat lists. We suggest sizing it as its own line.", "Template Library project solutions (NPI, innovation, and engineering projects) are separate templates, and some are previews with limited support. It helps to confirm which one you start from."] }
+      ] }
+    ] },
+
     { "t": "sec", "id": "packages", "text": "First project packages (recommended)" },
-    { "t": "p", "text": "As a new partner, follow the observed sequence (engineering change → Items and BOMs → integration) and start with 2–3 packages that have a **fixed scope + caps** (recommended). Effort is calculated from the benchmarks in [[estimate|03 Scoping and estimating]], following the rule that current-state analysis and future-state design are never reduced to S. The packages assume a single-site, mid-sized customer." },
+    { "t": "p", "text": "As a new partner, we recommend following the sequence used in the real program behind this guide (engineering change → Items and BOMs → integration) and starting with 2–3 packages that have a **fixed scope + caps**. Effort is calculated from the benchmarks in [[estimate|03 Scoping and estimating]], following the rule that current-state analysis and future-state design are never reduced to S (small). The packages assume a single-site, mid-sized customer." },
     { "t": "tiles", "items": [
-      { "tag": "Package A", "title": "Engineering change starter", "text": "Single site, non-integrated ECR/ECO", "items": [
+      { "icon": "cycle", "tag": "Package A", "title": "Engineering change starter", "text": "Single site, non-integrated ECR/ECO", "items": [
         "Scope: standard CR, CO, and task workspaces + about 4 reference workspaces (sites, approval lists). S 180h, based on about 45h per workspace",
-        "Caps: kickoff meeting up to 1h, 1 UAT round up to 2 days + defect fixes up to 5 days, tester training 2h × 2 sessions × 2 tracks, go-live support up to 16h",
+        "Caps: kickoff meeting up to 1h, 1 UAT round with up to 2 person-days of support + defect fixes up to 5 person-days, tester training 2h × 2 sessions × 2 tracks, go-live support up to 16h",
         "Exclusions: ERP and Vault integration, deviation (option S 112h), bulk migration of legacy ECRs (in-flight items close out the old way), end-user training"
       ] },
-      { "tag": "Package B", "title": "Items and BOMs foundation", "text": "Single-site master/branch, eBOM → mBOM", "items": [
+      { "icon": "3d-model", "tag": "Package B", "title": "Items and BOMs foundation", "text": "Single-site master/branch, eBOM → mBOM", "items": [
         "Scope: master and branch workspaces, standard BOM views, field ownership matrix, one initial load with the sync tool",
-        "Caps: 1 validation round (observed: 2–3 days returned when a second round wasn't needed), defect fixes up to 5 days per UAT stage, hypercare up to 16h",
+        "Caps: 1 validation round (observed: 2–3 person-days returned when a second round wasn't needed), defect fixes up to 5 person-days per UAT stage, hypercare up to 16h",
         "Exclusions: web apps (option: PoC starting with a 42h mockup), ERP integration, PPM, supplier, and quality (attributes for data load only), data cleansing (customer)",
         "Prerequisite: Package A live (item release path)"
       ] },
-      { "tag": "Package C", "title": "Vault integration quick start", "text": "Standard connector, Vault → Fusion Manage", "items": [
-        "Scope: 1 Vault, connector configuration, property handling classification and mapping, functional testing and UAT support (upper end of the observed 5–15 days)",
+      { "icon": "link", "tag": "Package C", "title": "Vault integration quick start", "text": "Standard connector, Vault → Fusion Manage", "items": [
+        "Scope: 1 Vault, connector configuration, property handling classification and mapping, functional testing and UAT support (upper end of the observed 5–15 person-days)",
         "Caps: fixed list of properties to map, hypercare up to 16h",
         "Exclusions: Vault upgrade, Fusion Manage → Vault creation (button, webhook, proxy), custom middleware",
         "Prerequisites: suitable Vault version, part number rules (25 characters or fewer, same format), Package B item workspace"
       ] }
     ] },
-    { "t": "table", "title": "Effort calculation by package", "head": ["Package", "Included line items (size · h)", "Base (h)", "PM 15%", "Contingency 20%", "Total effort", "Duration"], "num": [2, 3, 4], "rows": [
+    { "t": "table", "title": "Effort calculation by package", "head": ["Package", "Included line items (size S/M/L · h)", "Base (h)", "PM 15%", "Contingency 20%", "Total effort", "Duration"], "num": [2, 3, 4], "rows": [
       ["A Engineering change starter", "Mobilization S 8 · current state M 80 · future state M 120 · planning S 28 · sandbox S 24 · permissions S 16 · engineering change build S 180 · UAT S 80 · go-live S 46 · hypercare S 16 · admin training S 16 · key user training S 16 · close-out S 4", "634", "95", "146", "875h (109.4 person-days)", "About 22 weeks (1.5 FTE)"],
       ["B Items and BOMs foundation", "Mobilization S 8 · current state M 80 · future state M 120 · planning S 28 · field matrix S 32 · permissions S 16 · Items and BOMs build S 280 · data load S 48 · UAT S 80 · go-live S 46 · hypercare S 16 · key user training S 16 · close-out S 4", "774", "116", "178", "1,068h (133.5 person-days)", "About 27 weeks (1.5 FTE)"],
       ["C Vault integration quick start", "Mobilization S 8 · Vault integration M 120 · key user training S 16 · hypercare S 16 · close-out S 4", "164", "25", "38", "227h (28.4 person-days)", "About 9 weeks (1.0 FTE)"]
-    ], "note": "Calculation: PM = base × 15%, contingency = (base + PM) × 20%, duration = person-days ÷ (FTE × 5 days) × 1.5. Choosing the same items and sizes in the calculator gives the same values. If you sell packages back to back, remove the overlapping mobilization and go-live effort and recalculate." },
+    ], "note": "Calculation: PM = base × 15%, contingency = (base + PM) × 20%, duration = person-days ÷ (FTE × 5 days) × 1.5. Choosing the same items and sizes in the calculator gives the same values. If you sell packages back to back, we suggest removing the overlapping mobilization and go-live effort and recalculating." },
     { "t": "callout", "kind": "tip", "title": "Package rules (recommended)", "items": [
-      "When you sell at a fixed price, always include a scope and limitations page. In the observed templates, this page was mandatory for fixed price and optional for time and materials (T&M) ([[commercial|06 Commercial models]]).",
-      "If discovery surfaces L signals (multiple approval boards, web apps, multi-source data, and so on), move those items out of the package into a scope change request.",
-      "Present durations together with the customer assumptions (design approval deadlines, key users committing about 20% of their week). In the observed single-capability projects, the schedule broke down before the effort did.",
-      "Base cap, exclusion, and customer responsibility wording on the structure in [[sow|05 Writing the SOW]], and always have your company's legal team review contract clauses."
+      "When you sell at a fixed price, we recommend including a scope and limitations page as a rule. In the observed templates, this page was mandatory for fixed price and optional for time and materials (T&M) ([[commercial|06 Commercial models]]).",
+      "If discovery surfaces signals of L (large) effort (multiple approval boards, web apps, multi-source data, and so on), we recommend moving those items out of the package into a scope change request.",
+      "We recommend presenting durations together with the customer assumptions (design approval deadlines, key users committing about 20% of their week). In the observed single-capability projects, the schedule broke down before the effort did.",
+      "It helps to base cap, exclusion, and customer responsibility wording on the structure in [[sow|05 Writing the SOW]], and we strongly recommend having your company's legal team review contract clauses."
     ] },
 
     { "t": "quiz", "items": [
       { "q": "When item release is possible only through a change order (CO), what sequence is recommended?", "options": ["Finish Items and BOMs first and do engineering change later", "Run engineering change before or alongside Items and BOMs", "The order doesn't matter"], "answer": 1, "why": "Observed: because the release path was tied to change orders, related web app requirements were on hold until engineering change was connected." },
       { "q": "When supplier management stalled because of scope growth, what was the observed fix?", "options": ["Accept all the added scope and extend the schedule", "Regroup into the minimum scope required for go-live (Phase 0) and estimate later phases separately", "Stop the project and return the hours"], "answer": 1, "why": "After the onsite workshop, scope grew to include sourcing and audit, so it was regrouped into a Phase 0 MVP that wouldn't block the Items and BOMs go-live." },
       { "q": "What was the observed lesson from quality management projects?", "options": ["Customize the workflows from scratch to match the customer's existing forms", "Use the standard (OOTB) workflows first and agree up front on what can change", "Exclude quality because it's outside PLM scope"], "answer": 1, "why": "Another customer stalled while customizing quality workflows and reverted to OOTB." },
-      { "q": "What must you secure before estimating a legacy PLM migration?", "options": ["A full dump of the legacy data", "A written 24-month roadmap for ERP, middleware, and legacy support, and a named customer integration lead", "The end-user training schedule"], "answer": 1, "why": "The observed migration was put on hold at about month 7.5 because the ERP upgrade roadmap surfaced late." }
+      { "q": "What must you secure before estimating a legacy PLM migration?", "options": ["A full dump of the legacy data", "A written 24-month roadmap for ERP, middleware, and legacy support, and a named customer integration lead", "The end-user training schedule"], "answer": 1, "why": "The observed migration was put on hold about 7.5 months after mobilization because the ERP upgrade roadmap surfaced late." }
     ] }
   ]
 }

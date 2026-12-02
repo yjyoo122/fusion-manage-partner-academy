@@ -7,28 +7,28 @@
   "goal": "When you finish this module, you can choose training types and hours by role, and build a training plan for the SOW, from training needs analysis to material production, timing, and effort estimates.",
   "facts": [["Study time", "40 min"], ["Audience", "Consultants, training leads, and PMs"], ["Deliverables", "Training plan, curriculum, and feedback form"]],
   "blocks": [
-    { "t": "lead", "text": "In the observed projects, training failed not on content but on **audience and timing**. Training a broad audience before UAT confused users, and sessions that mixed roles lowered understanding. Split training by role, and design it so the customer delivers end-user training." },
+    { "t": "lead", "text": "In the real program this guide is based on (one multinational manufacturer with dozens of sites, about 10 years of implementation records), training failed not on content but on **audience and timing**. Training a broad audience before UAT confused users, and sessions that mixed roles lowered understanding. We recommend splitting training by role and designing it so the customer delivers end-user training." },
     { "t": "sec", "id": "types", "text": "Training types and duration" },
-    { "t": "table", "title": "Training types by role", "head": ["Type", "Audience", "Duration (observed)", "Delivered by", "Materials"], "rows": [
+    { "t": "table", "title": "Training types by role", "head": ["Type", "Audience", "Duration (observed or recommended, as marked)", "Delivered by", "Materials"], "rows": [
       ["Executive briefing", "Sponsor and executives", "30–60 min (recommended). At go-live, a 3-minute explainer video for executives was used (observed)", "PM and lead consultant", "One-page value summary, 3-minute explainer video, and roadmap"],
       ["Stakeholder product training", "Core team and To-Be reviewers", "At implementation mobilization (observed proposal catalog). 2–4h (recommended)", "Lead consultant", "Standard tenant demo, glossary, “PLM on one page” diagram, and a flow diagram per workspace"],
       ["Key user and UAT tester training", "Testers and coordinators", "2h × 2 sessions per track, remote (observed). One case planned 2h of training + 6h of Q&A", "Configuration consultant", "Three-tier materials by role (general, advanced, and admin), with UAT scripts doubling as training guides"],
       ["End-user training", "All users", "1 day (observed proposal catalog). About 3 sessions per new site, once a week, in the local language (observed). Refresher 1.5h", "Customer key users (train-the-trainer)", "Customer-written guides, with 2–4h of partner review"],
-      ["Admin training L1: operational self-sufficiency", "Customer admins", "New features 2h + Q&A 2h (16h including preparation). Proposal catalog 3–4 days. 10-day program (8 days of self-sufficiency + 2 days of improvement, over 3–4 months)", "Lead and configuration consultants", "Hands-on environment, runbook, and recordings. Prework: a self-paced admin basics course of about 1.5h"],
-      ["Admin training L2: development self-sufficiency", "6–8 super admins", "About 45 days for an enterprise (15 days a year = 10 days of delivery + 5 days of materials, over 3 years) (observed)", "Lead consultant and solution architect", "Hands-on practice with controlled low-risk changes, and change governance documents"],
+      ["Admin training L1: operational self-sufficiency", "Customer admins", "New-feature session: 2h of training + 2h of Q&A (16h estimated including preparation). Proposal catalog: 3–4 days. 10-day program: 8 days for self-sufficiency + 2 days for improvement, spread over 3–4 months", "Lead and configuration consultants", "Hands-on environment, runbook, and recordings. Prework: a self-paced admin basics course of about 1.5h"],
+      ["Admin training L2: development self-sufficiency", "6–8 super admins", "About 45 days in total for an enterprise over 3 years: 15 days a year (10 days of delivery + 5 days of materials work) (observed)", "Lead consultant and solution architect", "Hands-on practice with controlled low-risk changes, and change governance documents"],
       ["Scripting and API training", "Customer developers and integration team", "Scripting “can't be taught in less than 1 day” (observed). Autodesk Fusion Manage API course 3 days, Autodesk Vault API course 4 days, and import tool 2 days (observed estimate)", "Integration SME", "13 hands-on exercises using standard workspaces (scripting course)"],
       ["Train-the-trainer", "Customer in-house trainers (key users)", "3 days (observed proposal catalog), up to 6 people", "Training lead", "Trainer materials, demo scripts, and evaluation forms"],
       ["Recordings and explainer videos", "Absentees, approvers, and new hires", "About 3h to produce one short feature video (8h if complex). Explainer videos of around 3 minutes (observed)", "Training lead + video contractor", "Feature priority table, scripts, and storyboards"]
     ], "note": "“Observed proposal catalog” means the standard training durations offered during the sales stage; the rest are observed on actual projects. Observed conditions for classroom training: up to 8 people per course (4–6 for admins), and the customer provides training PCs for the number of trainees + 1." },
-    { "t": "callout", "kind": "tip", "title": "Give approvers short videos instead of procedures", "text": "The observed project gave occasional approvers short on-demand videos instead of procedure documents. The key is to teach each role only the actions it really needs. For the same reason, in areas with a standard process, such as quality management, the team taught the standard (OOTB) workflow and its outcomes rather than the click sequence of the old system." },
+    { "t": "callout", "kind": "tip", "title": "Short videos instead of procedures for approvers", "text": "The observed project gave occasional approvers short on-demand videos instead of procedure documents. The key is to teach each role only the actions it really needs. For the same reason, in areas with a standard process, such as quality management, the team taught the standard (OOTB) workflow and its outcomes rather than the click sequence of the old system." },
     { "t": "sec", "id": "tna", "text": "Training needs analysis" },
-    { "t": "p", "text": "The observed customer first struggled because “there was no defined path for admin training,” and it could only build a plan after assessing its own training needs. Needs analysis is the input to the training estimate. If you don't know the head count, roles, and languages, you can't count the sessions." },
+    { "t": "p", "text": "The customer in the real program behind this guide first struggled because “there was no defined path for admin training,” and it could only build a plan after assessing its own training needs. Needs analysis is the input to the training estimate. If you don't know the head count, roles, and languages, you can't count the sessions." },
     { "t": "steps", "title": "Five steps of training needs analysis", "items": [
-      { "title": "Count roles and people", "text": "Count the people in each role (author, reviewer, viewer, approver, and admin) by site and language. Observed example: classification code training covered about 32 authors and product managers and about 95 viewers, split across 3 regions.", "meta": "Owner: customer training lead + PM" },
-      { "title": "Survey current skills", "text": "Use a survey to ask about tenure, product use frequency (never, sometimes, always, or want to learn more), last training date, problem frequency, time lost by cause, and how people ask for help. In the observed results, people asked for help in this order: themselves → colleagues → help desk, with external partners last.", "meta": "Observed survey questions" },
-      { "title": "Get admin self-assessments", "text": "Admin candidates complete a self-assessment and first finish a self-paced admin basics course of about 1.5h. Consulting covers only the remaining gaps.", "meta": "Observed" },
-      { "title": "Build a training needs matrix", "text": "Site / language / role / head count / number of courses / format / trainer. Calculate the number of courses based on 8 people per course (observed: 18 people = 3 courses, 53 people = 8 courses).", "meta": "Observed template" },
-      { "title": "Confirm the path for each role", "text": "Set the type, order, and format (live, recorded, or local language) for each role, and put who teaches (partner or customer trainer) into the RACI ([[team|09 Team and governance]]).", "meta": "Output: training plan" }
+      { "title": "Counting roles and people", "text": "We recommend counting the people in each role (author, reviewer, viewer, approver, and admin) by site and language. Observed example: classification code training covered about 32 authors and product managers and about 95 viewers, split across 3 regions.", "meta": "Owner: customer training lead + PM" },
+      { "title": "Surveying current skills", "text": "A survey works well to ask about tenure, product use frequency (never, sometimes, always, or want to learn more), last training date, problem frequency, time lost by cause, and how people ask for help. In the observed results, people asked for help in this order: themselves → colleagues → help desk, with external partners last.", "meta": "Observed survey questions" },
+      { "title": "Getting admin self-assessments", "text": "Admin candidates complete a self-assessment and first finish a self-paced admin basics course of about 1.5h. Consulting covers only the remaining gaps.", "meta": "Observed" },
+      { "title": "Building a training needs matrix", "text": "Useful columns are site, language, role, head count, number of courses, format, and trainer. It helps to calculate the number of courses for each row, with up to 8 people per course (observed: 18 people = 3 courses, 53 people = 8 courses).", "meta": "Observed template" },
+      { "title": "Confirming the path for each role", "text": "We recommend setting the type, order, and format (live, recorded, or local language) for each role and putting who teaches (partner or customer trainer) into the RACI ([[team|09 Team and governance]]).", "meta": "Output: training plan" }
     ] },
     { "t": "table", "title": "Training needs matrix (sample template)", "head": ["Site", "Language", "Role", "Head count", "Courses", "Format", "Trainer"], "num": [3, 4], "rows": [
       ["Plant A", "Local language", "Key user", "6", "1", "Live 2h × 2", "Partner"],
@@ -38,32 +38,32 @@
       ["Head office IT", "Local language", "Admin", "4", "1", "Hands-on 3 days", "Partner"]
     ], "note": "Values are examples (recommended template). The observed matrix tracked head count and number of courses by region, country, site, training language, and role across about 30 sites and 6 languages." },
     { "t": "sec", "id": "timing", "text": "Training timing and sequence" },
-    { "t": "callout", "kind": "warn", "title": "Training a broad audience before UAT backfires", "text": "Observed case: when the end-of-life management process was taught to all users in a region before UAT, the feedback was that it was “hard to follow, too complex, and some parts didn't work.” In sessions with mixed roles, people confused who analyzes and approves with who only submits requests. The team changed the order to **UAT with core product managers first → regional training afterward**, and added an overview of roles and responsibilities by user type at the start of training." },
-    { "t": "gantt", "title": "Training sequence (recommended, reflecting observed lessons)", "subtitle": "Don't teach untested processes to a broad audience", "cols": ["Mobilization", "Design", "Build", "Pre-UAT", "UAT", "PROD check", "Go-live", "Rollout"], "rows": [
-      { "label": "Executive briefing", "start": 0, "len": 1, "kind": "std", "text": "Value and roles" },
-      { "label": "Stakeholder product training", "start": 0, "len": 2, "kind": "std", "text": "Before To-Be review" },
-      { "label": "Admin training L1", "start": 2, "len": 3, "kind": "run", "text": "Hands-on focus" },
-      { "label": "Key user and tester training", "start": 3, "len": 1, "kind": "gate", "text": "2h × 2" },
-      { "label": "Train-the-trainer", "start": 5, "len": 1, "kind": "std", "text": "In-house trainers" },
-      { "label": "End-user training", "start": 5, "len": 2, "kind": "run", "text": "Led by customer key users" },
-      { "label": "Recordings and refreshers", "start": 6, "len": 2, "kind": "opt", "text": "Absentees and new hires" },
-      { "label": "Admin training L2", "start": 7, "len": 1, "kind": "opt", "text": "After go-live" }
+    { "t": "callout", "kind": "warn", "title": "Training a broad audience before UAT backfires", "text": "Observed case from the real program behind this guide: when the end-of-life management process was taught to all users in a region before UAT, the feedback was that it was “hard to follow, too complex, and some parts didn't work.” In sessions with mixed roles, people confused who analyzes and approves with who only submits requests. The team changed the order to **UAT with core product managers first → regional training afterward**, and added an overview of roles and responsibilities by user type at the start of training." },
+    { "t": "gantt", "title": "Training sequence (recommended, reflecting observed lessons)", "subtitle": "We recommend not teaching untested processes to a broad audience", "cols": ["Mobilization", "Design", "Build", "Pre-UAT", "UAT", "PROD check", "Go-live", "Rollout"], "rows": [
+      { "icon": "businessman", "label": "Executive briefing", "start": 0, "len": 1, "kind": "std", "text": "Value and roles" },
+      { "icon": "people-network", "label": "Stakeholder product training", "start": 0, "len": 2, "kind": "std", "text": "Before To-Be review" },
+      { "icon": "gear", "label": "Admin training L1", "start": 2, "len": 3, "kind": "run", "text": "Hands-on focus" },
+      { "icon": "audit", "label": "Key user and tester training", "start": 3, "len": 1, "kind": "gate", "text": "2h × 2" },
+      { "icon": "impact-champion", "label": "Train-the-trainer", "start": 5, "len": 1, "kind": "std", "text": "In-house trainers" },
+      { "icon": "students", "label": "End-user training", "start": 5, "len": 2, "kind": "run", "text": "Led by customer key users" },
+      { "icon": "webinar", "label": "Recordings and refreshers", "start": 6, "len": 2, "kind": "opt", "text": "Absentees and new hires" },
+      { "icon": "security-coding", "label": "Admin training L2", "start": 7, "len": 1, "kind": "opt", "text": "After go-live" }
     ], "legend": [{ "kind": "std", "text": "Training" }, { "kind": "run", "text": "Core training" }, { "kind": "gate", "text": "UAT entry condition" }, { "kind": "opt", "text": "Follow-up" }] },
-    { "t": "list", "title": "Timing rules", "items": [
-      "Run key user and tester training **just before UAT**. A 1.5h refresher was offered before UAT, and the schedule notice went out about 5 weeks ahead (observed).",
-      "End-user training ran **just before go-live**, in parallel with verification testing on the production tenant (observed). If there's no production tenant yet, use dev as the training environment, but freeze the configuration during that time.",
-      "Start admin training as early as possible so admins can support the rollout. Schedule hands-on practice to overlap with real tasks (purge and reload, user onboarding).",
+    { "t": "list", "title": "Timing guidelines", "items": [
+      "We recommend running key user and tester training **just before UAT**. A 1.5h refresher was offered before UAT, and the schedule notice went out about 5 weeks ahead (observed).",
+      "End-user training ran **just before go-live**, in parallel with verification testing on the production tenant (observed). If there's no production tenant yet, the development tenant (dev) can serve as the training environment, and we recommend freezing the configuration during that time.",
+      "We recommend starting admin training as early as possible so admins can support the rollout. Scheduling hands-on practice to overlap with real tasks (purge and reload, user onboarding) also works well.",
       "Remote UAT was judged less effective. Key users finished online training before UAT, and users needed 1–1.5 days to settle in and understand the scripts before they could start UAT (observed).",
-      "Key users from the pilot site teach the next site. In the observed rollout plan, the partner covered sites 1–2 and the customer team covered sites 3–4, and key users from sites already live joined the support team.",
-      "Before training, prepare a glossary that aligns terms (site, location, division, branch, and so on) and a “PLM on one page” diagram (observed request).",
-      "In one case, the training schedule clashed with a company event, and many people were absent. Upload the recordings to the customer's learning system."
+      "A good pattern is for key users from the pilot site to teach the next site. In the observed rollout plan, the partner covered sites 1–2 and the customer team covered sites 3–4, and key users from sites already live joined the support team.",
+      "We suggest preparing a glossary that aligns terms (site, location, division, branch, and so on) and a “PLM on one page” diagram before training (observed request).",
+      "In one case, the training schedule clashed with a company event, and many people were absent. It helps to upload the recordings to the customer's learning system."
     ] },
     { "t": "sec", "id": "ttt", "text": "The customer delivers end-user training" },
-    { "t": "p", "text": "In most SOWs from the later observed contracts, training was excluded from scope or limited to train-the-trainer. The partner teaches testers and admins, and customer key users teach end users in the local language. The partner helps with customer-made materials **within capped hours** (observed: up to 4h of support for writing training materials and about 2h to review the training guide). In one case, the partner offered 1–2h a week of support after go-live." },
+    { "t": "p", "text": "In most SOWs from the later contracts of the real program behind this guide, training was excluded from scope or limited to train-the-trainer. The partner teaches testers and admins, and customer key users teach end users in the local language. The partner helps with customer-made materials **within capped hours** (observed: up to 4h of support for writing training materials and about 2h to review the training guide). In one case, the partner offered 1–2h a week of support after go-live." },
     { "t": "tiles", "items": [
-      { "tag": "Partner", "title": "Teaches", "items": ["Testers and coordinators (2h × 2)", "Customer admins (L1 and L2)", "In-house trainers (train-the-trainer)", "Customer integration team (API)"] },
+      { "tag": "Partner", "title": "Teaches", "items": ["Testers and coordinators (2h × 2)", "Customer admins (L1 operational and L2 development self-sufficiency)", "In-house trainers (train-the-trainer)", "Customer integration team (API)"] },
       { "tag": "Customer", "title": "Teaches", "items": ["End users (local language, about 3 sessions per site)", "New hires and absentees (recordings)", "The next rollout sites"] },
-      { "tag": "Partner", "title": "Creates", "items": ["UAT training materials (three tiers)", "Admin hands-on exercises and runbook", "Demo scripts for trainers"] },
+      { "tag": "Partner", "title": "Creates", "items": ["UAT training materials (three tiers: general, advanced, and admin)", "Admin hands-on exercises and runbook", "Demo scripts for trainers"] },
       { "tag": "Customer", "title": "Creates", "items": ["End-user guides and SOPs", "UAT scripts (doubling as training guides)", "Internal communications"] }
     ] },
     { "t": "list", "title": "Sample training clauses for the SOW (based on observed contracts)", "items": [
@@ -73,9 +73,9 @@
       "The customer provides the training environment, accounts, data sets, and meeting rooms. Data sets are prepared in their starting state, not their finished state.",
       "Low attendance isn't grounds for a refund or additional sessions."
     ] },
-    { "t": "callout", "kind": "rule", "title": "Contract clauses must go through your company's legal review", "text": "The wording above is an example based on observed concepts. Training scope, cancellation, and attendance terms affect how the contract is enforced, so have your company's legal team review them before you put them in the SOW. For SOW structure, see [[sow|05 Writing the SOW]]." },
+    { "t": "callout", "kind": "rule", "title": "We recommend that contract clauses go through your company's legal review", "text": "The wording above is an example based on observed concepts. Training scope, cancellation, and attendance terms affect how the contract is enforced, so we recommend having your company's legal team review them before you put them in the SOW. SOW structure is covered in [[sow|05 Writing the SOW]]." },
     { "t": "sec", "id": "curricula", "text": "Sample curricula and feedback form" },
-    { "t": "p", "text": "The time splits below are a **recommendation** that groups the observed training topics. They match the observed formats (3–4 day admin proposal catalog, 2h × 2 for key users). The topics come from the observed admin training course, the day 1 topics of admin training, and the three-tier UAT training materials." },
+    { "t": "p", "text": "The time splits below are a **recommendation** that groups the training topics in the real project records behind this guide. They match the observed formats (3–4 days for admins in the proposal catalog, which lists the standard training durations offered at the sales stage; 2h × 2 for key users). The topics come from the observed admin training course, the day 1 topics of admin training, and the three-tier UAT training materials." },
     { "t": "table", "title": "Admin L1 operational self-sufficiency course (3 days = 24h, recommended)", "head": ["Day", "Topic", "Hours"], "num": [2], "rows": [
       ["Before", "Self-paced admin basics course (observed: about 1.5h). Understanding of database concepts and basic scripting (JavaScript if possible)", "1.5h"],
       ["Day 1", "Overview: concepts, navigation, licensing, data governance, and how to pick quick wins", "1h"],
@@ -91,10 +91,10 @@
       ["Day 3", "Operational tasks: receiving and triaging change requests, raising support cases, and checking release notes", "2h"],
       ["Day 3", "Real-world practice: take part in an environment purge and reload, and write a runbook", "3h"],
       ["Day 3", "Evaluation, feedback form, and next steps (joint assessment of whether to do L2)", "1h"],
-      ["Σ total (excluding the prework course)", "", "24h"]
+      ["Total (excluding the prework course)", "", "24h"]
     ], "note": "L1 success criteria (observed): the customer admin team runs, monitors, and troubleshoots without the partner; ownership and change governance are documented (including a definition of “low-risk change”); and an environment reset is completed and verified. Whether to start L2 (development self-sufficiency) is decided in a joint assessment after L1. Observed risks: not enough participant time, knowledge that doesn't stick after training, and dependence on a few people. Mitigations were hands-on workshops, runbooks, paired work, recordings, and supervised execution." },
     { "t": "table", "title": "Key user and UAT tester training (2h × 2, engineering change track example, recommended)", "head": ["Session", "Topic", "Minutes"], "num": [2], "rows": [
-      ["Session 1", "North star diagram and workspace map, and an overview of roles and responsibilities by user type", "15"],
+      ["Session 1", "North star (big-picture) diagram and workspace map, and an overview of roles and responsibilities by user type", "15"],
       ["Session 1", "Login and SSO, dashboard, profile, notifications, delegation, and views, filters, and bookmarks", "20"],
       ["Session 1", "Create, submit, evaluate, approve, and cancel an engineering change request (ECR): demo, then hands-on", "45"],
       ["Session 1", "Prepare, perform, review, and close an engineering change order (ECO), and change tasks", "30"],
@@ -104,7 +104,7 @@
       ["Session 2", "UAT script walkthrough (script = training guide), and how to log defects and set severity", "40"],
       ["Session 2", "What the `[DEV]` and `[UNUSED]` labels mean, and sections that are out of scope or read-only in this UAT", "20"],
       ["Session 2", "UAT schedule, support channels, and Q&A", "10"],
-      ["Σ total (2 sessions × 2h)", "", "240"]
+      ["Total (2 sessions × 2h)", "", "240"]
     ], "note": "This recommendation compresses the observed three-tier materials (general user / advanced user / admin, 35–54 slides each, with demos) into two sessions, general and advanced. The admin part moves to the L1 course above. In one case, 1h joint testing sessions ran twice a week for at least 3 weeks during UAT ([[method|08 Delivery method]])." },
     { "t": "template", "title": "Post-training feedback form (yes/no)", "intro": "This is the observed form. Rows are the tasks practiced in training, and columns are yes/no questions answered for each task.", "sections": [
       { "h": "Rows: tasks practiced (examples)", "items": ["Create an item", "Link CAD and documents", "Assign a change number", "Assign a classification", "Edit", "Add links and attachments", "Change the workflow state", "Release with or without the BOM", "Export and import"] },
@@ -112,42 +112,42 @@
       { "h": "Tallying and use", "items": ["Make tasks with a high “no” rate the topics of refreshers and videos", "Record the number of sessions, attendees, and proficient users, and use them as adoption metrics (observed: attendance counts were used as evidence of adoption)"] }
     ] },
     { "t": "sec", "id": "materials", "text": "Creating training materials and videos" },
-    { "t": "p", "text": "Material production is easy to underestimate. The observed upgrade training content was estimated at 144h but actually took 156–172h. Covering every feature would have needed 113–148h, but only 80–120h was available for content. So the team used a **feature league table** to fit the scope to the time budget." },
-    { "t": "steps", "title": "Fit the scope with a feature league table", "items": [
-      { "title": "List features by section", "text": "List the features to teach by release and process." },
+    { "t": "p", "text": "Material production is easy to underestimate. Two upgrade training content projects in the real project records behind this guide show this. CAD content: the total estimate was 144h, of which 120h was for content; covering every feature would have needed 148h, and the project took 156–172h in total (156h after a +12h revision for customer review, 172h in the time tracker). PDM content: 80h of the 96h total was for content, and covering every feature would have needed 113h. In both, the rest of the total went to mobilization, planning, meetings, and close-out, and the team used a **feature league table** to fit the scope to the time budget." },
+    { "t": "steps", "title": "Fitting the scope with a feature league table", "items": [
+      { "title": "Listing features by section", "text": "We recommend listing the features to teach by release and process." },
       { "title": "Reviewers score each feature 0–10", "text": "About 10 site representatives score each feature, and the totals set the ranking. The work started with a scoring workshop on the first day.", "meta": "Observed" },
-      { "title": "Attach effort to each feature", "text": "Minimum 1h, and 8h = 1 person-day. A short feature video takes about 3h, or 8h if complex. Note whether to make a video (Y/N) and its expected length (minutes).", "meta": "Observed: 38 features ≈ 113h" },
-      { "title": "Cut at the budget", "text": "Add up effort in ranking order and cut at the budget. Move the rest to the next release or to customer production.", "meta": "Observed: 80h of 96h assigned to content" },
-      { "title": "Set aside review and revision time", "text": "Include revision effort after customer review (observed +12h) in the estimate, and return it if unused. The remaining time went to mobilization, planning, close-out, and 8 meetings of 30 minutes.", "meta": "Observed lesson" }
+      { "title": "Attaching effort to each feature", "text": "Minimum 1h, and 8h = 1 person-day. A short feature video takes about 3h, or 8h if complex. It helps to note whether to make a video (Y/N) and its expected length (minutes).", "meta": "Observed (PDM content): 38 features ≈ 113h" },
+      { "title": "Cutting at the budget", "text": "We recommend adding up effort in ranking order and cutting at the budget. The rest can move to the next release or to customer production.", "meta": "Observed (PDM content): 80h of the 96h total assigned to content" },
+      { "title": "Setting aside review and revision time", "text": "We recommend including revision effort after customer review (observed +12h) in the estimate and returning it if unused. The remaining time went to mobilization, planning, close-out, and 8 meetings of 30 minutes.", "meta": "Observed lesson" }
     ] },
     { "t": "list", "title": "Video and material production rules (observed)", "items": [
-      "Fix the resolution and the learning system packaging format before recording. At 720p, dialog boxes weren't readable, so everything was rerecorded at 1080p, and file sizes doubled.",
+      "We recommend fixing the resolution and the learning system packaging format before recording. At 720p, dialog boxes weren't readable, so everything was rerecorded at 1080p, and file sizes doubled.",
       "Each module runs overview slides → hands-on in a dedicated training environment → true/false check questions. Each module has 30–40 slides, and the script notes timings per segment (for example, 0–30 seconds).",
-      "Validate files from the customer before you use them. Customer QA found about 30 issues, including missing files, data in the wrong state, duplicate slides, and steps that didn't work.",
-      "Drop exercises blocked by product defects, and open a support case. Writing scripts took longer than expected.",
-      "Keep explainer videos to around 3 minutes (observed: 4 min 30 s → 3 min 40 s, 3 min 44 s → 2 min 40 s). Script order: urgency → why → what → how and when → who → benefit to people → benefit to the organization.",
-      "Don't include other companies' brands in explainer videos, and present unconfirmed features as possibilities, not certainties.",
-      "Material preparation took about 2 calendar weeks. Start material work at least 2 weeks before the training dates.",
-      "Set up the training environment with several numbered trainee accounts, one trainer account, and clean training data. In one case, key users were trained on messy data, and a standard training environment had to be built separately afterward."
+      "It's safer to validate files from the customer before you use them. Customer QA found about 30 issues, including missing files, data in the wrong state, duplicate slides, and steps that didn't work.",
+      "Consider dropping exercises blocked by product defects and opening a support case. Writing scripts took longer than expected.",
+      "We suggest keeping explainer videos to around 3 minutes (observed: cut from 4 min 30 s to 3 min 40 s, and from 3 min 44 s to 2 min 40 s). Script order: urgency → why → what → how and when → who → benefit to people → benefit to the organization.",
+      "We recommend avoiding other companies' brands in explainer videos and presenting unconfirmed features as possibilities, not certainties.",
+      "Material preparation took about 2 calendar weeks. It helps to start material work at least 2 weeks before the training dates.",
+      "A good practice is to set up the training environment with several numbered trainee accounts, one trainer account, and clean training data. In one case, key users were trained on messy data, and a standard training environment had to be built separately afterward."
     ] },
     { "t": "sec", "id": "pricing", "text": "Estimating training effort" },
-    { "t": "p", "text": "Training effort = session hours × number of sessions + preparation + material production + review changes. Choose the three training items in [[estimate|03 Scoping and estimating]] from the S/M/L values below, and adjust for head count, tracks, and regional sessions. Calculate amounts with your company's rates." },
-    { "t": "table", "title": "Training estimate items (S / M / L)", "head": ["Estimate item", "S", "M", "L", "Basis"], "num": [1, 2, 3], "rows": [
+    { "t": "p", "text": "Training effort = session hours × number of sessions + preparation + material production + review changes. We suggest choosing the three training items in [[estimate|03 Scoping and estimating]] from the S/M/L values below (S simple, M standard, L complex) and adjusting for head count, tracks, and regional sessions. Amounts are based on your company's rates." },
+    { "t": "table", "title": "Training estimate items: effort by size (S/M/L)", "head": ["Estimate item", "S (simple)", "M (standard)", "L (complex)", "Basis"], "num": [1, 2, 3], "rows": [
       ["Admin training", "16h", "80h", "360h", "S: new features 2h + Q&A 2h + preparation (observed). M: 3-day hands-on course + preparation (derived from observed data). L: admin self-sufficiency package including admin tools (observed)"],
       ["Key user and UAT tester training", "16h", "32h", "64h", "Based on 2h × 2 sessions per track (observed). Grows with the number of tracks and regional sessions. Material preparation takes about 2 calendar weeks"],
       ["Training material support", "8h", "40h", "144h", "S: customer material review support (observed: up to 4h) plus a margin. L: feature video and slide content production 96–144h (observed)"]
     ] },
-    { "t": "list", "title": "Preparation ratios (observed → recommended)", "items": [
-      "New-feature admin training was estimated at 16h for 4h of delivery (2h of training + 2h of Q&A). For training built for the first time, plan **preparation at about 2–3 times the delivery time** (recommended).",
-      "When you repeat the same course, add 15–20% for trainer preparation (observed: about 16% of external trainer time was preparation).",
-      "At mobilization, agree with the customer that preparation time counts as effort. In one case, preparation reached 4:1 against session time, the customer objected, and the time was written off.",
-      "Estimate scripting training as a separate item, apart from admin training (observed: scripting can't be taught in less than 1 day)."
+    { "t": "list", "title": "Preparation time relative to delivery time (observed → recommended)", "items": [
+      "New-feature admin training was estimated at 16h for 4h of delivery (2h of training + 2h of Q&A). For training built for the first time, we recommend planning **preparation at about 2–3 times the delivery time**.",
+      "When you repeat the same course, it helps to add 15–20% for trainer preparation (observed: about 16% of external trainer time was preparation).",
+      "We recommend agreeing with the customer at mobilization that preparation time counts as effort. In one case, preparation reached 4:1 against session time, the customer objected, and the time was written off.",
+      "Consider estimating scripting training as a separate item, apart from admin training (observed: scripting can't be taught in less than 1 day)."
     ] },
     { "t": "table", "title": "Calculation example (recommended)", "head": ["Training", "Calculation", "Effort"], "num": [2], "rows": [
       ["Key user and tester training (2 tracks)", "Delivery 2h × 2 sessions × 2 tracks = 8h + preparation 16h (2×) + Q&A time 6h + material updates 2h", "32h"],
-      ["Admin training L1 (3 days)", "Delivery 24h + preparation 48h (2×) + runbook and evaluation 8h", "80h"],
+      ["Admin training L1, operational self-sufficiency (3 days)", "Delivery 24h + preparation 48h (2×) + runbook and evaluation 8h", "80h"],
       ["30 feature videos", "25 short videos × 3h + 5 complex videos × 8h = 115h + about 10% for review changes", "~127h"],
-      ["Σ training subtotal", "PM 15% and contingency are applied together in the estimate calculator", "~239h"]
+      ["Training subtotal", "PM 15% and contingency are applied together in the estimate calculator", "~239h"]
     ] },
     { "t": "callout", "kind": "source", "title": "Sources for this module", "text": "Observed: 16h of new-feature admin training, 2 × 2h tester training per track, a 10-day admin program, about 45 days of enterprise admin self-sufficiency (6–8 super admins), 96–144h of content production, about 3h per short feature video, and the proposal catalog (3–4 days for admins, 1 day for end users, and 3 days for train-the-trainer). Curriculum time splits, preparation ratios, and the calculation example are recommendations." },
     { "t": "checklist", "id": "training-plan", "title": "Training plan checklist", "items": [
@@ -156,7 +156,7 @@
       "Scheduled key user and tester training just before UAT, and end-user training just before go-live",
       "Pushed broad-audience training to after UAT, and put a role overview by user type at the start",
       "Stated in the SOW that end-user training is the customer's responsibility and that material support is capped at N hours",
-      "Agreed on admin L1 success criteria and when to decide on starting L2",
+      "Agreed on admin L1 (operational self-sufficiency) success criteria and when to decide on starting L2 (development self-sufficiency)",
       "Prepared the training environment, accounts, starting-state data sets, and recordings for absentees",
       "Included material review and revision time and preparation ratios in the estimate",
       "Prepared the post-training feedback form and attendance records"
@@ -164,7 +164,7 @@
     { "t": "quiz", "items": [
       { "q": "What was observed when all users in a region were trained before UAT?", "options": ["Adoption sped up", "Confusion grew, so the order changed to core user UAT first, then regional training", "Defects decreased"], "answer": 1, "why": "Teaching an untested process to a broad audience drew feedback that it was “hard to follow and complex.” The team ran UAT with core users first, then widened training." },
       { "q": "What's the default split for end-user training?", "options": ["The partner trains users at every site directly", "The partner trains in-house trainers, and customer key users train end users in the local language", "No training—just hand out manuals"], "answer": 1, "why": "Most observed SOWs made end-user training the customer's responsibility, and the partner took on only train-the-trainer and capped material support." },
-      { "q": "What's the closest estimate for a 3-day admin course (24h of delivery) built for the first time?", "options": ["24h", "About 80h (2× preparation + runbook and evaluation)", "360h"], "answer": 1, "why": "For training built for the first time, preparation is about 2–3 times the delivery time. This matches the M value of 80h for the “Admin training” estimate item. 360h is the self-sufficiency package that includes admin tools." },
+      { "q": "What's the closest estimate for a 3-day admin course (24h of delivery) built for the first time?", "options": ["24h", "About 80h (2× preparation + runbook and evaluation)", "360h"], "answer": 1, "why": "For training built for the first time, preparation is about 2–3 times the delivery time. This matches the M (standard) value of 80h for the “Admin training” estimate item. 360h is the self-sufficiency package that includes admin tools." },
       { "q": "What was the observed approach when there were more features to teach than the budget allowed?", "options": ["Shorten every feature and include them all", "Rank features by reviewer scores and cut at the budget", "Increase effort without asking the customer"], "answer": 1, "why": "With a feature league table, site representatives scored features 0–10, effort per feature was added up, and the list was cut at the budget." }
     ] }
   ]

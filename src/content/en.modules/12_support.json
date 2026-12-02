@@ -7,63 +7,63 @@
   "goal": "When you finish this module, you can design support tiers, hypercare, the CCB, and tenant discipline before go-live, and then move through customer self-sufficiency, adoption measurement, and value validation to renewals and AMS (application management services) contracts.",
   "facts": [["Study time", "45 min"], ["Audience", "PMs, support, and sales"], ["Deliverables", "Support model, success plan, and QBR agenda"]],
   "blocks": [
-    { "t": "lead", "text": "Go-live is the end of the project, but it's the start of the customer relationship. With the observed customer, user expansion, enhancement requests, and next-phase business **all happened after go-live**. This module shows how to design that period as recurring business for your company." },
+    { "t": "lead", "text": "Go-live is the end of the project, but it's the start of the customer relationship. At the customer this guide is based on (a multinational manufacturer with about 10 years of Vault and Fusion Manage records), user expansion, enhancement requests, and next-phase business **all happened after go-live**. This module shows how to design that period as recurring business for your company." },
     { "t": "sec", "id": "model", "text": "Support tiers and owners" },
-    { "t": "p", "text": "The observed operating model had five tiers. The key point is that **the customer's central admin team is the first gate**. The customer's internal service desk handled far more tickets than vendor support cases. Write down an owner's name for each tier before go-live." },
+    { "t": "p", "text": "The operating model at the customer this guide is based on had five tiers. The key point is that **anything going to the partner or Autodesk passes through the customer's central admin team first**. The customer's internal service desk handled far more tickets than vendor support cases. We recommend writing down an owner's name for each tier before go-live." },
     { "t": "tiles", "items": [
-      { "tag": "Tier 0", "title": "Self-help", "text": "Curated by the customer admin team.", "items": ["Knowledge base and FAQ", "Recorded training and webinars", "User community and ideas portal", "Quick guides by role"] },
-      { "tag": "Tier 1", "title": "Site key users and champions", "text": "First responders for how-to questions.", "items": ["How-to guidance and gathering reproduction details", "Local IT: environment, network, and security software", "Observed: a spike in cases after an update turned out to be a security software setting problem, which led to a request to “check on site first”"] },
-      { "tag": "Tier 2", "title": "Customer central admin team", "text": "The real owner of operations.", "items": ["Internal service desk queue", "Change request tracker and CCB", "DEV configuration → PROD promotion", "User management (deactivating leavers, delegating open records)", "Data loads, reporting, and in-house integrations"] },
-      { "tag": "Tier 3", "title": "Partner", "text": "The scope of the AMS contract.", "items": ["Configuration and script issues Tier 2 couldn't resolve", "Improvement hours bucket and CCB participation", "Release regression checks", "Help writing Autodesk cases"] },
-      { "tag": "Tier 4", "title": "Autodesk support", "text": "Handles issues in the product itself.", "items": ["Product defect and outage cases", "Defect tracking and workarounds", "Product gaps go to the ideas portal and product feedback"] }
+      { "icon": "questions", "tag": "Tier 0", "title": "Self-help", "text": "Curated by the customer admin team.", "items": ["Knowledge base and FAQ", "Recorded training and webinars", "User community and ideas portal", "Quick guides by role"] },
+      { "icon": "impact-champion", "tag": "Tier 1", "title": "Site key users and champions", "text": "First responders for how-to questions.", "items": ["How-to guidance and gathering reproduction details", "Local IT: environment, network, and security software", "Observed: a spike in cases after an update turned out to be a security software setting problem, which led to a request to “check on site first”"] },
+      { "icon": "gear", "tag": "Tier 2", "title": "Customer central admin team", "text": "The real owner of operations.", "items": ["Internal service desk queue", "Change request tracker and CCB (change control board)", "Configuration in DEV (development tenant), then promotion to PROD (production tenant)", "User management (deactivating leavers, delegating open records)", "Data loads, reporting, and in-house integrations"] },
+      { "icon": "partners", "tag": "Tier 3", "title": "Partner", "text": "The scope of the AMS contract.", "items": ["Configuration and script issues Tier 2 couldn't resolve", "Improvement hours bucket and CCB participation", "Release regression checks", "Help writing Autodesk cases"] },
+      { "icon": "customer-service", "tag": "Tier 4", "title": "Autodesk support", "text": "Handles issues in the product itself.", "items": ["Product defect and outage cases", "Defect tracking and workarounds", "Product gaps go to the ideas portal and product feedback"] }
     ] },
-    { "t": "p", "text": "In the observed case, the customer opened vendor support cases directly and passed the case numbers to the account team. In your partner contract, state in the SOW **who opens Autodesk cases and how far the partner acts on the customer's behalf** (recommended). For detailed roles in tier design, see [[team|09 Team and governance]]." },
+    { "t": "p", "text": "In the observed case, the customer opened vendor support cases directly and passed the case numbers to the account team. In your partner contract, we recommend stating in the SOW **who opens Autodesk cases and how far the partner acts on the customer's behalf**. Detailed roles in tier design are covered in [[team|09 Team and governance]]." },
     { "t": "table", "title": "Response targets by severity: observed baseline and recommended partner SLA", "head": ["Severity", "Definition (recommended)", "Observed response", "Observed resolution or workaround", "Recommended partner SLA"], "rows": [
-      ["Sev1 / P1", "Production tenant unavailable, work stopped at multiple sites", "1h (24×7, phone only)", "24 hours (local business hours)", "Response within 1–2 business hours, workaround within 1 business day, and a named on-call person"],
+      ["Sev1 / P1", "Production tenant unavailable, work stopped at multiple sites", "1h (24×7, phone only)", "24 business hours (counted in local business hours, not one calendar day)", "Response within 1–2 business hours, workaround within 1 business day, and a named on-call person"],
       ["Sev2 / P2", "Core workflow or integration failure, workaround possible", "2h", "5 days", "Response within 4 business hours, workaround within 3–5 business days"],
       ["Sev3 / P3", "Partial feature error or how-to question", "4–8h", "30 days", "Response within 1 business day, then the monthly improvement bucket or the next deployment"],
       ["P4 enhancement request", "New feature or behavior change", "Not a support case", "–", "Through the CCB, with receipt confirmed within 2 business days"]
     ], "note": "The observed values are targets sold under an enterprise priority support contract and serve as a reference baseline for designing your partner SLA. For Sev1, a named contact had to confirm by phone; otherwise, it was handled as Sev2. Feature requests weren't support cases, and support had to be able to reproduce the problem." },
-    { "t": "callout", "kind": "warn", "title": "Don't promise resolution times for product defects", "text": "Your partner SLA promises only **response, triage, workaround, and escalation to Autodesk**. Product defect fixes follow Autodesk's schedule. Sell 24×7 coverage only when you have real on-call staff. Under the observed Sev1 terms, the customer was also obliged to keep 24×7 staff on standby. Contract clauses must always go through your company's legal review." },
+    { "t": "callout", "kind": "warn", "title": "It's safer not to promise resolution times for product defects", "text": "We recommend that your partner SLA promise only **response, triage, workaround, and escalation to Autodesk**. Product defect fixes follow Autodesk's schedule. It's safer to sell 24×7 coverage only when you have real on-call staff. Under the observed Sev1 terms, the customer was also obliged to keep 24×7 staff on standby. We recommend that all contract clauses go through your company's legal review." },
     { "t": "details", "items": [
       { "title": "Case writing checklist (observed)", "blocks": [
         { "t": "list", "items": ["Impact: number of users, frequency, and sites", "Reproduction steps, data used, and error messages", "Key contacts and times available for a remote session", "Recent changes and deployments", "Actions already tried", "Attachments: screen recordings, screenshots, and logs", "Severity and the reason for it"] }
       ] },
-      { "title": "Monthly support review agenda (observed → applied to partners)", "blocks": [
-        { "t": "list", "items": ["Case status for the last 60 days and a table of open cases", "Defect status: case → defect number → workaround document", "Analysis of recurring and avoidable errors (quarterly)", "Product update news from the last 30 days", "Improvement and training activities in progress", "Q&A, starting with questions the customer sent in advance"] }
+      { "title": "Monthly support review agenda (observed, adapted for partners)", "blocks": [
+        { "t": "list", "items": ["Case status for the last 60 days and a table of open cases", "Defect status: each case with its defect number and workaround document", "Analysis of recurring and avoidable errors (quarterly)", "Product update news from the last 30 days", "Improvement and training activities in progress", "Q&A, starting with questions the customer sent in advance"] }
       ] }
     ] },
-    { "t": "sec", "id": "hypercare", "text": "Hypercare and the first 12 months" },
-    { "t": "p", "text": "The observed hypercare was **short, with a clear cap**. “Decide post-go-live support requirements” was a pre-go-live task, and the customer had to confirm post-go-live roles and responsibilities in writing. Hypercare was recommended when ways of working changed significantly and couldn't be reversed." },
+    { "t": "sec", "id": "hypercare", "text": "Hypercare and the first 12 months after go-live" },
+    { "t": "p", "text": "In the program this guide is based on, hypercare was **short, with a clear cap**. “Decide post-go-live support requirements” was a pre-go-live task, and the customer had to confirm post-go-live roles and responsibilities in writing. Hypercare was recommended when ways of working changed significantly and couldn't be reversed." },
     { "t": "table", "head": ["Item", "Observed", "Recommended"], "rows": [
-      ["Go-live support hours", "8–16h, up to 3 days. Up to 5 days for a PDM migration", "S 16h / M 24h / L 40h"],
+      ["Go-live support hours", "Effort caps, set per engagement: 8–16h or up to 3 person-days (not calendar days). Up to 5 person-days for a PDM migration", "Simple 16h / standard 24h / complex 40h (S/M/L in [[estimate|03 Scoping and estimating]])"],
       ["Hypercare period", "2 weeks after a classification go-live, 1 month of planned post-go-live support, and 14h of hypercare for a migration project", "2–4 weeks + an hours cap stated alongside"],
-      ["Support rhythm", "Weekly support calls for ~5 weeks after the kickoff call, then weekly project meetings resumed", "Daily 15-minute check-ins for the first 2 weeks → weekly after that"],
+      ["Support rhythm", "Go-live support started with a launch call (not the project kickoff), then weekly support calls for ~5 weeks. In one workstream, the weekly project meeting was also reinstated during hypercare", "Daily 15-minute check-ins for the first 2 weeks → weekly after that"],
       ["Close-out", "~2 months after go-live, including lessons learned", "Same"],
-      ["Scope", "Mainly defect fixes. In one case, go-live support hours were reused for small post-go-live changes", "State in the SOW whether reuse is allowed"]
+      ["Scope", "Mainly defect fixes. In one case, go-live support hours were reused for small post-go-live changes", "Stating in the SOW whether reuse is allowed"]
     ] },
     { "t": "callout", "kind": "rule", "title": "What to put in the hypercare SOW wording", "items": [
-      "State “up to N hours” together with the period (start and end dates).",
+      "We suggest stating “up to N hours” together with the period (start and end dates).",
       "Scope: defect triage and fixes, how-to questions, and handling data load errors.",
       "Exclusions: enhancement requests (moved to the CCB backlog), end-user training, and fixes to the customer's own integrations.",
-      "Exit criteria: 0 open P1 and P2 items, and all open items handed over to Tier 2.",
-      "Remaining hours: choose one of expire / roll over to the AMS bucket / use for small post-go-live changes. Details: [[sow|05 Writing the SOW]]"
+      "Exit criteria: 0 open P1 and P2 items, and all open items handed over to Tier 2 (the customer's central admin team).",
+      "Remaining hours: it helps to choose one of expire / roll over to the AMS bucket / use for small post-go-live changes. Details: [[sow|05 Writing the SOW]]"
     ] },
-    { "t": "gantt", "title": "The first 12 months after go-live (recommended)", "subtitle": "The observed rhythm, turned into a partner operating plan", "cols": ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11", "M12"], "rows": [
-      { "label": "Hypercare", "start": 0, "len": 1, "kind": "run", "text": "2–4 weeks" },
-      { "label": "Weekly support calls", "start": 0, "len": 2, "kind": "std", "text": "~5 weeks" },
-      { "label": "Close-out", "start": 1, "len": 1, "kind": "gate", "text": "~2 months" },
-      { "label": "Value baseline measurement", "start": 0, "len": 2, "kind": "std", "text": "Months 1–2" },
-      { "label": "Admin self-sufficiency Level 1", "start": 1, "len": 3, "kind": "std", "text": "Operational self-sufficiency" },
-      { "label": "Monthly CCB and improvement bucket", "start": 1, "len": 11, "kind": "run", "text": "Every month" },
-      { "label": "First QBR", "start": 2, "len": 1, "kind": "gate", "text": "Then M6, M9, and M12" },
-      { "label": "Site rollout waves", "start": 3, "len": 9, "kind": "std", "text": "Quarterly waves" },
-      { "label": "6-month value assessment and DEV resync", "start": 5, "len": 1, "kind": "gate", "text": "M6" },
-      { "label": "Admin self-sufficiency Level 2", "start": 5, "len": 4, "kind": "opt", "text": "Development self-sufficiency" },
-      { "label": "Health check and renewal evidence", "start": 10, "len": 2, "kind": "opt", "text": "Once a year" }
-    ], "legend": [{ "kind": "std", "text": "Recurring activity" }, { "kind": "run", "text": "AMS core" }, { "kind": "gate", "text": "Review gate" }, { "kind": "opt", "text": "Optional or annual" }], "note": "Observed: close-out ~2 months after go-live, baseline in months 1–2, value assessment in month 6, DEV resync quarterly to semiannually, and QBRs 4 times a year. Multi-site rollout ran in quarterly waves." },
+    { "t": "gantt", "title": "The first 12 months after go-live (recommended)", "subtitle": "The observed rhythm, turned into a partner operating plan", "axis": { "from": 0, "to": 12, "step": 1, "label": "Months after go-live" }, "marks": [{ "at": 0, "text": "Go-live" }], "rows": [
+      { "icon": "customer-service", "label": "Hypercare", "from": 0, "to": 0.75, "kind": "run", "text": "2–4 weeks" },
+      { "label": "Weekly support calls", "from": 0, "to": 1.25, "kind": "std", "text": "About 5 weeks" },
+      { "icon": "report", "label": "Close-out", "at": 2, "text": "About 2 months after go-live" },
+      { "icon": "stats-value", "label": "Value baseline measurement", "from": 0, "to": 2, "kind": "std", "text": "Months 1–2" },
+      { "label": "Admin self-sufficiency Level 1", "from": 1, "to": 4, "kind": "std", "text": "Operational self-sufficiency" },
+      { "icon": "cycle", "label": "Monthly CCB and improvement bucket", "from": 1, "to": 12, "kind": "run", "text": "Every month" },
+      { "icon": "board-membership", "label": "QBR", "at": [3, 6, 9, 12], "text": "Every quarter" },
+      { "icon": "account-addition", "label": "Site rollout waves", "segs": [{ "from": 3, "to": 5 }, { "from": 6, "to": 8 }, { "from": 9, "to": 11 }], "kind": "std", "text": "One wave per quarter" },
+      { "label": "6-month value assessment and DEV resync", "at": 6, "text": "Then DEV resync every 3–6 months" },
+      { "label": "Admin self-sufficiency Level 2", "from": 5, "to": 9, "kind": "opt", "text": "Development self-sufficiency" },
+      { "icon": "audit", "label": "Health check and renewal evidence", "from": 10, "to": 12, "kind": "opt", "text": "Once a year" }
+    ], "legend": [{ "kind": "std", "text": "Recurring activity" }, { "kind": "run", "text": "AMS core" }, { "kind": "ms", "text": "Review point" }, { "kind": "opt", "text": "Optional or annual" }], "note": "Observed: close-out ~2 months after go-live, baseline in months 1–2, value assessment in month 6, DEV resync quarterly to semiannually, and QBRs 4 times a year. Multi-site rollout ran in quarterly waves." },
     { "t": "checklist", "id": "support-ready", "title": "Support readiness before go-live", "items": [
-      "Documented an owner's name and contact path for each support tier, 0–4",
+      "Documented an owner's name and contact path for each support tier, from Tier 0 (self-help) to Tier 4 (Autodesk support)",
       "Agreed on who opens Autodesk cases and how far the partner acts on the customer's behalf",
       "Agreed with the customer on severity definitions, response targets, and the P1 contact setup (phone and on-call)",
       "Wrote the hypercare period, hours cap, scope, and exit criteria into the SOW",
@@ -71,15 +71,15 @@
       "Got approval for DEV/PROD rules, the change log, maintenance windows, and the deployment checklist",
       "Set up separate development sandboxes for ERP and Autodesk Vault integrations so DEV calls never reach production systems",
       "Organized UAT scripts into a regression test set and stored it in Autodesk Fusion Manage or a shared repository",
-      "Named 3 or more customer admins and scheduled Level 1 training",
+      "Named 3 or more customer admins and scheduled Level 1 (operational self-sufficiency) training",
       "Confirmed source code usage rights for custom scripts and web apps, and the handover package schedule",
-      "Created a baseline snapshot of the MAU target and the site × capability matrix",
-      "Set the value baseline measurement plan (months 1–2) and its owner",
+      "Created a baseline snapshot of the MAU (monthly active users) target and the site × capability matrix",
+      "Set the value baseline measurement plan (months 1–2 after go-live) and its owner",
       "Confirmed champions for each site and the go-live communication plan",
       "Gave key users the case writing checklist and the location of self-help materials"
     ] },
     { "t": "sec", "id": "change", "text": "Change requests, the CCB, and tenant discipline" },
-    { "t": "p", "text": "Enhancement requests pour in right after go-live. In the observed multi-site engineering change rollout + Items and BOMs pilot, **~130 requests came in over about 11 months**. Without a request tracker and a CCB, these requests turn straight into runaway customization." },
+    { "t": "p", "text": "Enhancement requests pour in right after go-live. In the program this guide is based on, during the multi-site engineering change rollout + Items and BOMs pilot, **~130 requests came in over about 11 months**. Without a request tracker and a CCB, these requests turn straight into runaway customization." },
     { "t": "stats", "items": [
       { "value": "~130", "label": "Post-go-live change requests received over about 11 months" },
       { "value": "~1/10", "label": "Share rejected at the CCB (justified rejections)" },
@@ -87,11 +87,11 @@
       { "value": "~83%", "label": "Share of requests from the engineering change rollout" }
     ] },
     { "t": "flow", "title": "Request lifecycle (observed)", "items": [
-      { "title": "Create and prepare", "text": "Requester, site, type, and priority" },
-      { "title": "Review and impact analysis", "text": "Customer admin + partner" },
-      { "title": "CCB review", "text": "Approve / reject / hold / wait for product support", "hi": true },
-      { "title": "DEV change", "text": "The site tests and approves in DEV" },
-      { "title": "PROD promotion", "text": "Deployed in a maintenance window" },
+      { "icon": "document", "title": "Create and prepare", "text": "Requester, site, type, and priority" },
+      { "icon": "search", "title": "Review and impact analysis", "text": "Customer admin + partner" },
+      { "icon": "checkmark", "title": "CCB review", "text": "Approve / reject / hold / wait for product support", "hi": true },
+      { "icon": "gear", "title": "DEV change", "text": "The site tests and approves in DEV" },
+      { "icon": "construction-handover", "title": "PROD promotion", "text": "Deployed in a maintenance window" },
       { "title": "Done", "text": "Change log and training materials updated" }
     ] },
     { "t": "bars", "title": "Request types (observed)", "subtitle": "More than half are configuration, script, and workflow work—the basis for a monthly improvement hours bucket", "unit": "%", "items": [
@@ -105,91 +105,91 @@
       { "label": "Permissions", "value": 5 }
     ], "note": "Each tracker row linked the customer CCB number, the internal service desk request number, and the support case number. Columns: CCB number | summary | status | site | type | requester | priority | linked numbers | workstream | environment | dated notes." },
     { "t": "list", "title": "Questions partner consultants use to filter requests", "items": [
-      "**Can standard functionality (OOTB) do it first?** Start close to standard and improve iteratively.",
-      "**Is it needed now, or can it wait?** Split priorities into “now / next quarter / on hold.”",
-      "**Does it apply to every site?** If not, use a site-specific task template instead of a global change.",
-      "**Is it working as designed?** For example, handle an absent assignee with delegation, not a configuration change.",
+      "**Can standard functionality (OOTB) do it first?** It helps to start close to standard and improve iteratively.",
+      "**Is it needed now, or can it wait?** Consider splitting priorities into “now / next quarter / on hold.”",
+      "**Does it apply to every site?** If not, we suggest a site-specific task template instead of a global change.",
+      "**Is it working as designed?** For example, an absent assignee can be handled with delegation rather than a configuration change.",
       "**Does another change or a planned ERP integration already solve it?**",
-      "**Does the SOP require the existing path?** If so, reject the request and record the reason.",
-      "Send enhancement requests received during UAT to the backlog instead of adding them to the go-live scope."
+      "**Does the SOP require the existing path?** If so, consider rejecting the request and recording the reason.",
+      "We recommend sending enhancement requests received during UAT to the backlog instead of adding them to the go-live scope."
     ] },
     { "t": "h", "text": "DEV/PROD discipline" },
-    { "t": "p", "text": "In the observed case, experiments in DEV after go-live made DEV and PROD drift apart, even for configuration already in production. The procedure below is the tenant maintenance process introduced to fix that. Read it together with the tenant configuration principles in [[method|08 Delivery method]]." },
+    { "t": "p", "text": "In the observed case, experiments in DEV after go-live made DEV and PROD drift apart, even for configuration already in production. When differences pile up like this, every improvement becomes risky. The procedure below is the tenant maintenance process introduced to fix that. We recommend reading it together with the tenant configuration principles in [[method|08 Delivery method]]." },
     { "t": "steps", "items": [
-      { "title": "Develop and test internally in DEV", "text": "Record the purpose, scope, and impact in a shared change log, and mark experimental changes separately from approved changes.", "meta": "Owner: customer admin and partner" },
+      { "title": "Development and internal testing in DEV", "text": "We recommend recording the purpose, scope, and impact in a shared change log and marking experimental changes separately from approved changes.", "meta": "Owner: customer admin and partner" },
       { "title": "Customer UAT (DEV) and change request package", "text": "After UAT, the customer prepares a change request that bundles documentation, test results, and user feedback.", "meta": "Owner: customer key users" },
       { "title": "Change advisory board (CAB) approval", "text": "The board decides whether to promote to PROD and sets the deployment schedule.", "meta": "Owner: customer CCB and CAB" },
-      { "title": "Deploy in a maintenance window", "text": "Promote with the deployment checklist and run a smoke test in PROD. Delete rejected or failed configuration from DEV right away too.", "meta": "Owner: customer admin (with partner support)" },
-      { "title": "Regular resync and audit", "text": "Every quarter or half year, resync DEV from PROD and audit for undocumented changes. Use a tenant comparison tool to check the differences.", "meta": "Frequency: quarterly to semiannually" }
+      { "title": "Deployment in a maintenance window", "text": "Promoting with the deployment checklist and running a smoke test in PROD works well. It's also a good practice to delete rejected or failed configuration from DEV right away.", "meta": "Owner: customer admin (with partner support)" },
+      { "title": "Regular resync and audit", "text": "Every quarter or half year, we suggest resyncing DEV from PROD and auditing for undocumented changes. A tenant comparison tool helps check the differences.", "meta": "Frequency: quarterly to semiannually" }
     ] },
-    { "t": "callout", "kind": "example", "title": "Observed incident: a large move broke existing records", "text": "Moving a large bundle of workspaces, lifecycles, and scripts to PROD broke existing records, and the change had to be rolled back and approved again. Move changes in small pieces, and keep separate ERP development and Vault development sandboxes so integration calls from DEV never reach production systems." },
+    { "t": "callout", "kind": "example", "title": "Observed incident: a large move broke existing records", "text": "Moving a large bundle of workspaces, lifecycles, and scripts to PROD broke existing records, and the change had to be rolled back and approved again. We recommend moving changes in small pieces and keeping separate ERP development and Vault development sandboxes so integration calls from DEV never reach production systems." },
     { "t": "h", "text": "Handling SaaS releases" },
     { "t": "p", "text": "Fusion Manage is SaaS, so updates are applied automatically and every user runs the same version. Because the customer doesn't choose when to upgrade, your value lies in **advance impact analysis and regression checks**. In the table below, “Recommended” marks items with no observed record." },
     { "t": "table", "head": ["Activity", "Basis", "Details"], "rows": [
-      ["Release note review", "Recommended", "Classify the impact on scripts, integrations, web apps, and reports, and share a summary with key users"],
-      ["Regression testing", "Observed", "The UAT master test scripts were kept in Fusion Manage and updated with every change. Rerun the core scenarios after each update"],
+      ["Release note review", "Recommended", "Classifying the impact on scripts, integrations, web apps, and reports, and sharing a summary with key users"],
+      ["Regression testing", "Observed", "The UAT master test scripts were kept in Fusion Manage and updated with every change. It helps to rerun the core scenarios after each update"],
       ["Script checks", "Observed", "Scripts that referenced states by name were costly to fix when the names changed. ID-based references are recommended"],
-      ["Integration checks", "Recommended", "Smoke test the ERP and Vault integrations and check the error logs"],
+      ["Integration checks", "Recommended", "Smoke testing the ERP and Vault integrations and checking the error logs"],
       ["Avoiding schedule conflicts", "Observed", "Update testing was avoided during site go-lives, and the year-end ERP freeze was managed as a go-live risk"],
       ["Training material updates", "Observed", "Training guides were updated with every improvement release"]
     ] },
     { "t": "sec", "id": "independence", "text": "Customer self-sufficiency path" },
-    { "t": "p", "text": "Customer self-sufficiency doesn't shrink partner revenue. In the observed case, knowledge transfer in the previous phase was weak, and the customer turned down the next service, asking, “If you need that much help, what was the last knowledge transfer for?” **Design self-sufficiency as a paid workstream**, and sell the advanced work that comes after self-sufficiency as AMS. For training design, see [[training|11 Training design]]." },
+    { "t": "p", "text": "Customer self-sufficiency doesn't shrink partner revenue. In the program this guide is based on, knowledge transfer in the previous phase was weak, and the customer turned down the next service, asking, “If you need that much help, what was the last knowledge transfer for?” We recommend that you **design self-sufficiency as a paid workstream** and sell the advanced work that comes after self-sufficiency as AMS. Training design is covered in [[training|11 Training design]]." },
     { "t": "steps", "items": [
-      { "title": "Level 1: operational self-sufficiency", "text": "The customer runs, monitors, and troubleshoots on its own. Admins learn by taking part in real tasks (environment purge, DEV reload) rather than lectures, and learn to read audit output and run weekly or biweekly health checks.", "meta": "Observed: 6–8 super admins, ~45 days for the whole program" },
+      { "title": "Level 1: operational self-sufficiency", "text": "The customer runs, monitors, and troubleshoots on its own. Admins learn by taking part in real tasks (environment purge, DEV reload) rather than lectures, and learn to read audit output and run weekly or biweekly checks that the system works normally.", "meta": "Observed: 6–8 super admins, ~45 days over 3 years for the whole program (about 15 days a year)" },
       { "title": "Level 2: development self-sufficiency", "text": "The customer makes controlled, low-risk changes, such as build and test cycles and diagnostic logging. Who owns development is decided in a joint assessment after Level 1.", "meta": "Starts only after Level 1 is complete" },
       { "title": "Handover package", "text": "A source code usage rights agreement for custom scripts and web apps, the source code, README, deployment guide and help, a definition of “low-risk change,” the data load tool, and user management tools.", "meta": "Schedule confirmed before go-live" },
-      { "title": "Sustaining capability", "text": "Make onboarding for new admins and advanced training regular items. Observed: ~15 days a year of super admin training, and 1 person-day a month of data model upkeep (impact analysis and small changes).", "meta": "AMS or annual SOW" }
+      { "title": "Sustaining capability", "text": "We suggest making onboarding for new admins and advanced training regular items. Observed: ~15 days a year of super admin training, and 1 person-day a month of data model upkeep (impact analysis and small changes).", "meta": "AMS or annual SOW" }
     ] },
-    { "t": "table", "title": "Observed admin training program (~45 days)", "head": ["Component", "Duration"], "rows": [
+    { "t": "table", "title": "Observed admin training program (~45 days over 3 years)", "head": ["Component", "Duration"], "rows": [
       ["User setup (accounts, groups, and permissions)", "~10 days"],
       ["Third-party data cleansing", "~5 days"],
       ["Data load tool, configuration, governance, and data model upkeep", "~30 days"],
       ["Σ total", "~45 days"]
     ], "num": [1], "note": "Separately, a data load tool self-sufficiency course ran 10 days remotely (8 days of self-sufficiency + 2 days of improvement) over 3–4 months. Success criteria: the admin team runs, monitors, and troubleshoots without the partner; the ownership and governance model and the definition of “low-risk change” are documented; and a controlled change is demonstrated." },
-    { "t": "callout", "kind": "rule", "title": "Treat custom tools as products with support boundaries", "items": [
-      "Custom scripts, web apps, and tools aren't covered by Autodesk support. Name the owner responsible for maintenance after handover in the contract.",
+    { "t": "callout", "kind": "rule", "title": "Treating custom tools as products with support boundaries (recommended)", "items": [
+      "Custom scripts, web apps, and tools aren't covered by Autodesk support. It's a good practice to name the owner responsible for maintenance after handover in the contract.",
       "Observed: a delayed source code usage rights agreement blocked code deployment and became the program's top risk.",
       "Observed: “only 2 admins worldwide” was flagged as a risk. We recommend cross-training at least 3 people.",
       "Observed risks: not enough attendee time, knowledge that doesn't stick after training, and dependence on a few people. Responses: recordings, runbooks, shadowing, and supervised execution.",
-      "Contract clauses must always go through your company's legal review."
+      "We recommend that all contract clauses go through your company's legal review."
     ] },
     { "t": "sec", "id": "adoption", "text": "Adoption measurement and expansion programs" },
-    { "t": "callout", "kind": "warn", "title": "147 active users after 2 years, against a target of 3,000–5,000", "text": "In one observed engineering change rollout, active users 2 years after go-live reached only ~3–5% of target. It was the result of “throwing an IT rollout over the wall” without change management. Thousands of accounts were provisioned, but MAU stayed in the hundreds. Causes: no visible benefit over spreadsheets, no site owners, training that wasn't role-based, quick wins that went unannounced, and the sponsor's departure. After change management was brought in, adoption was recovering to 7–9 sites and ~200 active users." },
+    { "t": "callout", "kind": "warn", "title": "Rollout without change management: 147 active users 2 years after go-live, against a target of 3,000–5,000", "text": "In one engineering change rollout in the program this guide is based on, active users 2 years after go-live reached only ~3–5% of target. It was the result of “throwing an IT rollout over the wall” without change management. Thousands of accounts were provisioned, but MAU stayed in the hundreds. Causes: no visible benefit over spreadsheets, no site owners, training that wasn't role-based, quick wins that went unannounced, and the sponsor's departure. After change management was brought in, adoption was recovering to 7–9 sites and ~200 active users." },
     { "t": "table", "title": "Adoption metrics (observed definitions)", "head": ["Metric", "Definition", "Frequency", "Caution"], "rows": [
       ["MAU vs target", "Monthly active users ÷ target users", "Monthly", "Not the number of provisioned accounts"],
-      ["Activity by workspace", "Active users by area, such as engineering change and Items and BOMs", "Monthly", "Check whether adoption is concentrated in one area"],
-      ["Site × capability matrix", "Whether each site uses PDM, engineering change, Items and BOMs, supplier, and product management (0/1)", "Quarterly snapshot", "Strike through delayed dates and flag blocked items"],
+      ["Activity by workspace", "Active users by area, such as engineering change and Items and BOMs", "Monthly", "Worth checking whether adoption is concentrated in one area"],
+      ["Site × capability matrix", "Whether each site uses PDM, engineering change, Items and BOMs, supplier, and product management (0/1)", "Quarterly snapshot", "Delayed dates struck through and blocked items flagged"],
       ["Share of changes through workflow", "Share of all changes processed through Fusion Manage workflows", "Monthly", "Detects parallel spreadsheet use"],
-      ["ERP–PLM code mismatch trend", "Track the number of mismatches with a monthly query", "Monthly", "Name a data owner and steward"],
+      ["ERP–PLM code mismatch trend", "Number of mismatches, tracked with a monthly query", "Monthly", "A named data owner and steward is recommended"],
       ["Process KPIs", "Backlog, cycle time, days waiting, and items completed per month", "Monthly", "By process, not by person"],
-      ["Governance KPIs", "% overdue, % urgent changes, and escalations", "Monthly", "Publish only at an aggregated level"]
+      ["Governance KPIs", "% overdue, % urgent changes, and escalations", "Monthly", "Best published only at an aggregated level"]
     ] },
     { "t": "tiles", "title": "Components of an expansion program", "items": [
-      { "tag": "People", "title": "Champion network", "text": "Put one change agent at each site. Small groups and 1:1 mentoring worked better than large all-hands calls." },
-      { "tag": "People", "title": "Community of practice", "text": "A 90-minute session each month. Outputs: As-Is/To-Be templates, reusable solution patterns, playbooks, and a lessons learned repository. Risks: low participation and no executive support." },
-      { "tag": "Communication", "title": "6-month communication campaign", "items": ["M1 kickoff and awareness: executive message and infographic", "M2 integration deep dive: “the DNA of an item,” 3-minute interview videos, and FAQ", "M3 engineering efficiency stories", "M4 manufacturing and compliance", "M5 innovation and sustainability", "M6 celebrating results: roadmap infographic"] },
-      { "tag": "Communication", "title": "Recordings first", "text": "Observed onboarding webinar: ~44 invited → 16 registered → 6 attended live. Make recordings and champions your main channels." },
-      { "tag": "Evidence", "title": "Success stories", "text": "Create a one-page value realization story (challenge, solution, results, key metrics, and quote). You can publish it only with customer approval and individual consent forms." },
-      { "tag": "Expansion", "title": "Expansion playbook", "items": ["Cross-site rollout alignment calls", "Readiness check: ready? blocked? need support?", "4-week fast track for 1–2 sites", "Rollout kit: one-page guide, short videos, and readiness checklist", "Top-down executive messaging"] }
+      { "icon": "impact-champion", "tag": "People", "title": "Champion network", "text": "We recommend putting one change agent at each site. Small groups and 1:1 mentoring worked better than large all-hands calls." },
+      { "icon": "people-network", "tag": "People", "title": "Community of practice", "text": "A 90-minute session each month. Outputs: As-Is/To-Be templates, reusable solution patterns, playbooks, and a lessons learned repository. Risks: low participation and no executive support." },
+      { "tag": "Communication", "title": "6-month communication campaign", "items": ["Month 1: kickoff and awareness (executive message and infographic)", "Month 2: integration deep dive (“the DNA of an item,” 3-minute interview videos, and FAQ)", "Month 3: engineering efficiency stories", "Month 4: manufacturing and compliance", "Month 5: innovation and sustainability", "Month 6: celebrating results (roadmap infographic)"] },
+      { "icon": "webinar", "tag": "Communication", "title": "Recordings first", "text": "Observed onboarding webinar: of ~44 people invited, 16 registered and only 6 attended live. We recommend making recordings and champions your main channels." },
+      { "icon": "target", "tag": "Evidence", "title": "Success stories", "text": "A good practice is to create a one-page value realization story (challenge, solution, results, key metrics, and quote). You can publish it only with customer approval and individual consent forms." },
+      { "icon": "expand", "tag": "Expansion", "title": "Expansion playbook", "items": ["Cross-site rollout alignment calls", "Readiness check: ready? blocked? need support?", "4-week fast track for 1–2 sites", "Rollout kit: one-page guide, short videos, and readiness checklist", "Top-down executive messaging"] }
     ] },
-    { "t": "p", "text": "The observed recovery approach had three stages: **diagnosis and strategy** (barrier analysis, leadership re-engagement, and a champion network) → **pilot and optimize at 2–3 new sites** → **scale and sustain with KPIs**. The team combined change management models, such as Kotter at the organizational level and ADKAR at the individual level. Estimate change management as a line item separate from configuration work ([[estimate|03 Scoping and estimating]])." },
+    { "t": "p", "text": "The observed recovery approach had three stages: **diagnosis and strategy** (barrier analysis, leadership re-engagement, and a champion network) → **pilot and optimize at 2–3 new sites** → **scale and sustain with KPIs**. The team combined change management models, such as Kotter at the organizational level and ADKAR at the individual level. We recommend estimating change management as a line item separate from configuration work ([[estimate|03 Scoping and estimating]])." },
     { "t": "details", "items": [
       { "title": "Employee representative bodies' “surveillance” concerns and responses (observed)", "blocks": [
-        { "t": "p", "text": "In the observed case, in a country with codetermination, approval from an employee representative body held up go-live at some sites for ~12 months. Similar questions can come up in other countries too, from employee consultation and privacy perspectives, so prepare before go-live (recommended). Decisions on contracts and labor matters must always go through your company's legal review." },
+        { "t": "p", "text": "In the observed case, in a country with codetermination, approval from an employee representative body held up go-live at some sites for ~12 months. Similar questions can come up in other countries too, from employee consultation and privacy perspectives, so it helps to prepare before go-live. We recommend that all decisions on contracts and labor matters go through your company's legal review." },
         { "t": "table", "head": ["Concern", "Response and safeguards"], "rows": [
-          ["Comparing and ranking approval times by individual", "Document purpose limits and a commitment not to use the data that way: no rankings or individual scorecards, and workflow times aren't used in performance reviews"],
+          ["Comparing and ranking approval times by individual", "Documented purpose limits and a commitment not to use the data that way: no rankings or individual scorecards, and workflow times aren't used in performance reviews"],
           ["Pressure from delay dashboards and automatic escalations", "Dashboards show only aggregates at the process, team, and site level, with no named lists, and bottlenecks are framed as structural issues"],
-          ["Permanent tracking of approval history", "Explain it as organizational memory for compliance and root cause analysis, and document retention and deletion periods"],
-          ["Cloud hosting and admin access from overseas", "Explain hosting, data protection, admin access policies, and “who sees what” early, with role-based restrictions"],
-          ["Is this a new category of surveillance?", "Consistency principle: ERP, PDM, and quality systems already keep transaction logs, so apply the same or stricter rules"]
+          ["Permanent tracking of approval history", "Explained as organizational memory for compliance and root cause analysis, with documented retention and deletion periods"],
+          ["Cloud hosting and admin access from overseas", "Early explanation of hosting, data protection, admin access policies, and “who sees what,” with role-based restrictions"],
+          ["Is this a new category of surveillance?", "Consistency principle: ERP, PDM, and quality systems already keep transaction logs, so the same or stricter rules apply"]
         ] },
-        { "t": "p", "text": "The message used as the basis: the benefits came not from making individuals faster but **from eliminating coordination waste, such as status checks, rework, and repeated confirmations**. A per-user workload view on dashboards conflicts with this commitment, so sort it out before go-live." }
+        { "t": "p", "text": "The message used as the basis: the benefits came not from making individuals faster but **from eliminating coordination waste, such as status checks, rework, and repeated confirmations**. A per-user workload view on dashboards conflicts with this commitment, so it's best to sort it out before go-live." }
       ] }
     ] },
     { "t": "sec", "id": "value", "text": "Success plans, QBRs, and value validation" },
-    { "t": "p", "text": "The observed success management cycle was **identify outcomes → SMART value metrics → success plan → regular reviews (monthly status and QBRs) → quantified results**. The principle is “the customer's plan, not the vendor's plan.” The partner provides structure, accountability, and evidence of value; the customer handles stakeholder alignment, governance participation, and execution. A success plan isn't a contract—it's a living management document." },
-    { "t": "template", "title": "Success plan", "intro": "Draft it before go-live, and finalize it with the customer at the first QBR. Update it every quarter.", "sections": [
+    { "t": "p", "text": "In the program this guide is based on, the success management cycle had five steps: **identify outcomes, define SMART value metrics, write the success plan, review it regularly (monthly status and QBRs), and report quantified results**. The principle is “the customer's plan, not the vendor's plan.” The partner provides structure, accountability, and evidence of value; the customer handles stakeholder alignment, governance participation, and execution. A success plan isn't a contract—it's a living management document." },
+    { "t": "template", "title": "Success plan", "intro": "We suggest drafting it before go-live, finalizing it with the customer at the first QBR, and updating it every quarter.", "sections": [
       { "h": "Customer business initiatives and sponsors", "items": ["Initiative name and goals (in the customer's words), and a customer value statement", "Executive sponsor, initiative owner, and site owners"] },
       { "h": "A page for each initiative", "items": ["Goals and milestones (milestone | timing | owner)", "Status, blockers, and last updated date", "Challenge / need / solution", "Value targets and key risks", "Review rhythm"] },
       { "h": "Three levels of metrics", "items": ["Tactical: usage (MAU, activity by workspace)", "Operational: process impact (cycle time, % overdue, rework)", "Strategic: business value (defined by the customer)", "Table format: metric | description | owner | target"] },
@@ -211,69 +211,69 @@
     ], "num": [2], "note": "Each QBR revisits the risks and milestones from the previous QBR, with their status. In the observed case, QBRs rotated between customer sites in a hybrid format and were timed so every region could attend. The cost of delay was shown to executives as “months of delay.”" },
     { "t": "h", "text": "How to validate value" },
     { "t": "steps", "items": [
-      { "title": "Measure the baseline", "text": "Within 1–2 months after go-live, set baselines for cycle time, volume, and admin effort. Don't present a past date as the “approved baseline.”", "meta": "Owner: partner PM + customer owner" },
-      { "title": "Value interviews", "text": "Choose a mix of roles, such as 7 users from 3 sites that have been live for more than 1 year. Allow 30–60 minutes, with a facilitator, a note taker, and a timekeeper. Open with “this isn't an audit,” and always ask for numbers. The effective order was focus groups (4–8 people) → targeted 1:1s → survey.", "meta": "Observed method" },
+      { "title": "Baseline measurement", "text": "Before go-live, we recommend measuring current cycle time, volume, and admin effort (baseline metrics are a Construct exit criterion in [[roadmap|13 Roadmap]]). Within 1–2 months after go-live, it helps to finalize the baseline with the customer owner for the 6-month value assessment. Historical figures aren't an “approved baseline” until the customer owner agrees to them.", "meta": "Owner: partner PM + customer owner" },
+      { "title": "Value interviews", "text": "We suggest choosing a mix of roles, such as 7 users from 3 sites that have been live for more than 1 year. Allowing 30–60 minutes, with a facilitator, a note taker, and a timekeeper, works well. It helps to open with “this isn't an audit” and to ask for numbers every time. The effective order was focus groups (4–8 people) → targeted 1:1s → survey.", "meta": "Observed method" },
       { "title": "Survey", "text": "~10 minutes, 6 sections (context, usage, process quality, value vs spreadsheets, open comments, and consent to follow up). The team switched to a 4-point scale with no neutral option and didn't accept unmeasurable “% reduction” answers.", "meta": "Customer distributes it; partner writes the questions and analyzes the results" },
-      { "title": "Calculate", "text": "Hours saved per week × 45–46 weeks × target users and sites. If an amount is needed, the customer converts the hours using its own hourly cost.", "meta": "Report in hours only" },
-      { "title": "Record in the validation register", "text": "Record the benefit type (confirmed / estimated / non-financial), customer validator, evidence, and actual realization. Note the source and confidence level (high, medium, or low) on every slide.", "meta": "Updated at every QBR" },
-      { "title": "6-month value assessment and close-out report", "text": "Use a conservative floor that adds up only validated drivers as the headline, and report the rest as additional benefits without assigning amounts.", "meta": "6 months after go-live" }
+      { "title": "Calculation", "text": "Hours saved per week × 45–46 weeks a year × target users and sites. If an amount is needed, the customer converts the hours using its own hourly cost.", "meta": "Reported in hours only" },
+      { "title": "Recording in the validation register", "text": "We recommend recording the benefit type (confirmed / estimated / non-financial), customer validator, evidence, and actual realization. It also helps to note the source and confidence level (high, medium, or low) on every slide.", "meta": "Updated at every QBR" },
+      { "title": "6-month value assessment and close-out report", "text": "We suggest using a conservative floor that adds up only validated drivers as the headline and reporting the rest as additional benefits without assigning amounts.", "meta": "6 months after go-live" }
     ] },
-    { "t": "table", "title": "Observed results used as interview reference points", "head": ["KPI", "Observed result"], "rows": [
+    { "t": "table", "title": "Observed results used as interview reference points", "head": ["KPI", "Observed result (before → after)"], "rows": [
       ["Urgent change cycle time", "Days → hours"],
       ["Admin effort per change", "2–4h → 0.5–1.5h"],
       ["CCB meeting time", "−40–60%"],
-      ["Coordinator throughput", "3–5×, ~1 → ~0.5 FTE"],
+      ["Coordinator throughput", "3–5× throughput; coordinator effort ~1 → ~0.5 FTE"],
       ["Engineer time saved", "2–3h a week for heavy users, ~8h a week for coordinators"],
       ["Audit preparation", "Days → minutes"]
-    ], "note": "These are observed figures from one program. Use them only as reference points to ask “Are we seeing about this much too?” in customer interviews, and don't promise them as-is." },
+    ], "note": "These are observed figures from one program. We recommend using them only as reference points to ask “Are we seeing about this much too?” in customer interviews; it's safer not to promise them as-is." },
     { "t": "callout", "kind": "rule", "title": "Principles for value claims", "items": [
-      "Expected ≠ realized. At the observed midpoint, ~12% of the value was approved, and the other ~88% was forecast.",
-      "Classify each benefit as confirmed, estimated, or non-financial, and get the name of a customer-side validator.",
-      "Don't call saved time “cash.” Sponsors will ask where that time was redeployed.",
+      "Expected ≠ realized. At the midpoint of the observed 3-year agreement, ~12% of the value was approved, and the other ~88% was forecast.",
+      "It helps to classify each benefit as confirmed, estimated, or non-financial, and to get the name of a customer-side validator.",
+      "It's safer not to call saved time “cash.” Sponsors will ask where that time was redeployed.",
       "In one case, an interview-based recalculation came out at ~8 times the original business case, but the headline kept the conservative floor.",
       "Value calculation details: [[sell|02 Sales and discovery]]"
     ] },
     { "t": "sec", "id": "ams", "text": "Renewal, expansion, and AMS offer design" },
-    { "t": "p", "text": "In the observed account, renewal discussions started from the premise that “the customer has to prove the ROI of this contract.” Renewals and expansion came only **as a result of accumulated evidence**. For the renewal clock and the customer-side timeline, see [[sell|02 Sales and discovery]]." },
+    { "t": "p", "text": "At the customer this guide is based on, renewal discussions started from the premise that “the customer has to prove the ROI of this contract.” Renewals and expansion came only **as a result of accumulated evidence**. The renewal clock and the customer-side timeline are covered in [[sell|02 Sales and discovery]]." },
     { "t": "list", "title": "How to tie renewal and expansion to evidence (observed)", "items": [
-      "At every QBR, show approved value vs forecast, risks to value realization, and the active user trend.",
-      "In the final year of the contract, identify renewal needs and run a health check.",
-      "When a new contract starts, formally close the previous one, and validate and update the success plan within the first 90 days.",
+      "At every QBR, it helps to show approved value vs forecast, risks to value realization, and the active user trend.",
+      "In the final year of the contract, we recommend identifying renewal needs and running a health check.",
+      "When a new contract starts, a good practice is to formally close the previous one and validate and update the success plan within the first 90 days.",
       "Next-phase business cases (after supplier management phase 0, new item requests, and so on) came out of success plan reviews and site visits.",
       "Unused effort from initiatives on hold was moved to other workstreams (for example, supplier management).",
-      "Observed renewal risk: “Once implementation is done, the next renewal will need far less consulting.” Prepare in advance with AMS and an expansion roadmap ([[roadmap|13 Roadmap]])."
+      "Observed renewal risk: “Once implementation is done, the next renewal will need far less consulting.” We recommend preparing in advance with AMS and an expansion roadmap ([[roadmap|13 Roadmap]])."
     ] },
     { "t": "callout", "kind": "source", "title": "Background: commercial structure of the observed contract", "text": "The observed customer used usage-based (consumption) licensing. Active user counts and days of use were the consumption, and logins to the development tenant also counted as consumption and had to be adjusted separately. That's why adoption metrics fed directly into discussions about renewal size. Consulting was drawn down from the enterprise agreement's prepaid consulting hours pool, one request form per workstream. In the partner model, this maps to **SOW + scope change request + retainer (prepaid hours pool) / fixed price / T&M**. Commercial license terms are outside the scope of this guide." },
     { "t": "table", "title": "AMS components (recommended)", "head": ["Component", "Contents", "Observed basis", "Recommended size"], "rows": [
       ["Admin services", "Users, groups, and permissions, deactivating leavers and delegating their records, running data loads and checking logs, and answering internal first-line questions", "A dedicated or external admin service was proposed. Customer internal first-line support baseline: 4 tickets a week × 1h", "8–16h/month"],
-      ["Improvement hours bucket", "Small configuration, workflow, and script changes, and impact analysis", "Data model upkeep pool of 1 person-day a month. In a multi-site rollout, ~130 requests in 11 months (~12 a month), 85% low or medium priority", "S 8h / M 16–24h / L 40h (monthly)"],
+      ["Improvement hours bucket", "Small configuration, workflow, and script changes, and impact analysis", "Data model upkeep pool of 1 person-day a month. In a multi-site rollout, ~130 requests in 11 months (~12 a month), 85% low or medium priority", "S (small) 8h / M (medium) 16–24h / L (large) 40h (monthly)"],
       ["CCB participation and request review", "Monthly CCB, OOTB-first review, and backlog grooming", "A partner consultant attended the monthly CCB", "2–4h/month"],
       ["Release regression checks", "Release note impact analysis, running regression scripts, integration smoke tests, and change summaries", "No observed record", "4–16h/release"],
       ["Health check", "Tenant configuration review, best practice recommendations, DEV/PROD difference audit, and report", "Annual technical health review. Enterprise health checks averaged ~10 person-days", "16–80h once a year"],
       ["Support reviews and QBRs", "Monthly support review, quarterly QBR preparation and delivery, and value register updates", "Monthly support calls and 4 QBRs a year", "2h/month + 8h/quarter"],
-      ["Admin training refresh", "Onboarding for new admins and Level 2 advanced training", "~15 days of super admin training a year", "Separate SOW as needed"]
-    ], "note": "Recommended sizes are derived from observed data. Recalibrate them with actuals from the first 3 months (request count and time spent)." },
-    { "t": "table", "title": "Monthly AMS package examples (recommended)", "head": ["Component", "S", "M", "L"], "rows": [
+      ["Admin training refresh", "Onboarding for new admins and Level 2 (development self-sufficiency) advanced training", "~15 days of super admin training a year", "Separate SOW as needed"]
+    ], "note": "Recommended sizes are derived from observed data. We recommend recalibrating them with actuals from the first 3 months (request count and time spent)." },
+    { "t": "table", "title": "Monthly AMS package examples (recommended)", "head": ["Component", "S (small)", "M (medium)", "L (large)"], "rows": [
       ["Admin services", "8h", "12h", "16h"],
       ["Improvement hours bucket", "8h", "20h", "40h"],
       ["CCB participation and request review", "2h", "3h", "4h"],
       ["Support review", "2h", "2h", "4h"],
       ["Release regression checks (monthly accrual)", "2h", "4h", "8h"],
       ["Σ monthly total", "22h", "41h", "72h"]
-    ], "num": [1, 2, 3], "note": "S = single site and a few workspaces, M = multi-site with 1–2 integrations, and L = multi-site rollout in progress with many scripts. Estimate QBR preparation and the annual health check as separate items ([[estimate|03 Scoping and estimating]])." },
+    ], "num": [1, 2, 3], "note": "S = single site and a few workspaces, M = multi-site with 1–2 integrations, and L = multi-site rollout in progress with many scripts. It helps to estimate QBR preparation and the annual health check as separate items ([[estimate|03 Scoping and estimating]])." },
     { "t": "list", "title": "Rules to put in the AMS contract (recommended)", "items": [
-      "Fixed monthly hours + response targets (severity table) + scope of resolution responsibility (excluding product defect fixes).",
-      "Unused hours: in the observed prepaid model, remaining hours went back to the pool and expired on the service end date. State a rollover limit.",
-      "Roll requests that exceed the bucket over to the next month, or handle them through a scope change request.",
+      "Fixed monthly hours + response targets by severity (Sev1/P1 to P4) + scope of resolution responsibility (excluding product defect fixes).",
+      "Unused hours: in the observed prepaid model, remaining hours went back to the pool and expired on the service end date. We recommend stating a rollover limit.",
+      "Requests that exceed the bucket can roll over to the next month or be handled through a scope change request.",
       "Exclusions: Autodesk product defect fixes, the customer's own integrations, end-user training, and building new workspaces (separate SOW).",
       "A monthly usage report (request | type | hours | status), and a review of the bucket size every quarter.",
-      "Commercial structure: [[commercial|06 Commercial models]]. Wording: [[sow|05 Writing the SOW]]. Contract clauses must always go through your company's legal review."
+      "Commercial structure: [[commercial|06 Commercial models]]. Wording: [[sow|05 Writing the SOW]]. We recommend that all contract clauses go through your company's legal review."
     ] },
     { "t": "quiz", "items": [
-      { "q": "What should you use as the basis when you report adoption after go-live?", "options": ["The number of provisioned accounts", "MAU vs target and the site × capability matrix", "The number of training attendees"], "answer": 1, "why": "In the observed case, thousands of accounts were provisioned while MAU stayed in the hundreds. Report active users and adoption status by site to see real expansion." },
-      { "q": "During UAT, a key user requests a new feature improvement. What's the right way to handle it?", "options": ["Add it to the go-live scope right away", "Put it in the backlog for CCB review after go-live", "Handle it with hypercare hours"], "answer": 1, "why": "Enhancement requests raised during UAT don't go into the go-live scope. Review them at the CCB on an OOTB-first basis, and handle them through the improvement hours bucket or a separate SOW." },
+      { "q": "What should you use as the basis when you report adoption after go-live?", "options": ["The number of provisioned accounts", "MAU vs target and the site × capability matrix", "The number of training attendees"], "answer": 1, "why": "In the observed case, thousands of accounts were provisioned while MAU stayed in the hundreds. Reporting active users and adoption status by site is what shows real expansion." },
+      { "q": "During UAT, a key user requests a new feature improvement. What's the right way to handle it?", "options": ["Add it to the go-live scope right away", "Put it in the backlog for CCB review after go-live", "Handle it with hypercare hours"], "answer": 1, "why": "Enhancement requests raised during UAT are best kept out of the go-live scope. We recommend reviewing them at the CCB on an OOTB-first basis and handling them through the improvement hours bucket or a separate SOW." },
       { "q": "What was the observed frequency for resyncing the DEV tenant from PROD?", "options": ["Weekly", "Quarterly or semiannually", "Never"], "answer": 1, "why": "The observed tenant maintenance procedure resynced DEV from PROD every quarter to half year and audited undocumented changes. Otherwise, differences pile up and every improvement becomes risky." },
-      { "q": "What's an appropriate scope to promise in a partner SLA?", "options": ["Time to complete fixes for Autodesk product defects", "Response, triage, workaround, and escalation to Autodesk", "Resolution of every inquiry within 24 hours"], "answer": 1, "why": "Product defect fixes follow Autodesk's schedule. Partners should promise only what they control: response, triage, workarounds, and escalation." }
+      { "q": "What's an appropriate scope to promise in a partner SLA?", "options": ["Time to complete fixes for Autodesk product defects", "Response, triage, workaround, and escalation to Autodesk", "Resolution of every inquiry within 24 hours"], "answer": 1, "why": "Product defect fixes follow Autodesk's schedule. We recommend that partners promise only what they control: response, triage, workarounds, and escalation." }
     ] }
   ]
 }

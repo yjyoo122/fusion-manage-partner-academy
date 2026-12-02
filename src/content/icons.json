@@ -1,0 +1,32 @@
+{
+  "_note": "Language-neutral icon map. Icons are official Autodesk outline icons in src/assets/icons (name = file name). build.py embeds only the icons in use.",
+  "modules": {
+    "start": "personal-development",
+    "product": "cloud",
+    "sell": "search",
+    "estimate": "stopwatch",
+    "catalog": "portfolio",
+    "sow": "document",
+    "commercial": "contract",
+    "risk": "security-alert",
+    "method": "cycle",
+    "team": "org-design",
+    "data": "network",
+    "training": "students",
+    "support": "customer-service",
+    "roadmap": "target",
+    "templates": "report",
+    "checklists": "security-policy-enforcement",
+    "glossary": "info",
+    "builder": "tools"
+  },
+  "ui": {
+    "tip": "lightbulb",
+    "warn": "security-alert",
+    "rule": "security-policy-enforcement",
+    "source": "report",
+    "example": "search",
+    "quiz": "questions",
+    "template": "document"
+  }
+}

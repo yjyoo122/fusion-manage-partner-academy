@@ -54,7 +54,7 @@ Fusion Manage implementation guide for partners<br><br>
 
 This is a self-contained, offline HTML training course for new implementation and service partners. It helps partners scope, sell, write SOWs, quote, implement, train, support and maintain Autodesk Fusion Manage projects.
 
-The content was distilled from long-running enterprise project records. All customer names, person names, site names, contract numbers and monetary amounts were removed. Only patterns, structures and effort (in hours and days) remain. Effort figures are observed enterprise ranges, so validate them before use.
+The content was distilled from long-running enterprise project records and other Fusion Manage service engagements. All customer names, person names, site names, contract numbers and monetary amounts were removed. Only patterns, structures and effort (in hours and days) remain. Effort figures are observed ranges (enterprise programs and smaller service requests), so validate them before use.
 
 ## Open it
 
@@ -82,7 +82,7 @@ src/
   content/
     <lang>.json            UI strings, disclaimer, navigation groups
     <lang>.estimator.json  28 line items with S/M/L hours
-    <lang>.builder.json    8 scope templates for the SOW/quote builder
+    <lang>.builder.json    11 scope templates for the SOW/quote builder
     <lang>.modules/        one JSON file per module (NN_id.json)
 tools/
   build.py                 build site/fm-partner-academy-<lang>.html

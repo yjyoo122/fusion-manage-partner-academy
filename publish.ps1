@@ -11,17 +11,28 @@
   - The version is a plain integer in VERSION. It bumps only when something under src/ changed since the last vN tag (unless -NoBump).
   - The latest build goes to docs/<lang>/index.html. Each version is also archived to docs/archive/vN/<lang>/index.html.
   - The privacy gate must report 0 hits, otherwise nothing is committed. The denylist stays OUTSIDE the repo.
+  - Guardrails: missing lists block publishing; -Notes is scanned first; the staged set is scanned after git add;
+    local git hooks (pre-commit, commit-msg, pre-push) run the same gate on any manual commit or push.
 #>
 param(
   [string]$Notes = "",
   [switch]$NoBump,
   [switch]$NoRelease,
   [string]$Denylist = "D:\FM_Partner_Enablement\_work\denylist_publish.txt",
+  [string]$Translit = "D:\FM_Partner_Enablement\_work\denylist_translit.txt",
+  [string]$Katakana = "D:\FM_Partner_Enablement\_work\ja_katakana_reviewed.txt",
   [string[]]$Langs = @("ko", "ja", "en")
 )
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 function Run($exe, [string[]]$a) { $old = $ErrorActionPreference; $ErrorActionPreference = "Continue"; & $exe @a 2>&1 | ForEach-Object { "$_" }; $code = $LASTEXITCODE; $ErrorActionPreference = $old; if ($code -ne 0) { throw "$exe $($a -join ' ') failed ($code)" } }
+
+# 0. Guardrails: all lists must exist (no "pattern checks only" fallback), and the release notes are scanned
+#    before they can reach CHANGELOG, the commit message or the GitHub release.
+foreach ($f in @($Denylist, $Translit, $Katakana)) { if (-not (Test-Path $f)) { throw "Privacy list missing: $f. Publishing is blocked." } }
+$Gate = @("--require-denylist", "--denylist", $Denylist, "--denylist", $Translit, "--katakana-reviewed", $Katakana)
+if ($Notes) { Run python (@("-I", "tools/scan_patterns.py", "--text", $Notes) + $Gate) }
+foreach ($h in @("pre-commit", "commit-msg", "pre-push")) { if (-not (Test-Path ".git/hooks/$h")) { Write-Warning "Git hook $h is missing; the staged scan below still runs." } }
 
 # 1. Version
 $ver = [int](Get-Content VERSION -Raw).Trim()
@@ -45,9 +56,7 @@ foreach ($l in $Langs) {
 Run python @("-I", "tools/landing.py", "--date", $date)
 
 # 3. Privacy gate
-$scan = @("-I", "tools/scan_patterns.py", "src", "site", "docs", "README.md")
-if (Test-Path $Denylist) { $scan += @("--denylist", $Denylist) } else { Write-Warning "Denylist not found: pattern checks only." }
-Run python $scan
+Run python (@("-I", "tools/scan_patterns.py", "src", "site", "docs", "tools", "README.md", "README.ko.md", "README.ja.md", "CHANGELOG.md") + $Gate)
 
 # 4. Changelog
 if ($bumped) {
@@ -59,6 +68,7 @@ if ($bumped) {
 
 # 5. Commit, tag, push, release
 Run git @("add", "-A")
+Run python (@("-I", "tools/scan_patterns.py", "--staged") + $Gate)   # exactly what will be committed, incl. binaries and paths
 $ErrorActionPreference = "Continue"; git diff --cached --quiet; $staged = ($LASTEXITCODE -ne 0); $ErrorActionPreference = "Stop"
 if ($staged) {
   $msg = if ($bumped) { "Release v$ver - $Notes" } else { "Update site ($date)$(if ($Notes) {' - ' + $Notes})" }

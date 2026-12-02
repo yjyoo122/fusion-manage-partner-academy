@@ -9,7 +9,7 @@
   "blocks": [
     { "t": "lead", "text": "Selling Autodesk Fusion Manage isn't about demoing features; it's about **tying measurable value to the customer's business initiatives**. This module distills target selection, questions, workshops, value calculation, positioning, demos, handover, and the renewal cycle from observed enterprise sales and account planning materials, so you can use them right away." },
     { "t": "sec", "id": "target", "text": "Who to sell to" },
-    { "t": "p", "text": "Spend presales effort only on customers who pass qualification. In the observed cases, most of the reasons consulting was turned down or expansion stalled were **signals already visible before the first meeting**." },
+    { "t": "p", "text": "We recommend spending presales effort only on customers who pass qualification. In the real program this guide is based on (one multinational manufacturer with dozens of sites, about 10 years of records), most of the reasons consulting was turned down or expansion stalled were **signals already visible before the first meeting**." },
     { "t": "table", "title": "Qualification gates", "head": ["Criterion", "Pass signal", "Why it matters"], "rows": [
       ["Engineering data need", "Data is scattered across many places and re-entered into ERP", "Without a problem, you can't calculate value"],
       ["Cloud acceptance", "IT and security teams have reviewed SaaS before", "Late objections cause delays of several months"],
@@ -18,25 +18,25 @@
       ["Executive sponsor", "An engineering VP or director attends in person", "Observed: sponsor turnover was the root cause of slow expansion"],
       ["Success metrics", "The customer can answer \"How will you measure success?\" or is willing to define it with you", "Without a baseline, you can't prove value at close-out"],
       ["Customer commitment", "Key users can give ~20% of their week during design and UAT", "Observed: multi-site UAT took ~2× the plan"],
-      ["ERP status", "The ERP owner attends discovery and shares the future roadmap", "Observed: an ERP upgrade surfaced late, and a migration project was put on hold at ~month 7.5"]
+      ["ERP status", "The ERP owner attends discovery and shares the future roadmap", "Observed: a legacy PLM migration was put on hold about 7.5 months after mobilization because an ERP upgrade plan surfaced late"]
     ], "note": "The first four criteria are the qualification criteria in Autodesk's public sales guide; the rest were added from the observed project." },
     { "t": "tiles", "title": "Target personas", "items": [
-      { "tag": "Primary target", "title": "Engineering leaders", "items": ["VP or director of engineering", "Engineering manager", "VP of product development"] },
-      { "tag": "Primary target", "title": "Product and process owners", "items": ["Product line manager", "NPI and APQP process owner", "Manager of the engineering change coordinator"] },
-      { "tag": "Influencer", "title": "Operations and quality", "items": ["Operations and supply chain: scrap, rework, and manufacturing cost", "Quality: defects, returns, and compliance", "ERP and IT: integration and security approval"] },
-      { "tag": "Caution", "title": "Not for the first meeting", "text": "They're important users, but they don't decide the PLM budget.", "items": ["CAD specialists and drafters", "Print room and CNC operators", "Analysis (simulation) specialists"] }
+      { "icon": "businessman", "tag": "Primary target", "title": "Engineering leaders", "items": ["VP or director of engineering", "Engineering manager", "VP of product development"] },
+      { "icon": "portfolio", "tag": "Primary target", "title": "Product and process owners", "items": ["Product line manager", "NPI and APQP process owner", "Manager of the engineering change coordinator"] },
+      { "icon": "production-assembly-people", "tag": "Influencer", "title": "Operations and quality", "items": ["Operations and supply chain: scrap, rework, and manufacturing cost", "Quality: defects, returns, and compliance", "ERP and IT: integration and security approval"] },
+      { "icon": "industrial-monitor-cad", "tag": "Caution", "title": "Not for the first meeting", "text": "They're important users, but they don't decide the PLM budget.", "items": ["CAD specialists and drafters", "Print room and CNC operators", "Analysis (simulation) specialists"] }
     ] },
     { "t": "table", "title": "Fit by industry", "head": ["Industry", "Value themes", "Ideal profile and cautions"], "rows": [
-      ["Industrial machinery", "Closed-loop quality, RMA → ECO, and ECO automation", "MTS/MTO mid-sized companies or subsidiaries of large enterprises. Service revenue above 70% is a warning sign"],
+      ["Industrial machinery", "Closed-loop quality, customer returns (RMA) that lead to engineering change orders (ECOs), and ECO automation", "MTS/MTO mid-sized companies or subsidiaries of large enterprises. Service revenue above 70% of total revenue is a warning sign"],
       ["High tech and electronics", "Supplier collaboration, BOM and document accuracy, and scalable NPI", "The more production is outsourced, the more valuable supplier access becomes"],
-      ["Automotive tier 2 and tier 3 suppliers", "APQP/PPAP execution and audit readiness", "Exclude PPAP products that need their customer's approval from fast track changes"],
-      ["Medical devices", "DMR/DHF, training records, and certification and audit readiness", "Check electronic signature and audit trail requirements first"]
-    ], "note": "Split your questions by the 3 main personas (design and engineering; operations and supply chain; quality) and the 3 main pains (launch delays and productivity; scrap, rework, and cost; defects, returns, and compliance). This structure comes from Autodesk's public sales materials." },
-    { "t": "callout", "kind": "warn", "title": "If you see two or more warning signs, start with a discovery contract", "items": [
+      ["Automotive tier 2 and tier 3 suppliers", "APQP/PPAP execution and audit readiness", "PPAP products that need their customer's approval are best excluded from fast track changes"],
+      ["Medical devices", "Device master records and design history files (DMR/DHF), training records, and certification and audit readiness", "Worth checking electronic signature and audit trail requirements first"]
+    ], "note": "It helps to split your questions by the 3 main personas, each with its main pain: design and engineering (launch delays and productivity), operations and supply chain (scrap, rework, and cost), and quality (defects, returns, and compliance). This structure comes from Autodesk's public sales materials." },
+    { "t": "callout", "kind": "warn", "title": "If you see two or more warning signs, consider starting with a discovery contract", "items": [
       "A gatekeeper structure where a single contact controls all information",
       "No success metrics in the customer's strategy (actually found in an observed workshop)",
       "ERP integration downplayed as a \"later problem.\" In the observed case, ERP determined the item and BOM model, so it had to be brought forward",
-      "\"Upgrades and operations are routine work, so we don't need outside help\"—a case where weak knowledge transfer in an earlier phase became the objection",
+      "\"Upgrades and operations are routine work, so we don't need outside help\"—in the observed case, knowledge transfer in an earlier phase had been weak, and the customer used that to turn down the next service (\"what was the last knowledge transfer for?\"); more in [[support|12 Support and adoption]]",
       "An expansion approach where \"the business will pull it in on its own,\" without a strong sponsor",
       "Executives see PLM as \"too far in the future\""
     ] },
@@ -51,12 +51,12 @@
       "Confirm with the customer PM whether key users can commit time (~20% of their week)."
     ] },
     { "t": "sec", "id": "discovery", "text": "Discovery question bank" },
-    { "t": "p", "text": "Ask questions along three lines: **data, process, and people**. Record **which tools and habits come up**, more than the content of the answers. Those signals become your demo scenario and value drivers." },
+    { "t": "p", "text": "It helps to ask questions along three lines: **data, process, and people**. We also suggest recording **which tools and habits come up**, more than the content of the answers. Those signals become your demo scenario and value drivers." },
     { "t": "table", "head": ["Area", "Question", "Signals to listen for"], "rows": [
       ["Data", "Is your data in many places?", "Personal cloud drives, site-specific systems"],
       ["Data", "Do teams work from different versions?", "Separate PDM systems, copies sent by email"],
       ["Data", "Do you re-enter BOMs into ERP?", "BOM and supplier information copied through spreadsheets"],
-      ["Data", "Have you ever produced with wrong or outdated data? What was the cause, and how much time was lost?", "\"Sometimes\"—get one concrete example"],
+      ["Data", "Have you ever produced with wrong or outdated data? What was the cause, and how much time was lost?", "\"Sometimes\"—worth getting one concrete example"],
       ["Data", "How do you find past design decisions? Do you reuse designs as much as you'd like?", "Someone's memory, folder searches"],
       ["Data", "Are electrical, manufacturing, and service data kept separately?", "Reliance on neutral formats and translators"],
       ["Process", "How do you track design schedules?", "Schedule emails, spreadsheets, whiteboards"],
@@ -69,13 +69,13 @@
       ["People", "How do you share with suppliers and customers?", "Email attachments, file-sharing links"],
       ["People", "Can managers see project and change status right away?", "Weekly manual reports"]
     ] },
-    { "t": "callout", "kind": "tip", "title": "Show reports and dashboards early", "text": "In the observed customer's APQP survey, the biggest weakness was \"we can't report current status and approval status.\" In the engineering change current state analysis, it was \"manual dashboards (time-consuming to maintain, outdated data).\" Put dashboards in the first 5 minutes of the demo to build common ground quickly." },
+    { "t": "callout", "kind": "tip", "title": "It helps to show reports and dashboards early", "text": "In the observed customer's APQP survey, the biggest weakness was \"we can't report current status and approval status.\" In the engineering change current state analysis, it was \"manual dashboards (time-consuming to maintain, outdated data).\" Putting dashboards in the first 5 minutes of the demo helps build common ground quickly." },
     { "t": "details", "items": [
       { "title": "Common pains in the engineering change current state (As-Is)", "blocks": [
         { "t": "list", "items": ["Manual dashboards: time-consuming to maintain, with outdated data", "Checklist actions with no dependencies or status, and unclear intent", "People contact stakeholders manually", "No visibility into where the bottlenecks are", "Reporting scattered across many spreadsheets", "No visibility across sites (design authority at plant A, manufacturing at plant B)", "No way to gather and analyze change data"] }
       ] },
       { "title": "APQP and NPI discovery questions", "blocks": [
-        { "t": "list", "items": ["How do you record signatures (approvals)?", "What's the ratio of fast track to standard track?", "How do you track the gap between planned dates and the latest forecast dates?", "How do you evaluate supplier performance?", "Are gate inputs copied manually or generated automatically?", "Is the risk list part of the project charter?", "Is the DFMEA linked to root cause analysis?", "Is there a common change standard across organizations?"] },
+        { "t": "list", "items": ["How do you record signatures (approvals)?", "What's the ratio of fast track changes (the shorter route for minor changes) to standard-track changes?", "How do you track the gap between planned dates and the latest forecast dates?", "How do you evaluate supplier performance?", "Are gate inputs copied manually or generated automatically?", "Is the risk list part of the project charter?", "Is the DFMEA linked to root cause analysis?", "Is there a common change standard across organizations?"] },
         { "t": "p", "text": "The questionnaire is easier to organize in four sheets: questions and answers, gate and element overview, documents (deliverables, current tools, and whether they're version-controlled), and processes." }
       ] },
       { "title": "PDM strategy questions (check before PLM)", "blocks": [
@@ -83,16 +83,16 @@
       ] }
     ] },
     { "t": "sec", "id": "workshop", "text": "Pre-work and alignment workshop" },
-    { "t": "p", "text": "The observed 1-day alignment workshop had 6 attendees from the customer (global engineering and NPD director, engineering applications manager, regional engineering director, engineering services manager, quality lead, and NPD process manager). Success was decided more by the **pre-work** than by the workshop day itself." },
+    { "t": "p", "text": "In the real program behind this guide, the 1-day alignment workshop had 6 attendees from the customer (global engineering and NPD director, engineering applications manager, regional engineering director, engineering services manager, quality lead, and NPD process manager). Success was decided more by the **pre-work** than by the workshop day itself." },
     { "t": "steps", "title": "Running the pre-work", "items": [
-      { "title": "Send out the pre-work", "text": "Have each stakeholder write, for each business driver, \"Why do we need this?\" and \"How will we measure success?\"", "meta": "1–2 weeks before the workshop (recommended) · Owner: partner sales" },
-      { "title": "Organize the answers in a grid", "text": "Rows = stakeholders, columns = business drivers. Classify each answer as a goal, method, task, challenge, or solution. Most answers are methods or solutions, not goals.", "meta": "Owner: presales" },
-      { "title": "Synthesize common themes", "text": "Map them to PDM/PLM capability themes such as control of product and project data, process simplification, collaboration, real-time visibility, accountability and traceability, and access to information." },
-      { "title": "Flag missing success metrics", "text": "The observed customer's strategy had no success metrics. Put the gaps on the workshop agenda and fill them in together." }
+      { "title": "Sending out the pre-work", "text": "We suggest having each stakeholder write, for each business driver, \"Why do we need this?\" and \"How will we measure success?\"", "meta": "1–2 weeks before the workshop (recommended) · Owner: partner sales" },
+      { "title": "Organizing the answers in a grid", "text": "Rows = stakeholders, columns = business drivers. It helps to classify each answer as a goal, method, task, challenge, or solution. Most answers are methods or solutions, not goals.", "meta": "Owner: presales" },
+      { "title": "Synthesizing common themes", "text": "A good practice is to map them to PDM/PLM capability themes such as control of product and project data, process simplification, collaboration, real-time visibility, accountability and traceability, and access to information." },
+      { "title": "Flagging missing success metrics", "text": "The observed customer's strategy had no success metrics. Consider putting the gaps on the workshop agenda and filling them in together." }
     ] },
     { "t": "table", "title": "1-day alignment workshop agenda (observed)", "head": ["Session", "Time", "Format"], "rows": [
       ["Introductions and expectations", "20 min", "Both sides share goals"],
-      ["Current state and lessons learned", "40 min", "3 challenges per person → group → prioritize"],
+      ["Current state and lessons learned", "40 min", "Each person names 3 challenges; then group and prioritize them"],
       ["3-year strategy and pre-work feedback", "75 min", "Present grid results"],
       ["Site tour and lunch", "–", ""],
       ["Partner collaboration model", "30 min", "Roles and support model"],
@@ -108,10 +108,10 @@
       ["\"No more emails requesting files\"", "Central access to information"]
     ] },
     { "t": "callout", "kind": "example", "title": "Observed workshop coaching notes", "items": [
-      "Don't let it become a tactical or operational meeting. Set the expectation that it's \"the first of several meetings leading up to renewal.\"",
-      "If ERP integration has been downplayed, bring it forward.",
+      "It's safer not to let it become a tactical or operational meeting. Setting the expectation that it's \"the first of several meetings leading up to renewal\" helps.",
+      "If ERP integration has been downplayed, we recommend bringing it forward.",
       "\"A single source of truth is never a single application.\"",
-      "\"We're asking innovative people to do structuring work\"—acknowledge the burden on engineers.",
+      "\"We're asking innovative people to do structuring work\"—it helps to acknowledge the burden on engineers.",
       "Data cleansing across dozens of ERP instances is a large hidden effort. [[data|10 Data and integration]]"
     ] },
     { "t": "h", "text": "3-hour PLM kickoff workshop" },
@@ -128,42 +128,42 @@
       ["Σ Total", "", "", "180 min"]
     ], "num": [3] },
     { "t": "flow", "title": "From kickoff to pilot build (observed ~4 months)", "items": [
-      { "title": "3h kickoff", "text": "~20 people, M0" },
-      { "title": "High-level concept and architecture", "text": "Drafted by the partner" },
-      { "title": "Concept validation sessions", "text": "100+ people across functions and sites, M2–3", "hi": true },
-      { "title": "Revised concept and detailed proposal", "text": "Scope and effort confirmed" },
-      { "title": "Pilot foundation build", "text": "~M4, iterative requirements" }
+      { "icon": "connect", "title": "3h kickoff", "text": "About 20 people. The later month counts start at this kickoff" },
+      { "icon": "lightbulb", "title": "High-level concept and architecture", "text": "Drafted by the partner" },
+      { "icon": "people-network", "title": "Concept validation sessions", "text": "100+ people across functions and sites, 2–3 months after kickoff", "hi": true },
+      { "icon": "document", "title": "Revised concept and detailed proposal", "text": "Scope and effort confirmed" },
+      { "icon": "tools", "title": "Pilot foundation build", "text": "About 4 months after kickoff, with requirements refined in rounds" }
     ] },
     { "t": "table", "title": "4 stakeholder tiers (observed template)", "head": ["Tier", "Engagement rule"], "rows": [
-      ["Key decision makers", "Involve them directly in decisions"],
-      ["Business sponsors", "Confirm guidance and authority with them before decisions"],
-      ["Subject matter experts (SMEs)", "Seek their insight, because they represent the adopting organization"],
-      ["Keep informed", "Inform them after decisions"]
+      ["Key decision makers", "Involved directly in decisions"],
+      ["Business sponsors", "Guidance and authority confirmed with them before decisions"],
+      ["Subject matter experts (SMEs)", "Their insight is sought, because they represent the adopting organization"],
+      ["Keep informed", "Informed after decisions"]
     ] },
     { "t": "sec", "id": "value", "text": "Customer business initiatives and the value hierarchy" },
-    { "t": "p", "text": "The observed account plan grouped every activity under a **customer business initiative**. A customer business initiative isn't a partner goal such as \"sign the contract.\" It's **a business priority written from the customer's point of view and in the customer's language**. Examples: \"collaboration across sites\" and \"standardizing the design–manufacturing thread.\"" },
-    { "t": "list", "title": "Rules for writing customer business initiatives", "items": [
-      "For each initiative, write **a one-line customer value** and its **agreed/not agreed** status.",
-      "Put every activity—workshops, demos, PoCs, implementation SOWs, and training—under a single initiative.",
-      "Give the account plan at least 2 business-linked goals + 1 \"adoption and expansion\" goal (observed rule).",
-      "For each goal, write both the customer value and the partner value (more active users, a foundation for later phases).",
-      "Write solutions as **\"the capabilities needed to remove the obstacle,\"** not as product names.",
+    { "t": "p", "text": "In the real program behind this guide, the account plan grouped every activity under a **customer business initiative**. A customer business initiative isn't a partner goal such as \"sign the contract.\" It's **a business priority written from the customer's point of view and in the customer's language**. Examples: \"collaboration across sites\" and \"standardizing the design–manufacturing thread.\"" },
+    { "t": "list", "title": "Tips for writing customer business initiatives", "items": [
+      "For each initiative, it helps to write **a one-line customer value** and its **agreed/not agreed** status.",
+      "We recommend putting every activity—workshops, demos, PoCs, implementation SOWs, and training—under a single initiative.",
+      "The account plan had at least 2 business-linked goals + 1 \"adoption and expansion\" goal (observed rule).",
+      "For each goal, consider writing both the customer value and the partner value (more active users, a foundation for later phases).",
+      "We suggest writing solutions as **\"the capabilities needed to remove the obstacle,\"** not as product names.",
       "Initiative list columns: business unit | business initiative | owner persona | executive who owns the goal | partner contribution | target date | stage"
     ] },
-    { "t": "flow", "title": "Value hierarchy (observed structure)", "items": [
-      { "title": "Operational KPIs", "text": "EC errors −75%, on-time delivery 83% → 95%, touchless orders 20% → 50%, paper quality processes eliminated", "hi": true },
-      { "title": "Sub-initiatives", "text": "Regional and business unit PLM rollouts" },
-      { "title": "Company-wide initiative", "text": "Global PLM" },
-      { "title": "Annual ROI target", "text": "Calculated by the customer's finance organization" }
+    { "t": "flow", "title": "Value hierarchy: operational KPIs roll up to the annual ROI target (observed structure)", "items": [
+      { "icon": "stats-value", "title": "Operational KPIs", "text": "Targets: engineering change (EC) errors down 75%, on-time delivery from 83% to 95%, touchless orders from 20% to 50%, and paper-based quality processes eliminated", "hi": true },
+      { "icon": "expand", "title": "Sub-initiatives", "text": "Regional and business unit PLM rollouts" },
+      { "icon": "globe", "title": "Company-wide initiative", "text": "Global PLM" },
+      { "icon": "target", "title": "Annual ROI target", "text": "Calculated by the customer's finance organization" }
     ] },
-    { "t": "p", "text": "In the observed case, an adoption goal of **~800 additional active users** was attached to this hierarchy. Initiatives not yet quantified were marked \"to be defined further through advisory (discovery) work.\" The partner is accountable only up to the operational KPIs; let the customer calculate ROI amounts." },
+    { "t": "p", "text": "In the observed case, an adoption goal of **~800 additional active users** was attached to this hierarchy. Initiatives not yet quantified were marked \"to be defined further through advisory (discovery) work.\" We recommend keeping the partner accountable only up to the operational KPIs and letting the customer calculate ROI amounts." },
     { "t": "table", "title": "KPI calculator pattern (hour-based)", "head": ["KPI", "Inputs", "Formula", "Example result"], "rows": [
       ["BOM processing effort (h/month)", "Number of managed BOMs, average BOM length, transfer frequency", "Processing time per BOM × number of BOMs", "Calculated from customer data"],
-      ["FTE capacity (%)", "Work hours, available FTEs", "Work hours ÷ available FTE hours", "Calculated from customer data"],
+      ["FTE capacity used (%)", "Work hours, available FTEs", "Work hours ÷ available FTE hours", "Calculated from customer data"],
       ["Coordination time saved (h/year)", "Number of active users", "Users × 0.25h/week × 46 weeks", "200 users → ~2,300h"],
       ["Reporting effort saved (h/year)", "Annual number of ECRs + ECOs + deviations", "Count × 1h × 20% reduction", "1,800 records → 360h"]
-    ], "note": "The 0.25h/week was justified as \"3–5 activities × 3–5 minutes.\" If you need to convert to money, the customer multiplies by its own hourly cost. Keep only hours in partner documents. The biggest hurdle was getting input data from the customer." },
-    { "t": "callout", "kind": "warn", "title": "Assumption-first value models were cut by ~75% in validation", "text": "In the observed case, a value model built on partner assumptions shrank sharply after customer validation: users ÷4, effort ÷4, and 1 driver removed. For the headline, use **a conservative floor that includes only verifiable drivers**, and list risk prevention and speed improvements separately as \"additional benefits not quantified in money.\" Sponsors ask, \"What will people do with the 15 minutes they save?\"" },
+    ], "note": "The 0.25h/week was justified as \"3–5 activities × 3–5 minutes.\" If you need to convert to money, the customer multiplies by its own hourly cost. It's safer to keep only hours in partner documents. The biggest hurdle was getting input data from the customer." },
+    { "t": "callout", "kind": "warn", "title": "Assumption-first value models lost about 75% of their modeled value in customer validation", "text": "In the observed case, a value model built on partner assumptions shrank sharply after customer validation: the user count and the effort figure were each divided by 4, and 1 value driver was removed. For the headline, we recommend using **a conservative floor that includes only verifiable drivers** and listing risk prevention and speed improvements separately as \"additional benefits not quantified in money.\" Sponsors ask, \"What will people do with the 15 minutes they save?\"" },
     { "t": "list", "title": "Baseline questions for engineering change value", "ordered": true, "items": [
       "How long do simple and complex changes each take?",
       "How many changes does the pilot site raise per month and per year? Is it representative of the other sites?",
@@ -171,31 +171,31 @@
       "Which roles are affected, which role is affected most, and what gets better for them?",
       "What's the schedule for implementation, pilot, review, and expansion?"
     ] },
-    { "t": "callout", "kind": "source", "title": "How to use public statistics", "text": "The figures below come from public materials, not customer materials. Always keep the source attribution on your slides.", "items": [
+    { "t": "callout", "kind": "source", "title": "How to use public statistics", "text": "The figures below come from public materials, not customer materials. We recommend keeping the source attribution on your slides.", "items": [
       "20.3% of technical staff time (~1 day a week) goes to unproductive data management (quoted from public Autodesk materials)",
       "57% of responding companies named change and release management as a challenge (quoted from public Autodesk materials)",
       "About 1 in 3 have worked with wrong or outdated data (quoted from public Autodesk materials)",
       "Customer stories: 99.6% BOM accuracy, one workspace built in 2 days, and change management unified across 10 manufacturing sites (quoted from public Autodesk materials)"
     ] },
     { "t": "sec", "id": "position", "text": "Positioning: work with, not replace" },
-    { "t": "table", "head": ["Message", "What to tell the customer", "What the partner does"], "rows": [
+    { "t": "table", "head": ["Message", "What to tell the customer", "Recommended partner action"], "rows": [
       ["PDM + PLM together", "\"We're not replacing Vault; we're combining and integrating with it.\" PDM is a specialist engineering tool tied to CAD; PLM is a tool for occasional users across the company.", "Start with a message that protects the existing PDM investment"],
       ["Scope of PLM", "\"PLM is what happens before and after PDM.\" From ideas and requirements to change, quality, suppliers, and manufacturing.", "Connect it to the answers to the before-CAD and after-CAD questions"],
-      ["System of record", "**PDM = versions, PLM = revisions, ERP = part numbers** (the key across items).", "Confirm ownership with a data field matrix ([[estimate|03 Scoping and estimating]])"],
+      ["System of record", "**PDM owns versions, PLM owns revisions, and ERP owns part numbers** (the key across items).", "Confirm ownership with a data field matrix ([[estimate|03 Scoping and estimating]])"],
       ["Hybrid architecture", "Design files on premises (IP protection, file performance, matching CAD versions); metadata and processes in the cloud (instant global deployment, no installation, supplier access).", "Agree on data location with the customer's IT early"],
       ["SaaS", "Designed as SaaS from the start, so automatic updates keep every user on the latest version. CAD data comes in through Vault, without CAD plug-ins. Low IT and admin burden.", "Propose release regression checks as an operations service ([[support|12 Support and adoption]])"],
       ["Security", "Security certifications such as ISO 27001 and SOC 2, and role-based access.", "Prepare materials for the customer's security questionnaire in advance"],
       ["Time to value", "With traditional PLM, investment comes first and benefits come later. With Fusion Manage, you define, build, test, and deploy one process, then move on to the next.", "Keep the first scope small. ECR/ECO alone is a low-risk entry without a big bang"],
       ["Phase message", "\"Phase 1 is a foundation, not a total transformation.\" \"At a few sites it's efficiency; at 50 sites it's a prerequisite for control.\"", "Include the expansion roadmap in the proposal ([[roadmap|13 Roadmap]])"]
     ] },
-    { "t": "list", "title": "Propose Vault–Fusion Manage integration in stages (observed recommended order)", "ordered": true, "items": [
+    { "t": "list", "title": "Proposing Vault–Fusion Manage integration in stages (observed recommended order)", "ordered": true, "items": [
       "PLM understanding session: users, groups, roles, workspaces, workflows, BOMs, revisions, and change orders. \"Without this, a PDM–PLM discussion doesn't work.\"",
       "One-way from Vault → Fusion Manage: viewables, BOMs, and read-only views. Change control and impact analysis happen in Fusion Manage.",
       "The change process runs in Fusion Manage, the actual design work happens in Vault, and the results are published as read-only.",
-      "Decide last on integration where Fusion Manage controls Vault states. It's technically easy, but it can create work constraints that aren't justified."
+      "Integration where Fusion Manage controls Vault states is best decided last. It's technically easy, but it can create work constraints that aren't justified."
     ] },
-    { "t": "callout", "kind": "example", "title": "Moving CAD users to PDM + PLM is harder than you'd think", "text": "The observed materials described moving CAD users who had used only PDM to PDM + PLM as \"a huge shock.\" In some organizations, CAD users never fully adapted. In the first phase, choose a scope that doesn't add clicks for engineers, and include a training plan in the estimate ([[training|11 Training design]])." },
-    { "t": "table", "title": "Common PLM objections and answers", "head": ["Customer objection", "Direction of the answer", "Basis"], "rows": [
+    { "t": "callout", "kind": "example", "title": "Moving CAD users to PDM + PLM is harder than you'd think", "text": "The observed materials described moving CAD users who had used only PDM to PDM + PLM as \"a huge shock.\" In some organizations, CAD users never fully adapted. In the first phase, we recommend choosing a scope that doesn't add clicks for engineers and including a training plan in the estimate ([[training|11 Training design]])." },
+    { "t": "table", "title": "Common objections based on traditional PLM, and how to answer them", "head": ["Customer objection", "Suggested direction of the answer", "Basis"], "rows": [
       ["\"PLM means a heavy IT infrastructure and hardware burden\"", "You start without installation or servers, and the service side performs upgrades", "SaaS architecture"],
       ["\"PLM means endless consulting and training\"", "Start from standard workspaces and deliver in phases, one process at a time", "Observed: phased delivery, standard templates"],
       ["\"We have to clean up all our CAD data before we can start\"", "You can use processes before CAD/PDM data is cleansed and loaded", "Observed proposal message"],
@@ -203,28 +203,28 @@
       ["\"PLM integration will lock our CAD upgrades\"", "CAD data comes in through Vault, without CAD plug-ins", "Architecture"],
       ["\"It's overkill for a mid-sized company\"", "Start with a small scope and short duration. In one case, a workspace was built in 2 days (quoted from public Autodesk materials)", "Public story"],
       ["\"Can it meet our requirements?\"", "Standard app demo + a PoC with limited scope. Raise gaps through the product feedback channel", "Observed: a question recorded as a renewal risk"],
-      ["\"We'll do upgrades and operations ourselves\"", "Position around **capacity and risk**, not capability. Re-propose based on the customer's schedule and readiness", "Observed: a case where upgrade consulting was turned down"],
+      ["\"We'll do upgrades and operations ourselves\"", "Position around **capacity and risk**, not capability. Re-propose based on the customer's schedule and readiness", "Observed: upgrade consulting was turned down when the proposal questioned the customer's capability"],
       ["\"Isn't this a tool to monitor individual work?\"", "Design dashboards as aggregates at the process, team, and site level, and document a purpose limitation principle", "[[support|12 Support and adoption]]"]
     ] },
     { "t": "sec", "id": "demo", "text": "Closed-loop demo storyline" },
-    { "t": "p", "text": "Use a standard tenant to show, in 15 minutes, a seamless flow of **problem → corrective action → change → revision up**. \"Every workflow comes down to one revision increment.\"" },
+    { "t": "p", "text": "We suggest using a standard tenant to show, in 15 minutes, a seamless flow of **problem → corrective action → change → revision up**. \"Every workflow comes down to one revision increment.\"" },
     { "t": "steps", "items": [
-      { "title": "Start with the dashboard", "text": "Show average cycle time, on-time and late ECOs, and status by product line. Connect it right away to the \"manual reporting\" pain you heard in discovery.", "meta": "1 min" },
-      { "title": "Register a problem report or nonconformance (NC)", "text": "A field or quality user attaches photos and affected items.", "meta": "2 min" },
-      { "title": "Create a CAPA automatically", "text": "A CAPA is created from the NC, and the root cause and actions are recorded. A problem report can also go straight to a change request.", "meta": "2 min" },
-      { "title": "Engineering change request (ECR)", "text": "Create it linked from the CAPA. Use BOM comparison to show the past (as of a specific date), present, and future (pending changes).", "meta": "2 min" },
-      { "title": "CCB review and fast track", "text": "Compare the standard path (submit → CCB review → approve) with the fast track (typos, no physical change, ERP updates with no cost impact). Exclude products that need customer approval from the fast track. Show notifications, time-in-state alerts, delegation, required comments, and electronic signatures.", "meta": "3 min" },
+      { "title": "Opening with the dashboard", "text": "The dashboard shows average cycle time, on-time and late ECOs, and status by product line. It helps to connect it right away to the \"manual reporting\" pain you heard in discovery.", "meta": "1 min" },
+      { "title": "Registering a problem report or nonconformance (NC)", "text": "A field or quality user attaches photos and affected items.", "meta": "2 min" },
+      { "title": "Automatic CAPA creation", "text": "A corrective and preventive action (CAPA) is created from the NC, and the root cause and actions are recorded. A problem report can also go straight to a change request.", "meta": "2 min" },
+      { "title": "Engineering change request (ECR)", "text": "It's created linked from the CAPA. BOM comparison shows the past (as of a specific date), present, and future (pending changes).", "meta": "2 min" },
+      { "title": "Change control board (CCB) review and fast track", "text": "This step compares the standard path (submit → CCB review → approve) with the fast track (typos, no physical change, ERP updates with no cost impact). We recommend excluding products that need customer approval from the fast track. Notifications, time-in-state alerts, delegation, required comments, and electronic signatures are worth showing too.", "meta": "3 min" },
       { "title": "Engineering change order (ECO) → revision up", "text": "The Items and BOMs revision goes up, and the lifecycle changes. With Vault integration, parts with changes in progress are flagged in CAD.", "meta": "3 min" },
-      { "title": "Preview the expansion", "text": "Show on one page that the same flow also runs RMA → CAPA → ECR → ECO, along with candidate next phases (suppliers, APQP).", "meta": "2 min" }
+      { "title": "Expansion preview", "text": "A good close is one page showing that the same flow also runs RMA → CAPA → ECR → ECO, along with candidate next phases (suppliers, APQP).", "meta": "2 min" }
     ] },
     { "t": "callout", "kind": "tip", "title": "How to tailor the demo to the customer's SOP", "items": [
-      "Get the \"simple change\" criteria and roles (coordinator; production, quality, and manufacturing engineering managers; CCB) from the customer's change SOP, and reflect them in the fast track and approvers.",
-      "Explain in one sentence the difference between a workflow (has a start and an end) and a lifecycle (cycles and tracks how items, BOMs, and documents evolve).",
-      "Show alongside: BOM views by department, supplier invitations with permissions at the workspace, record, tab, section, and field level, suppliers updating RoHS and REACH flags, and the APQP project dashboard and Gantt chart.",
-      "Don't put real customer or product names in demo data. Use generic labels (plant A, pump assembly, and so on)."
+      "It helps to get the \"simple change\" criteria and roles (coordinator; production, quality, and manufacturing engineering managers; CCB) from the customer's change SOP and reflect them in the fast track and approvers.",
+      "It helps to be able to explain in one sentence the difference between a workflow (has a start and an end) and a lifecycle (cycles and tracks how items, BOMs, and documents evolve).",
+      "Worth showing alongside: BOM views by department, supplier invitations with permissions at the workspace, record, tab, section, and field level, suppliers updating RoHS and REACH flags, and the APQP project dashboard and Gantt chart.",
+      "We recommend keeping real customer or product names out of demo data and using generic labels (plant A, pump assembly, and so on) instead."
     ] },
     { "t": "sec", "id": "handover", "text": "Delivery handover and the renewal and expansion cycle" },
-    { "t": "p", "text": "The observed handover was a **narrative memo**, not a form. So that the delivery team doesn't repeat the same mistakes, it has to state what the customer didn't buy, why they turned it down, and even what evidence would let you propose it again. The value metrics set in sales carry into the success plan and are verified at close-out ([[support|12 Support and adoption]])." },
+    { "t": "p", "text": "In the real program behind this guide, the handover was a **narrative memo**, not a form. The delivery team avoids repeating the same mistakes only when the memo states what the customer didn't buy, why they turned it down, and even what evidence would let you propose it again. The value metrics set in sales carry into the success plan and are verified at close-out ([[support|12 Support and adoption]])." },
     { "t": "checklist", "id": "sell-handover", "title": "Presales → delivery handover checklist", "items": [
       "Write the customer business initiatives, customer value statements, and agreement status into the handover memo.",
       "Summarize the sponsor, the 4 stakeholder tiers, and recent organizational changes.",
@@ -235,7 +235,7 @@
       "Hand over the list of functions shown in demos and proposals and any verbal commitments, and flag commitments that aren't in the SOW.",
       "Schedule the first joint meeting with the customer (a pre-meeting before kickoff)."
     ] },
-    { "t": "template", "title": "Handover memo (presales → delivery)", "intro": "Write it as a 1–2 page narrative. Send it to the delivery PM at least 1 week before mobilization (recommended).", "sections": [
+    { "t": "template", "title": "Handover memo (presales → delivery)", "intro": "We suggest writing it as a 1–2 page narrative and sending it to the delivery PM at least 1 week before mobilization.", "sections": [
       { "h": "Customer context", "items": ["Customer business initiatives and customer value statements", "Sponsor, 4 stakeholder tiers, and recent organizational changes", "Decision-making and purchasing process, and internal approval schedule"] },
       { "h": "Scope sold", "items": ["SOW line items and estimated effort (rationale for S/M/L choices)", "Caps, assumptions, customer responsibilities, and exclusions", "Commercial model: fixed price/T&M/prepaid hours pool"] },
       { "h": "What the customer turned down and why", "items": ["Scope turned down", "Customer objections (in the customer's own words)"] },
@@ -248,7 +248,7 @@
     { "t": "list", "title": "Formal handover at kickoff (observed agenda)", "items": ["Core team introductions", "Service overview and process", "Governance ([[team|09 Team and governance]])", "Delivery framework ([[method|08 Delivery method]])", "Overview of customer business initiatives", "Value measurement approach"] },
     { "t": "h", "text": "Renewal and expansion clock" },
     { "t": "p", "text": "The observed customer's renewal process started **about 10 months before** the contract end, and the internal rule was to start the account plan (success plan) **about 6 months before**. If the partner first moves at 6 months out, the customer's budget process is already half over." },
-    { "t": "table", "title": "Customer-side renewal stages (observed)", "head": ["Stage", "Duration"], "rows": [
+    { "t": "table", "title": "Customer-side renewal stages, run one after another from about 10 months before the contract ends (observed)", "head": ["Stage", "Duration of the stage"], "rows": [
       ["Identify provisional goals, objectives, and initiatives", "~87 days"],
       ["Estimate the renewal budget", "~23 days"],
       ["Draft the success plan", "~86 days"],
@@ -259,29 +259,29 @@
       ["Contract signature", "~12 days"],
       ["Σ Total", "~264 days"]
     ], "num": [1], "note": "The order went in about 4 weeks before the end date. Approval was needed by business unit and region. After a renewal cycle that was rushed, the next cycle started early and was recorded as going \"much more smoothly.\"" },
-    { "t": "gantt", "title": "Partner actions from 10 months before renewal", "subtitle": "Bring value evidence in before the customer's budget process", "cols": ["M-10", "M-9", "M-8", "M-7", "M-6", "M-5", "M-4", "M-3", "M-2", "M-1"], "rows": [
-      { "label": "Customer: identify goals and initiatives", "start": 0, "len": 3, "kind": "std", "text": "~87 days" },
-      { "label": "Compile value evidence", "start": 1, "len": 2, "kind": "opt", "text": "Validation register and QBR (recommended)" },
-      { "label": "Renewal briefing", "start": 2, "len": 1, "kind": "std", "text": "~M-8" },
-      { "label": "Joint workshop", "start": 3, "len": 1, "kind": "std", "text": "~M-7" },
-      { "label": "Agree on success plan and priorities", "start": 4, "len": 3, "kind": "run", "text": "From ~M-6" },
-      { "label": "Formal proposal", "start": 5, "len": 1, "kind": "gate", "text": "~M-5" },
-      { "label": "Customer budget, legal, and contract review", "start": 6, "len": 3, "kind": "std", "text": "Approval by business unit" },
-      { "label": "Order", "start": 9, "len": 1, "kind": "gate", "text": "~4 weeks before" }
-    ], "legend": [{ "kind": "std", "text": "Observed timing" }, { "kind": "run", "text": "Required partner activity" }, { "kind": "gate", "text": "Gate" }, { "kind": "opt", "text": "Recommended" }] },
+    { "t": "gantt", "title": "Partner actions from 10 months before renewal", "subtitle": "Bring value evidence in before the customer's budget process", "axis": { "from": -10, "to": 0, "step": 1, "fmt": "{a}", "label": "Months before the agreement ends" }, "marks": [{ "at": 0, "text": "Agreement ends" }], "rows": [
+      { "icon": "target", "label": "Customer: identify goals and initiatives", "from": -10, "to": -7, "kind": "std", "text": "The customer's own step, about 3 months" },
+      { "icon": "stats-value", "label": "Compile value evidence", "from": -9, "to": -7, "kind": "opt", "text": "Validation register and QBR results (recommended)" },
+      { "icon": "cycle", "label": "Renewal briefing", "at": -8, "text": "About 8 months before" },
+      { "icon": "connect", "label": "Joint workshop", "at": -7, "text": "About 7 months before" },
+      { "icon": "partners", "label": "Agree on success plan and priorities", "from": -6, "to": -3, "kind": "run", "text": "The partner leads, with the customer" },
+      { "icon": "document", "label": "Formal proposal", "at": -5, "text": "About 5 months before" },
+      { "icon": "contract", "label": "Customer budget, legal, and contract review", "from": -4, "to": -1, "kind": "std", "text": "Approval by business unit" },
+      { "icon": "checkmark", "label": "Order", "at": -0.9, "text": "About 4 weeks before the end date" }
+    ], "legend": [{ "kind": "std", "text": "Observed timing" }, { "kind": "run", "text": "Partner-led activity (recommended)" }, { "kind": "ms", "text": "Milestone" }, { "kind": "opt", "text": "Recommended" }] },
     { "t": "list", "title": "Expansion path (observed)", "items": [
       "Sequence: single PDM → PLM pilot → company-wide PLM rollout → other business units join.",
-      "Whitespace map: mark each business unit × capability as \"in use/room to expand/untapped.\"",
-      "Candidate next phases: APQP digitization, supplier management beyond phase 0, product hierarchy and classification, closed-loop quality, asset management, and service parts.",
-      "At every close-out report, leave one page on \"where the opportunities are\" (for example, reusing a user management tool pattern in other workspaces).",
-      "On one site visit, the customer didn't know about capabilities already included in its subscription. Confirm the pain in numbers (such as paper work orders per day) before you propose.",
+      "Whitespace map: each business unit × capability was marked as \"in use/room to expand/untapped.\"",
+      "Candidate next phases: APQP digitization, supplier management beyond phase 0 (the first, small phase), product hierarchy and classification, closed-loop quality, asset management, and service parts.",
+      "At every close-out report, it helps to leave one page on \"where the opportunities are\" (for example, reusing a user management tool pattern in other workspaces).",
+      "On one site visit, the customer didn't know about capabilities already included in its subscription. We recommend confirming the pain in numbers (such as paper work orders per day) before you propose.",
       "Expansion details: [[roadmap|13 Roadmap]]; commercial structure: [[commercial|06 Commercial models]]"
     ] },
     { "t": "quiz", "items": [
       { "q": "Who is the best primary target for a first Fusion Manage meeting?", "options": ["CAD specialists and drafters", "Engineering VPs or directors and product line managers", "Print room and CNC operators"], "answer": 1, "why": "The primary targets are engineering leaders and product owners who decide the PLM budget and process changes. CAD specialists are important users, but they aren't decision makers." },
       { "q": "Which system of record split is correct?", "options": ["PDM = revisions, PLM = versions, ERP = BOMs", "PDM = versions, PLM = revisions, ERP = part numbers", "PLM alone owns all data"], "answer": 1, "why": "PDM owns working versions, PLM owns official revisions, and ERP owns part numbers, the key across items. \"A single source of truth is never a single application.\"" },
-      { "q": "What should you use as the headline figure in a value case?", "options": ["The maximum, adding up every driver", "A conservative floor that adds up only drivers validated with customer data", "Public statistics scaled to the customer's size"], "answer": 1, "why": "Assumption-first models were cut by ~75% in validation. Put only verifiable drivers in the headline, and list the rest as additional benefits not quantified in money." },
-      { "q": "The customer turns down services, saying \"We'll do upgrades and operations ourselves.\" What's the right response?", "options": ["Persuade them that their capability falls short", "Reposition around capacity and risk, and record the conditions for re-proposal in the handover memo based on the customer's schedule and readiness", "Lower the price and propose again"], "answer": 1, "why": "In the observed case, proposals that questioned capability were turned down. Talk about capacity and risk, and write down what evidence would trigger a new proposal." }
+      { "q": "What should you use as the headline figure in a value case?", "options": ["The maximum, adding up every driver", "A conservative floor that adds up only drivers validated with customer data", "Public statistics scaled to the customer's size"], "answer": 1, "why": "Assumption-first models were cut by ~75% in validation. We recommend putting only verifiable drivers in the headline and listing the rest as additional benefits not quantified in money." },
+      { "q": "The customer turns down services, saying \"We'll do upgrades and operations ourselves.\" What's the right response?", "options": ["Persuade them that their capability falls short", "Reposition around capacity and risk, and record the conditions for re-proposal in the handover memo based on the customer's schedule and readiness", "Lower the price and propose again"], "answer": 1, "why": "In the observed case, proposals that questioned capability were turned down. We suggest talking about capacity and risk and writing down what evidence would trigger a new proposal." }
     ] }
   ]
 }

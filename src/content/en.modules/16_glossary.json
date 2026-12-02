@@ -4,13 +4,13 @@
   "group": "kit",
   "title": "*Glossary* of Fusion Manage product, PLM process, delivery, and integration terms",
   "short": "Glossary",
-  "goal": "Understand the 70 product, PLM process, delivery, and integration terms used throughout this academy for Autodesk Fusion Manage projects on the same basis, and use them consistently in customer documents.",
+  "goal": "Understand the 74 product, PLM process, delivery, and integration terms used throughout this guide (all 18 modules) for Autodesk Fusion Manage projects on the same basis, and use them consistently in customer documents.",
   "facts": [["Study time", "20 minutes (reference)"], ["Audience", "Everyone"], ["Output", "A shared terminology standard for your team"]],
   "blocks": [
-    { "t": "lead", "text": "When people use the same word in different ways, scope disputes follow. In particular, always distinguish a **scope change request** from an **engineering change request (ECR)** or **engineering change order (ECO)**. We recommend using the terms in these tables exactly as written in your SOWs, design documents, and training materials." },
-    { "t": "callout", "kind": "rule", "title": "How this academy writes terms", "items": [
+    { "t": "lead", "text": "When people use the same word in different ways, scope disputes follow. In particular, it helps to keep a **scope change request** clearly separate from an **engineering change request (ECR)** or **engineering change order (ECO)**. We recommend using the terms in these tables exactly as written in your SOWs, design documents, and training materials." },
+    { "t": "callout", "kind": "rule", "title": "How this guide writes terms", "items": [
       "Product names and industry-standard terms stay in their original form: Fusion Manage, Autodesk Vault, BOM, eBOM, mBOM, ECR, ECO, CAPA, NCR, RMA, APQP, PPAP, UAT, SIT, REST API, RAID, RACI, KPI, QBR.",
-      "A commercial change is always a “scope change request.” Never call it an ECR or ECO.",
+      "A commercial change is always a “scope change request.” This guide never calls it an ECR or ECO.",
       "Effort is stated only in hours (h) and person-days (1 person-day = 8 hours). Pricing is handled in your company's quote."
     ] },
 
@@ -18,21 +18,21 @@
     { "t": "table", "head": ["Term", "Meaning", "Related modules"], "rows": [
       ["Tenant", "An isolated Fusion Manage cloud environment for each customer. Configuration, data, and users are managed per tenant.", "[[product|01]]"],
       ["Sandbox tenant", "A non-production tenant for configuration and testing. You do the build and UAT here, separate from production data.", "[[method|08]]"],
-      ["Production tenant", "The tenant where real business runs. Apply only approved changes, and document the procedure for moving them from the sandbox.", "[[method|08]], [[support|12]]"],
+      ["Production tenant", "The tenant where real business runs. We recommend applying only approved changes there and documenting the procedure for moving them from the sandbox.", "[[method|08]], [[support|12]]"],
       ["Workspace", "The unit that holds one record type (for example, items, change requests, or nonconformances). It has its own tabs, fields, workflow, and permissions.", "[[product|01]]"],
       ["Item Details", "The main tab of a record. It's made up of sections and fields, and you set edit permissions and workflow locking for each section.", "[[product|01]]"],
       ["Descriptor", "The naming rule for a record as it appears in lists, searches, and links (for example, number + title).", "[[product|01]]"],
       ["Workflow", "A business flow made up of states and transitions. Each transition can carry permissions, preconditions, validation and action scripts, and notifications.", "[[product|01]], [[catalog|04]]"],
       ["Lifecycle", "The release state and effectivity of a revision-controlled workspace. The state changes through a change order.", "[[product|01]]"],
-      ["Revision-controlled workspace", "A workspace whose records have revisions, such as items. It has no workflow of its own and is released through change orders, so design it together with the engineering change process.", "[[catalog|04]], [[roadmap|13]]"],
+      ["Revision-controlled workspace", "A workspace whose records have revisions, such as items. It has no workflow of its own and is released through change orders, so it helps to design it together with the engineering change process.", "[[catalog|04]], [[roadmap|13]]"],
       ["Bill of Materials (BOM) tab", "The child component structure of an item. For each BOM view, you define the fields shown and their source (system, Item Details, or BOM fields).", "[[product|01]], [[data|10]]"],
       ["Managed Items tab", "The list of items that a change request or change order affects. You specify the target revision and lifecycle transition here.", "[[catalog|04]]"],
-      ["Grid tab", "Tabular data inside a record (for example, a task list). Permissions can't prevent row deletion, so compensate with a canceled state and restoring from a template.", "[[product|01]]"],
+      ["Grid tab", "Tabular data inside a record (for example, a task list). Permissions can't prevent row deletion, so a canceled state plus restoring from a template is a good way to compensate.", "[[product|01]]"],
       ["Picklist", "A selection list. Some are fixed value lists, and others are based on another workspace. They're recommended over free text because they support reporting.", "[[product|01]]"],
       ["Script", "Server-side automation. The types are condition, validation, action, and library, and each has an execution time limit (observed: 4 seconds for conditions, 9 seconds for validation and action).", "[[product|01]], [[method|08]]"],
       ["Roles, groups, and permissions", "A role is a set of permissions for each workspace, and a group is a set of users. You assign roles to groups and add groups as additional owners of records to control access.", "[[product|01]], [[method|08]]"],
       ["Standard configuration (OOTB)", "The workspaces and workflows the product provides by default. Starting from the standard and designing only the deviations makes maintenance and updates easier.", "[[product|01]], [[catalog|04]]"],
-      ["Classification", "A structure that defines attribute sets by item type. Use it when you reorganize legacy subclasses into classification-based sections.", "[[data|10]]"]
+      ["Classification", "A structure that defines attribute sets by item type. It's useful when you reorganize legacy subclasses into classification-based sections.", "[[data|10]]"]
     ] },
 
     { "t": "sec", "id": "process", "text": "PLM process terms" },
@@ -42,7 +42,7 @@
       ["Version and revision", "A version is a working save in PDM, and a revision is an official released state in PLM. The principle: PDM owns versions, PLM owns revisions, and ERP owns part numbers.", "[[data|10]]"],
       ["eBOM", "The engineering view of the BOM: the component structure as the design intends.", "[[catalog|04]], [[data|10]]"],
       ["mBOM", "The manufacturing view of the BOM. It reflects make-or-buy decisions by site and the process sequence.", "[[catalog|04]], [[data|10]]"],
-      ["Master/branch items", "A company-wide master record plus a branch record for each site. Keep the eBOM on the master and the mBOM on the branch, and send only branch data to ERP.", "[[data|10]]"],
+      ["Master/branch items", "A company-wide master record plus a branch record for each site. We recommend keeping the eBOM on the master and the mBOM on the branch, and sending only branch data to ERP.", "[[data|10]]"],
       ["Engineering change request (ECR)", "A request that raises the need for a change and evaluates its impact. Once approved, it leads to an engineering change order.", "[[catalog|04]]"],
       ["Engineering change order (ECO)", "An order that carries out an approved change. It revises and releases the affected items and holds change tasks by site and function.", "[[catalog|04]]"],
       ["Deviation", "A process that approves a temporary departure from a defined specification. It may have time or quantity conditions and a renewal loop.", "[[catalog|04]]"],
@@ -55,6 +55,7 @@
       ["RMA", "Return material authorization. Receives, investigates, and processes customer returns.", "[[catalog|04]]"],
       ["APQP", "Advanced product quality planning. Manages quality activities for new products through gates and an owner for each element.", "[[catalog|04]]"],
       ["PPAP", "Production part approval process. Provides evidence that a part meets requirements before mass production.", "[[catalog|04]]"],
+      ["Stage-gate (phase-gate)", "A project model where work runs in stages and each gate needs a review and approval before the next stage starts. Common for new product introduction (NPI).", "[[catalog|04]]"],
       ["AVL", "Approved vendor list. Manages the suppliers and supplier part numbers you can use for each item.", "[[catalog|04]]"]
     ] },
 
@@ -62,12 +63,15 @@
     { "t": "table", "head": ["Term", "Meaning", "Related modules"], "rows": [
       ["SOW (statement of work)", "The contract document that sets out the description, deliverables, assumptions, customer responsibilities, caps, and effort for each task. Observed SOWs ran about 2 pages per task.", "[[sow|05]]"],
       ["Scope change request", "The commercial document that changes the scope, effort, or schedule in the SOW. It's different from an engineering change request (ECR) or engineering change order (ECO).", "[[sow|05]], [[commercial|06]]"],
+      ["Scope cap table", "A table in a fixed-price SOW that caps the countable scope (users, roles, fields, workflow states, dashboards, data rows, training sessions, and hypercare hours). Anything beyond it is a scope change.", "[[builder|17]]"],
       ["Best effort", "An approach that provides agreed activities and effort rather than guaranteeing results. It's safe only when caps and customer responsibilities are in place.", "[[commercial|06]], [[risk|07]]"],
-      ["Acceptance", "Confirmation that a deliverable has been accepted. You can run it as deemed acceptance after a review period or through a monthly activity confirmation.", "[[sow|05]], [[commercial|06]]"],
+      ["Acceptance", "Confirmation that a deliverable has been accepted. You can run it as deemed acceptance (the deliverable counts as accepted if the customer doesn't respond within the review period) or through a monthly activity confirmation.", "[[sow|05]], [[commercial|06]]"],
       ["Time and materials (T&M) and fixed price", "T&M bills for the hours actually worked (with a cap). Fixed price fixes the scope, and the partner carries the effort risk.", "[[commercial|06]]"],
-      ["Retainer (prepaid hours pool)", "A model where hours secured in advance are drawn down request by request. Define the expiry date, non-cancellation, and rescheduling rules along with it.", "[[commercial|06]]"],
+      ["Retainer (prepaid hours pool)", "A model where hours secured in advance are drawn down request by request. It helps to define the expiry date, non-cancellation, and rescheduling rules along with it.", "[[commercial|06]]"],
       ["Person-day", "A unit of effort, where 1 person-day = 8 hours. An on-site day counts as at least 8 hours.", "[[estimate|03]]"],
-      ["Contingency", "Additional effort to cover uncertainty. The default is 20%, and 30% or more for discovery and design (observed overruns: +10%–+213%).", "[[estimate|03]]"],
+      ["FTE (full-time equivalent)", "A unit of staffing: 1 FTE = one person working full time. For example, 1.5 FTE is one full-time and one half-time consultant. The duration formula divides person-days by FTE × 5 days a week.", "[[estimate|03]], [[team|09]]"],
+      ["S/M/L (effort size)", "The effort size chosen for each line item: S = small, M = medium, L = large. Each size has its own observed hours in the benchmark table and the estimate calculator, and discovery signals decide which one applies.", "[[estimate|03]], [[builder|17]]"],
+      ["Contingency", "Additional effort to cover uncertainty, as a percentage of the estimated effort (in the calculator, line items + PM). The default is 20%, and 30% or more for discovery and design, where observed effort overran the estimate by +10%–+213%.", "[[estimate|03]]"],
       ["Mobilization", "The kickoff and its preparation. You agree on the team, scope, schedule, communication, and risks.", "[[method|08]], [[templates|14]]"],
       ["Current state (As-Is)", "The phase and document that record current processes, systems, problems, and baseline KPIs.", "[[method|08]]"],
       ["Future state (To-Be)", "The phase and document that define future processes and the configuration direction. Written approval is the gate for starting the build.", "[[method|08]]"],
@@ -75,36 +79,36 @@
       ["RAID", "A log of risks, assumptions, issues, and dependencies or decisions.", "[[team|09]], [[templates|14]]"],
       ["RACI", "A table of roles for each activity: responsible (R), accountable (A), consulted (C), and informed (I).", "[[team|09]]"],
       ["SIT (system integration testing)", "Testing across systems, including integrations. The customer's integration team often leads it, with the partner supporting.", "[[data|10]]"],
-      ["UAT (user acceptance testing)", "Testing that the customer's key users run with scenarios based on the To-Be. It's the number one observed schedule risk.", "[[method|08]], [[risk|07]]"],
+      ["UAT (user acceptance testing)", "Testing that the customer's key users run with scenarios based on the To-Be. Before it starts, a second consultant who isn't the author reviews the build (4-eyes review). It's the number one observed schedule risk.", "[[method|08]], [[risk|07]]"],
       ["Go-live", "The point when real work starts in the production tenant. The old process stops.", "[[method|08]], [[checklists|15]]"],
-      ["Hypercare", "The period of intensive support right after go-live (observed: 8–16h, 3–5 days). It has exit criteria, and support then moves to the customer admin.", "[[support|12]]"],
+      ["Hypercare", "The period of intensive support right after go-live (observed: 8–16h of support over up to 3 days, or up to 5 days for a PDM migration). It has exit criteria, and support then moves to the customer admin.", "[[support|12]]"],
       ["Close-out", "The meeting and document that formally close the work and cover handover, value confirmation, and next steps.", "[[method|08]], [[templates|14]]"],
-      ["Key user and business champion", "A key user is a business representative who takes part in design and UAT (about 20% per week). A business champion leads adoption at a site.", "[[training|11]]"],
-      ["MAU (monthly active users)", "The number of users who actually used the system in a month. Use it as the adoption metric instead of the number of assigned users.", "[[support|12]]"],
+      ["Key user and business champion", "A key user is a business representative who takes part in design and UAT (about 20% of their week). A business champion leads adoption at a site.", "[[training|11]]"],
+      ["MAU (monthly active users)", "The number of users who actually used the system in a month. We recommend using it as the adoption metric instead of the number of assigned users.", "[[support|12]]"],
       ["QBR (quarterly business review)", "A quarterly meeting with customer executives to review value, adoption, risks, and the next 90 days.", "[[support|12]], [[templates|14]]"],
       ["Success plan", "A document you maintain with the customer that tracks the goals, value metrics, milestones, and risks of each initiative.", "[[support|12]], [[templates|14]]"],
-      ["AMS (application management services)", "A contracted service that provides support, enhancements, and release handling after go-live.", "[[support|12]], [[roadmap|13]]"],
+      ["AMS (application management services)", "A contracted service that provides support, enhancements, and release handling after go-live. In the support tier model, AMS is Tier 3 (partner). Tier 1 is site key users, and Tier 2 is the customer's central admin team.", "[[support|12]], [[roadmap|13]]"],
       ["SCLA (source code license agreement)", "An agreement that sets the terms for handing over and using the source of custom code (web apps, loaders, scripts). If it's late, UAT and handover stall.", "[[risk|07]]"]
     ] },
 
     { "t": "sec", "id": "integration", "text": "Integration terms" },
     { "t": "table", "head": ["Term", "Meaning", "Related modules"], "rows": [
       ["REST API", "The standard interface that external systems use to read and write Fusion Manage records. It authenticates with a service account and makes calls on behalf of users.", "[[data|10]]"],
-      ["Webhook", "A method that notifies an external system when an event occurs. The receiving side then fetches the details through the REST API. Confirm in advance what the target tenant supports.", "[[data|10]]"],
-      ["Middleware and iPaaS", "An integration platform that transforms and passes data between systems. If the customer has designated middleware, use it first.", "[[data|10]]"],
-      ["Proxy", "An intermediate layer between Fusion Manage and the customer's middleware. Partners often provide it as a PoC (observed: 80–264h).", "[[data|10]], [[estimate|03]]"],
+      ["Webhook", "A method that notifies an external system when an event occurs. The receiving side then fetches the details through the REST API. It's worth confirming in advance what the target tenant supports.", "[[data|10]]"],
+      ["Middleware and iPaaS (integration platform as a service)", "An integration platform that transforms and passes data between systems. If the customer has designated middleware, we recommend using it first.", "[[data|10]]"],
+      ["Proxy", "An intermediate layer between Fusion Manage and the customer's middleware. Partners often provide it as a proof of concept, or PoC (observed effort: 80–264h).", "[[data|10]], [[estimate|03]]"],
       ["Field mapping", "A table that matches source system fields to Fusion Manage fields. You manage it in the master attribute list.", "[[data|10]], [[templates|14]]"],
       ["Delta sync", "A method that compares and applies only what has changed. After a large initial load, it cuts repeat runs down to minutes.", "[[data|10]]"],
-      ["Integration account and integration role", "A user dedicated to integration and an [Integration] role. Keep integration data in hidden fields, and note that the API can't write to read-only fields.", "[[data|10]]"],
-      ["Vault connector", "A dedicated connector between Vault and Fusion Manage (observed: 5–15 days to go-live). Check the Vault version and item numbering rules first.", "[[data|10]], [[roadmap|13]]"],
+      ["Integration account and integration role", "A user dedicated to integration and an [Integration] role. We recommend keeping integration data in hidden fields. Note that the API can't write to read-only fields.", "[[data|10]]"],
+      ["Vault connector", "A dedicated connector between Vault and Fusion Manage (observed: 5–15 person-days of effort to go-live). It helps to check the Vault version and item numbering rules first.", "[[data|10]], [[roadmap|13]]"],
       ["Job queue workspace", "A pattern that stores integration jobs as records to manage retries, error logs, and cleanup.", "[[data|10]]"]
     ] },
 
     { "t": "quiz", "items": [
       { "q": "The customer asks to add a capability that isn't in the SOW. Which document do you write?", "options": ["Engineering change order (ECO)", "Scope change request", "Engineering change request (ECR)"], "answer": 1, "why": "A commercial change is always a scope change request. ECR and ECO refer to the customer's product design change process, so mixing them up leads to scope disputes." },
-      { "q": "In the master/branch item model, what data goes to ERP?", "options": ["The master's entire eBOM", "Both master and branch data", "Branch data only"], "answer": 2, "why": "Keep the eBOM on the master and the mBOM on the branch, and send only site-specific branch data to ERP." },
-      { "q": "When you report adoption, what does MAU mean?", "options": ["Monthly active users", "Number of assigned users", "New items per month"], "answer": 0, "why": "You can have many assigned users but few actual users. Report MAU against target." },
-      { "q": "Which script type checks, at transition time, whether the values a user entered follow the rules?", "options": ["Action", "Validation", "Library"], "answer": 1, "why": "Use validation scripts to check input, conditions and preconditions to decide whether a transition is allowed, action scripts for follow-up processing, and library scripts for shared functions." }
+      { "q": "In the master/branch item model, what data goes to ERP?", "options": ["The master's entire eBOM", "Both master and branch data", "Branch data only"], "answer": 2, "why": "The recommended pattern keeps the eBOM on the master and the mBOM on the branch, and sends only site-specific branch data to ERP." },
+      { "q": "When you report adoption, what does MAU mean?", "options": ["Monthly active users", "Number of assigned users", "New items per month"], "answer": 0, "why": "You can have many assigned users but few actual users. We recommend reporting MAU against target." },
+      { "q": "Which script type checks, at transition time, whether the values a user entered follow the rules?", "options": ["Action", "Validation", "Library"], "answer": 1, "why": "Validation scripts check input, conditions and preconditions decide whether a transition is allowed, action scripts handle follow-up processing, and library scripts hold shared functions." }
     ] }
   ]
 }

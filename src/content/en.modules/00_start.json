@@ -22,7 +22,7 @@
  "blocks": [
   {
    "t": "lead",
-   "text": "In an Autodesk Fusion Manage project, success depends less on configuration skills than on **how you set scope, estimate effort, and put your commitments to the customer in writing**. This academy extracts that approach from real enterprise project records and organizes it as a reference for new partners."
+   "text": "In an Autodesk Fusion Manage project, success depends less on configuration skills than on **how you set scope, estimate effort, and put your commitments to the customer in writing**. This guide extracts that approach from real enterprise project records and organizes it as a reference for new partners."
   },
   {
    "t": "callout",
@@ -39,7 +39,7 @@
    "t": "callout",
    "kind": "tip",
    "title": "Want a quick look at a SOW and estimate?",
-   "text": "In the [[builder|17 SOW and estimate builder]], choose a scope template to see line items, an estimate summary, and a SOW draft right away. You can download them as Word and CSV files (with a reference-only watermark)."
+   "text": "In the [[builder|17 SOW and estimate builder]], when you choose a scope template, you can see line items, an estimate summary, and a SOW draft right away and download them as Word and CSV files (with a reference-only watermark)."
   },
   {
    "t": "sec",
@@ -49,35 +49,31 @@
   {
    "t": "stats",
    "items": [
-    {
+    { "icon": "stopwatch",
      "value": "~10 years",
      "label": "Autodesk Vault and Fusion Manage implementation records from one multinational manufacturing customer"
     },
-    {
+    { "icon": "document",
      "value": "1,500+",
      "label": "Documents analyzed (SOW-style requests, estimates, meeting minutes, design documents, and training materials)"
     },
-    {
+    { "icon": "stats-value",
      "value": "60+",
      "label": "Work requests with recorded effort (including hours per line item)"
-    },
-    {
-     "value": "0",
-     "label": "Customer names, personal names, contract numbers, or amounts left in the guide"
     }
    ]
   },
   {
    "t": "p",
-   "text": "The source material is internal to Autodesk. This guide keeps **only concepts, structures, effort, durations, and lessons**. All information that could identify the customer and all amounts have been removed. Effort appears only in hours (h) and person-days (1 person-day = 8h). Calculate amounts yourself at your own rates ([[estimate|estimate calculator]])."
+   "text": "The source material is internal to Autodesk. This guide keeps **only concepts, structures, effort, durations, and lessons**. All information that could identify the customer and all amounts have been removed. Effort appears only in hours (h) and person-days (1 person-day = 8h). You can calculate amounts at your own rates ([[estimate|estimate calculator]])."
   },
   {
    "t": "callout",
    "kind": "rule",
-   "title": "Read observed data and recommendations separately",
+   "title": "Reading observed data and recommendations separately",
    "items": [
     "**Observed**—figures and facts from actual project records.",
-    "**Derived from observed data**—values interpolated from observed data, such as S/M/L ranges.",
+    "**Derived from observed data**—values interpolated from observed data, such as S/M/L (small, medium, large) effort ranges.",
     "**Recommended**—practical partner guidance based on observed successes and failures."
    ]
   },
@@ -85,7 +81,7 @@
    "t": "callout",
    "kind": "warn",
    "title": "Effort figures reflect an enterprise multi-site project",
-   "text": "The observed customer was a large enterprise with dozens of sites. For a mid-sized, single-site customer, most items will be close to the S range, and approval wait times will be shorter. Even so, **overruns in discovery and design (+10%–+213%) recurred regardless of size**, so don't cut contingency."
+   "text": "The observed customer was a large enterprise with dozens of sites. For a mid-sized, single-site customer, most items will be close to the S range, and approval wait times will be shorter. Even so, **discovery and design effort repeatedly overran its estimate by +10%–+213%, regardless of size**, so we recommend keeping contingency in place."
   },
   {
    "t": "sec",
@@ -95,7 +91,7 @@
   {
    "t": "tiles",
    "items": [
-    {
+    { "icon": "contract",
      "tag": "Sales and presales",
      "title": "Winning deals and defining scope",
      "items": [
@@ -106,7 +102,7 @@
       "06 Commercial models"
      ]
     },
-    {
+    { "icon": "portfolio",
      "tag": "Project managers",
      "title": "Running projects that keep commitments",
      "items": [
@@ -119,7 +115,7 @@
       "17 SOW and estimate builder"
      ]
     },
-    {
+    { "icon": "tools",
      "tag": "Consultants and developers",
      "title": "Design and build",
      "items": [
@@ -130,7 +126,7 @@
       "11 Training design"
      ]
     },
-    {
+    { "icon": "customer-service",
      "tag": "Support and operations",
      "title": "After go-live",
      "items": [
@@ -155,28 +151,28 @@
    "t": "steps",
    "items": [
     {
-     "title": "Keep the SOW short and the caps clear",
-     "text": "The observed SOWs were 2-page requests. But meetings, workshops, UAT rounds, defect-fix days, and go-live support all carried an \"up to N\" cap.",
+     "title": "Short SOWs with clear caps",
+     "text": "In the real program behind this guide, SOWs were 2-page requests. But meetings, workshops, UAT rounds, defect-fix days, and go-live support all carried an \"up to N\" cap.",
      "meta": "Details: [[sow|05 Writing the SOW]]"
     },
     {
-     "title": "Assume discovery and design will overrun",
+     "title": "Planning for discovery and design overruns",
      "text": "Build-phase estimates were mostly met or came in under, but current state analysis, future state design, and data definition overran by +10%–+213%.",
      "meta": "Details: [[estimate|03 Scoping and estimating]]"
     },
     {
-     "title": "Write customer responsibilities into the document",
+     "title": "Writing customer responsibilities into the document",
      "text": "The best effort model is safe only when you state that UAT execution, defect prioritization, data preparation, end-user training, and the customer's own integration testing belong to the customer.",
      "meta": "Details: [[risk|07 Risks and safeguards]]"
     },
     {
-     "title": "Don't build before the To-Be is approved",
-     "text": "The biggest cause of schedule delays was waiting for future state design approval (weeks to months). Agree on approval deadlines and manage changes with scope change requests.",
+     "title": "Building only after the future state (To-Be) design is approved",
+     "text": "The biggest cause of schedule delays was waiting for future state design approval (weeks to months). We recommend agreeing on approval deadlines and managing changes with scope change requests.",
      "meta": "Details: [[method|08 Delivery method]]"
     },
     {
-     "title": "Treat go-live as a beginning, not the end",
-     "text": "Adoption depended more on sponsorship and change management than on configuration. Design the support model, admin self-sufficiency, and active user measurement from the contract stage.",
+     "title": "Go-live as a beginning, not the end",
+     "text": "Adoption depended more on sponsorship and change management than on configuration. It helps to design the support model, admin self-sufficiency, and active user measurement from the contract stage.",
      "meta": "Details: [[support|12 Support and adoption]]"
     }
    ]
@@ -186,77 +182,14 @@
    "id": "plan90",
    "text": "90-day start plan for new partners (recommended)"
   },
-  {
-   "t": "gantt",
-   "title": "The 90 days before you win your first project",
-   "subtitle": "Build capability, assets, and a sales pipeline in parallel",
-   "cols": [
-    "Weeks 1–2",
-    "Weeks 3–4",
-    "Weeks 5–6",
-    "Weeks 7–8",
-    "Weeks 9–10",
-    "Weeks 11–13"
-   ],
-   "rows": [
-    {
-     "label": "Product learning and demo tenant",
-     "start": 0,
-     "len": 2,
-     "kind": "std",
-     "text": "Learn the standard apps and workflows"
-    },
-    {
-     "label": "Standard demo scenario",
-     "start": 1,
-     "len": 2,
-     "kind": "std",
-     "text": "Closed loop from change to BOM revision"
-    },
-    {
-     "label": "Finalize SOW and estimate templates",
-     "start": 2,
-     "len": 2,
-     "kind": "run",
-     "text": "Includes legal review"
-    },
-    {
-     "label": "Admin certification and training",
-     "start": 0,
-     "len": 4,
-     "kind": "std",
-     "text": "Admin fundamentals course"
-    },
-    {
-     "label": "Select and qualify target customers",
-     "start": 3,
-     "len": 3,
-     "kind": "std",
-     "text": "Use the discovery questions"
-    },
-    {
-     "label": "First discovery workshop",
-     "start": 5,
-     "len": 1,
-     "kind": "gate",
-     "text": "Prepare the proposal"
-    }
-   ],
-   "legend": [
-    {
-     "kind": "std",
-     "text": "Preparation activity"
-    },
-    {
-     "kind": "run",
-     "text": "Required deliverable"
-    },
-    {
-     "kind": "gate",
-     "text": "Gate"
-    }
-   ]
-  },
+  { "t": "gantt", "title": "The 90 days before you win your first project", "subtitle": "Build capability, assets, and a sales pipeline in parallel", "axis": { "from": 0, "to": 13, "step": 1, "mode": "interval", "fmt": "{i}", "label": "Week" }, "rows": [
+      { "icon": "cloud", "label": "Product learning and demo tenant", "from": 0, "to": 4, "kind": "std", "text": "Learn the standard apps and workflows" },
+      { "icon": "webinar", "label": "Standard demo scenario", "from": 2, "to": 6, "kind": "std", "text": "Closed loop from change to BOM revision" },
+      { "icon": "document", "label": "Finalize SOW and estimate templates", "from": 4, "to": 8, "kind": "run", "text": "Includes legal review" },
+      { "icon": "certification", "label": "Admin certification and training", "from": 0, "to": 8, "kind": "std", "text": "Admin fundamentals course" },
+      { "icon": "search", "label": "Select and qualify target customers", "from": 6, "to": 13, "kind": "std", "text": "Use the discovery questions" },
+      { "icon": "connect", "label": "First discovery workshop", "at": 11.5, "text": "Then write the proposal" }
+    ], "legend": [{ "kind": "std", "text": "Preparation activity" }, { "kind": "run", "text": "Key deliverable" }, { "kind": "ms", "text": "Milestone" }] },
   {
    "t": "checklist",
    "id": "start-90",
@@ -291,12 +224,12 @@
     ],
     [
      "Copyable templates",
-     "05, 14",
+     "05 Writing the SOW, 14 Templates",
      "Copy outlines for SOWs, scope change requests, RAID, RACI, status reports, and more as document drafts"
     ],
     [
      "Checklists",
-     "Most modules, 15",
+     "Most modules, plus 15 Checklists",
      "Track readiness for mobilization, design approval, and go-live, with automatic saving"
     ],
     [
@@ -319,10 +252,10 @@
      "options": [
       "Copy them straight into the estimate",
       "Validate scope and complexity through customer discovery",
-      "Set every item to the L value"
+      "Set every item to the L (large) value"
      ],
      "answer": 1,
-     "why": "The figures were observed in an enterprise project. Confirm the customer's size and complexity through discovery, then choose S/M/L and add contingency."
+     "why": "The figures were observed in an enterprise project. We recommend confirming the customer's size and complexity through discovery, then choosing S/M/L and adding contingency."
     },
     {
      "q": "In the observed project, which phases overran their estimates most often?",
@@ -342,7 +275,7 @@
       "It suggests industry-average rates"
      ],
      "answer": 1,
-     "why": "All amount information has been removed. Enter your rate in the estimate calculator to calculate a reference amount."
+     "why": "All amount information has been removed. If you enter your rate in the estimate calculator, it calculates a reference amount."
     }
    ]
   }

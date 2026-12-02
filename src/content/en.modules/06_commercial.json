@@ -7,52 +7,52 @@
   "goal": "Choose the right model for each phase from fixed price, time and materials (T&M), retainer (prepaid hours pool), and a phased mix, and set out your estimate and billing structure and the master services agreement (MSA) review items.",
   "facts": [["Study time", "40 min"], ["Audience", "Sales, PMs, and executives"], ["Outputs", "Commercial model selection table, retainer terms"]],
   "blocks": [
-    { "t": "lead", "text": "Even with the same scope, the commercial model you sell under changes who carries the risk. The observed program ran on a single prepaid hours pool, but for a new partner it's safer to use **a different model for each phase**." },
+    { "t": "lead", "text": "Even with the same scope, the commercial model you sell under changes who carries the risk. The real program this guide is based on (one multinational manufacturer with dozens of sites, about 10 years of implementation records) ran on a single prepaid hours pool, but for a new partner it's safer to use **a different model for each phase**." },
 
     { "t": "sec", "id": "observed", "text": "The observed approach and commercial lessons" },
-    { "t": "p", "text": "**The observed approach.** The customer held a prepaid pool of consulting days within a 3-year enterprise agreement. The pool was split by year, with each part expiring on a different end date, and hours were drawn down for each task through a two-page request. Days couldn't be canceled, and a schedule change within 15 days of the start was treated as used. This structure was a contract between Autodesk and the customer, not a product your company can resell as is. The sections below translate its rules into your company's services contract." },
+    { "t": "p", "text": "**The observed approach.** In the real program behind this guide, the customer held a prepaid pool of consulting days within a 3-year enterprise agreement. The pool was split by year, with each part expiring on a different end date, and hours were drawn down for each task through a two-page request. Days couldn't be canceled, and a schedule change within 15 days of the start was treated as used. This structure was a contract between Autodesk and the customer, not a product your company can resell as is. The sections below translate its rules into your company's services contract." },
     { "t": "stats", "items": [
-      { "value": "15%", "label": "Default PM overhead (observed 8–20%)" },
-      { "value": "20%", "label": "Default contingency; 30% or more if you contract only discovery and design" },
-      { "value": "+21–72%", "label": "Actual overrun on contract change orders signed with 5–10% contingency (observed)" },
-      { "value": "15 days", "label": "Schedule changes inside this window count as used (observed)" }
+      { "icon": "org-design", "value": "15%", "label": "Default PM effort, as a share of task effort (observed 8–20%)" },
+      { "icon": "security-alert", "value": "20%", "label": "Default contingency, as a share of task + PM effort; 30% or more if you contract only discovery and design" },
+      { "icon": "bim-predictive-analytics", "value": "+21–72%", "label": "Observed: actual effort above the signed estimate on scope change requests that held only 5–10% contingency" },
+      { "icon": "stopwatch", "value": "15 days", "label": "Window before a booked start date: schedule changes inside it count as hours used (observed)" }
     ] },
     { "t": "list", "title": "Commercial lessons from the observed program", "items": [
-      "**Expiry was the biggest lever and the biggest risk.** The expiry date appeared as a risk item in every kickoff deck. Training and migration work that wasn't scheduled before expiry slipped into the next contract.",
+      "**Expiry drove scheduling more than anything else, and it was also the biggest risk.** The expiry date appeared as a risk item in every kickoff deck. Training and migration work that wasn't scheduled before expiry slipped into the next contract.",
       "**Mobilizing in a rush to beat expiry came at a price.** Tasks started early to avoid losing hours lacked the right people and documentation.",
       "**Burn rate wasn't progress.** In one program, hours burned ahead of plan while go-live fell behind.",
       "**Work outside the pool was contracted separately.** Tasks that didn't fit the pool or had no budget were handled through a separate T&M contract (for example, a 91 person-day migration) or fixed-price orders of 6–15 person-days.",
-      "**If you start small, always re-estimate.** A feature that asked for \"just 40h to get started\" ended up 13 times larger."
+      "**If you start small, it pays to re-estimate.** A feature that asked for \"just 40h to get started\" ended up 13 times larger."
     ] },
 
     { "t": "sec", "id": "models", "text": "Comparing four commercial models" },
-    { "t": "table", "head": ["Model", "When to use it", "Who carries the risk", "Required safeguards", "Observed evidence"], "rows": [
-      ["Fixed price", "Feature builds with an approved To-Be; standard packages such as sandbox configuration and training", "Your company (overruns are your loss)", "Caps per line item, a \"the To-Be governs the build\" clause, a mandatory scope and limitations slide, scope change requests, clear acceptance criteria", "Build requests stayed within the estimate or returned hours. The scope and limitations slide in the kickoff deck was mandatory for fixed price"],
-      ["T&M (billed on hours worked, capped)", "Work with uncertain scope, such as discovery, advisory, and support for integrations or upgrades led by the customer's team", "The customer (up to the cap)", "Cap of up to N person-days, work stops when the cap is reached, monthly timesheets, weekly burn sharing, alert at 80% (recommended)", "T&M orders were bounded by \"up to N days,\" and work stopped at the cap unless there was a contract change order"],
-      ["Prepaid hours pool (retainer)", "Programs that run several workstreams in sequence; post-go-live AMS (application management services) and small enhancements", "Shared: the customer carries the expiry risk, and your company must keep staff available", "8h = 1 person-day, +10% tolerance, expiry at the end date, 15-day rule, minimum 8h onsite, SOW per task, monthly burn report", "The whole observed program worked this way. Expiry risk appeared in every kickoff deck"],
+    { "t": "table", "head": ["Model", "When to use it", "Who carries the risk", "Recommended safeguards", "Observed evidence"], "rows": [
+      ["Fixed price", "Feature builds with an approved To-Be; standard packages such as sandbox configuration and training", "Your company (overruns are your loss)", "Caps per line item, a \"the To-Be governs the build\" clause, a scope and limitations slide, scope change requests, clear acceptance criteria", "Build requests stayed within the estimate or returned hours. The scope and limitations slide in the kickoff deck was mandatory for fixed price"],
+      ["T&M (billed on hours worked, capped)", "Work with uncertain scope, such as discovery, advisory, and support for integrations or upgrades led by the customer's team", "The customer (up to the cap)", "Cap of up to N person-days, work stops when the cap is reached, monthly timesheets, weekly burn sharing, alert at 80% (recommended)", "T&M orders were bounded by \"up to N days,\" and work stopped at the cap unless there was a scope change request"],
+      ["Prepaid hours pool (retainer)", "Programs that run several workstreams in sequence; post-go-live AMS (application management services) and small enhancements", "Shared: the customer carries the expiry risk, and your company must keep staff available", "8h = 1 person-day, up to +10% over the estimate, unused hours expire at the end date, 15-day rescheduling rule, minimum 8h per onsite day, SOW per task, monthly burn report", "The whole observed program worked this way. Expiry risk appeared in every kickoff deck"],
       ["Phased mix", "A new customer's first implementation (recommended default)", "Shifts by phase", "A firm estimate for the next phase after the phase gate (To-Be approval), a SOW per phase", "Scope was cut back to \"Phase 0\" and the next phase was estimated separately; the expansion phase was sized after the pilot phase"]
-    ], "note": "The risk allocation shown is the typical structure. The actual allocation depends on the contract terms, so your legal team needs to review it." },
-    { "t": "p", "text": "**Three selection criteria.** If the scope is fixed by an approved design document, use fixed price. If the scope is still being discovered, use capped T&M. If you'll run several projects in sequence with the same customer, use a retainer. On a first project, these conditions change from phase to phase, so a **phased mix** usually fits best." },
+    ], "note": "The risk allocation shown is the typical structure. The actual allocation depends on the contract terms, so we recommend having your legal team review it." },
+    { "t": "p", "text": "**Three selection criteria.** If the scope is fixed by an approved design document, fixed price suits it. If the scope is still being discovered, capped T&M is a better match. If you'll run several projects in sequence with the same customer, consider a retainer. On a first project, these conditions change from phase to phase, so a **phased mix** usually fits best." },
 
     { "t": "sec", "id": "phase", "text": "Recommended model by phase" },
     { "t": "flow", "items": [
-      { "title": "Discovery", "text": "Capped T&M or a small fixed price. Contingency 30% or more" },
-      { "title": "Build", "text": "Fixed price per feature + caps. Lock it after To-Be approval", "hi": true },
-      { "title": "Integration", "text": "T&M advisory. The customer's team builds; definition takes 9–14 person-days per system" },
-      { "title": "Expansion", "text": "Package per site. About 1 person-day per site + capped enhancements" },
-      { "title": "Operations (AMS)", "text": "Retainer. Monthly burn report" }
+      { "icon": "search", "title": "Discovery", "text": "Capped T&M or a small fixed price. Contingency 30% or more" },
+      { "icon": "tools", "title": "Build", "text": "Fixed price per feature + caps. Locked after To-Be approval", "hi": true },
+      { "icon": "link", "title": "Integration", "text": "T&M advisory. The customer's team builds; definition takes 9–14 person-days per system" },
+      { "icon": "account-addition", "title": "Expansion", "text": "Package per site. About 1 person-day per site + capped enhancements" },
+      { "icon": "customer-service", "title": "Operations (AMS)", "text": "Retainer. Monthly burn report" }
     ] },
     { "t": "table", "head": ["Phase", "Recommended model", "How to size it", "Key terms"], "rows": [
-      ["Discovery (current-state and future-state design)", "Capped T&M or a small fixed price", "Per workstream: current state 48–80h + future state 60–120h + planning 28–88h, PM 15%, contingency 30% or more", "The output is the design document. State customer review and approval deadlines in the SOW"],
+      ["Discovery (current-state and future-state design)", "Capped T&M or a small fixed price", "Per workstream, small to medium sizes (S–M) from the benchmark table in module 03: current state 48–80h + future state 60–120h + planning 28–48h (complex cases at size L: 244h, 200h, and 88h), PM 15%, contingency 30% or more", "The output is the design document. Customer review and approval deadlines stated in the SOW"],
       ["Build (per feature)", "Fixed price per feature + caps", "Line item estimate + PM 15% + contingency 20%", "The approved To-Be governs the build. Caps on UAT rounds and defect fix days"],
-      ["Integration", "Capped T&M advisory (the customer's middleware team builds)", "Definition advisory 9–14 person-days per system; enablement about 180h per interface", "Your company doesn't test integrations the customer builds. The customer owns the middleware"],
-      ["Expansion (adding sites)", "Fixed price package per site", "About 1 consultant person-day per site + up to N enhancements (observed 7.5–10 person-days each)", "Only metadata enhancements are handled simply. Process and integration changes are estimated separately. Training and know-how transfer are separate items"],
-      ["Operations (AMS) and continuous improvement", "Retainer (monthly or quarterly hours pool)", "N hours per month, drawn down through the small request log", "Kept separate from support tiers ([[support|12 Support and adoption]]). State expiry and rollover rules"]
-    ], "note": "Effort ranges are observed values from the benchmark table in module 03. For detailed calculations, use the estimate calculator in [[estimate|03 Scoping and estimating]]." },
-    { "t": "callout", "kind": "example", "title": "Observed case: enablement instead of build", "text": "The draft for a supplier-built PDM–PLM integration was 960h. When the customer decided to use its own middleware team, this became enablement of about 180h per interface (requirements, use cases, API training, mapping review, SIT/UAT support). Another ERP integration estimate also shrank from a 145 person-day full build to about 50 person-days of advisory work." },
+      ["Integration", "Capped T&M advisory (the customer's middleware team builds)", "Definition advisory 9–14 person-days per system; enablement about 180h (about 22.5 person-days) per interface", "Your company doesn't test integrations the customer builds. The customer owns the middleware"],
+      ["Expansion (adding sites)", "Fixed price package per site", "About 1 consultant person-day per site + up to N enhancements (observed 7.5–10 person-days each)", "Only metadata-level enhancements fit within the per-site package. Process and integration changes are estimated separately. Training and know-how transfer are separate items"],
+      ["Operations (AMS) and continuous improvement", "Retainer (monthly or quarterly hours pool)", "N hours per month, drawn down through the small request log", "Kept separate from support tiers ([[support|12 Support and adoption]]). Expiry and rollover rules stated"]
+    ], "note": "Effort ranges are observed values from the benchmark table in module 03. For detailed calculations, we suggest the estimate calculator in [[estimate|03 Scoping and estimating]]." },
+    { "t": "callout", "kind": "example", "title": "Observed case: enablement instead of build", "text": "The first draft estimate for the whole PDM–PLM (Vault–Fusion Manage) integration, which the vendor would build itself, was 960h (120 person-days). When the customer decided to use its own middleware team, the same integration became 176h of enablement work, in line with the observed rate of about 180h (about 22.5 person-days) per interface: requirements, use cases, API training, mapping review, and SIT/UAT support. Another ERP integration estimate also shrank from a 145 person-day full build to about 50 person-days of advisory work." },
 
     { "t": "sec", "id": "retainer", "text": "Operating rules for a prepaid hours pool (retainer)" },
-    { "t": "p", "text": "You can carry the observed pool rules into a retainer almost unchanged. A retainer pays your company to keep staff available, so always include **expiry and rescheduling rules** (recommended)." },
+    { "t": "p", "text": "You can carry the pool rules from the real program behind this guide into a retainer almost unchanged. A retainer pays your company to keep staff available, so we recommend including **expiry and rescheduling rules**." },
     { "t": "table", "head": ["Rule", "Sample contract and SOW wording", "Why it's needed (observed)"], "rows": [
       ["1 person-day = 8h", "One person-day is 8 hours, and remote work is drawn down in 1-hour increments.", "There were rejections over mismatched days and hours. Drawdown in 1-hour increments for remote work was observed"],
       ["+10% tolerance", "Actual effort may exceed the estimate by up to 10%, provided pool balance remains. Anything beyond that is handled through a scope change request.", "Observed rule. The \"within the remaining pool balance\" condition was added later"],
@@ -74,18 +74,18 @@
       "Milestone progress (shown separately from burn)",
       "Next month's booking plan and the customer decisions needed"
     ] },
-    { "t": "callout", "kind": "tip", "title": "Burn rate isn't progress", "text": "In one observed program, hours burned ahead of the contract while go-live fell behind. In your reports, show **hours burned and milestone progress side by side**. Don't mobilize a task that isn't ready just because expiry is approaching." },
+    { "t": "callout", "kind": "tip", "title": "Burn rate isn't progress", "text": "In one observed program, hours burned ahead of the contract while go-live fell behind. In your reports, we recommend showing **hours burned and milestone progress side by side**. It's also safer not to mobilize a task that isn't ready just because expiry is approaching." },
 
     { "t": "sec", "id": "pricing", "text": "Pricing and billing structure" },
     { "t": "steps", "title": "6 steps from estimate to price", "items": [
-      { "title": "Line item effort by phase", "text": "Choose the S/M/L effort for each line item ([[estimate|estimate calculator]]).", "meta": "Basis: benchmark table in module 03" },
-      { "title": "Add 15% for PM", "text": "Put 15% of task effort on a separate line for project management. The observed range ran from about 8% for pure support to 16–19% for multi-task SOWs and about 20% for presales estimates. The minimum in the observed estimate workbook was 15%.", "meta": "If you go below 15%, record why" },
-      { "title": "20% contingency", "text": "Hold 20% of task + PM effort as contingency. If you contract discovery and design separately, hold 30% or more. Observed contract change orders were signed with 5–10% contingency but overran by 21–72%.", "meta": "Observed internal estimate options: 10, 20, 30%" },
-      { "title": "Convert to person-days and apply rates", "text": "Divide total effort by 8 to get person-days, then multiply by your company's rate for each role. This guide doesn't provide rates.", "meta": "Amounts are based on your company's rates" },
-      { "title": "Calculate duration", "text": "Duration = person-days ÷ (FTE assigned × 5 days) × 1.5. The 1.5 adjusts for waiting on customer approvals and testers.", "meta": "Basis: design approval waits of weeks to months; UAT about 2× plan" },
-      { "title": "Package it in a commercial model", "text": "Present fixed price as a total including contingency, T&M as a cap, and a retainer as a pool size. Keep the detailed estimate table internal, and show the customer a SOW-level breakdown.", "meta": "Observed: detailed estimates were internal; the customer saw the request" }
+      { "title": "Line item effort by phase", "text": "The starting point is the S/M/L effort for each line item ([[estimate|estimate calculator]]).", "meta": "Basis: benchmark table in module 03" },
+      { "title": "Adding 15% for PM", "text": "We recommend putting 15% of task effort on a separate line for project management. The observed range ran from about 8% for pure support to 16–19% for multi-task SOWs and about 20% for presales estimates. The minimum in the observed estimate workbook was 15%.", "meta": "If you go below 15%, it helps to record why" },
+      { "title": "20% contingency", "text": "A good practice is to hold 20% of task + PM effort as contingency, or 30% or more if you contract discovery and design separately. Observed scope change requests were signed with 5–10% contingency, but actual effort still came in 21–72% over the signed estimate.", "meta": "Observed internal estimate options: 10, 20, 30%" },
+      { "title": "Converting to person-days and applying rates", "text": "Total effort divided by 8 gives person-days, which are then multiplied by your company's rate for each role. This guide doesn't provide rates.", "meta": "Amounts are based on your company's rates" },
+      { "title": "Calculating duration", "text": "A suggested formula: duration = person-days ÷ (FTE assigned × 5 days) × 1.5. The 1.5 adjusts for waiting on customer approvals and testers.", "meta": "Basis: design approval waits of weeks to months; UAT about 2× plan" },
+      { "title": "Packaging it in a commercial model", "text": "We suggest presenting fixed price as a total including contingency, T&M as a cap, and a retainer as a pool size. It's a good practice to keep the detailed estimate table internal and show the customer a SOW-level breakdown.", "meta": "Observed: detailed estimates were internal; the customer saw the request" }
     ] },
-    { "t": "table", "title": "Worked example: one engineering change (ECR/ECO) feature, size M", "head": ["Component", "Effort (h)", "Person-days"], "num": [1, 2], "rows": [
+    { "t": "table", "title": "Worked example: one engineering change (ECR/ECO) feature, effort size M (medium)", "head": ["Component", "Effort (h)", "Person-days"], "num": [1, 2], "rows": [
       ["Discovery: mobilization 16 + current state 80 + future state 120 + detailed planning 48", "264", "33"],
       ["Platform and build: sandbox 40 + engineering change build 360", "400", "50"],
       ["Testing and cutover: UAT 120 + production tenant cutover 80 + hypercare 24", "224", "28"],
@@ -94,13 +94,13 @@
       ["PM 15%", "139", "17.4"],
       ["Contingency 20% (of task + PM)", "213", "26.6"],
       ["Σ total", "1,280", "160"]
-    ], "note": "Duration: 160 person-days ÷ (1.5 FTE × 5 days) × 1.5 ≈ 32 weeks. This example assumes a single site and no integration. The observed enterprise multi-site pilot took 13–14 months." },
+    ], "note": "Duration: 160 person-days ÷ (1.5 FTE × 5 days) × 1.5 ≈ 32 weeks. This example assumes a single site and no integration. The observed enterprise pilot took 13–14 months from current-state analysis to go-live at 2 sites." },
     { "t": "table", "title": "The same scope split into a phased mix", "head": ["SOW", "Commercial model", "Tasks (h)", "PM 15%", "Contingency", "Total (h)"], "num": [2, 3, 4, 5], "rows": [
       ["SOW 1 Discovery", "Capped T&M", "264", "40", "91 (30%)", "395"],
       ["SOW 2 Build, cutover, and training", "Fixed price per feature", "664", "100", "153 (20%)", "917"],
       ["Σ total", "", "928", "140", "244", "1,312"]
-    ], "note": "Discovery carries more contingency, and in exchange the build's fixed price is locked based on the approved To-Be. If discovery changes the build scope, re-estimate SOW 2." },
-    { "t": "list", "title": "Signs you should raise contingency (from the observed estimate risk questions)", "items": [
+    ], "note": "Discovery carries more contingency (30% instead of 20%), which is the main reason the total is 1,312 hours rather than the 1,280 in the worked example above. In exchange, the build's fixed price is locked based on the approved To-Be. If discovery changes the build scope, we recommend re-estimating SOW 2." },
+    { "t": "list", "title": "Signs to consider raising contingency (from the observed estimate risk questions)", "items": [
       "You have no experience with similar projects, or it's a project type you haven't done before",
       "It includes data conversion or migration",
       "It isn't clear how the requirements were produced",
@@ -109,22 +109,22 @@
       "SOW and terms negotiations are dragging on, or there are unusual contract terms"
     ] },
     { "t": "table", "title": "Billing and payment structure", "head": ["Model", "Billing structure", "Evidence", "Watch out for"], "rows": [
-      ["Fixed price", "Milestone billing (for example, contract, To-Be approval, go-live, close-out) or a single invoice on completion", "Milestone completion confirmation", "Decide in the MSA whether payment is tied to acceptance. The observed contract didn't make acceptance a condition of payment"],
+      ["Fixed price", "Milestone billing (for example, contract, To-Be approval, go-live, close-out) or a single invoice on completion", "Milestone completion confirmation", "Whether payment is tied to acceptance is best decided in the MSA. The observed contract didn't make acceptance a condition of payment"],
       ["T&M", "Monthly in arrears", "Monthly timesheet (task, week, hours)", "Notify the customer in advance when 80% of the cap is reached (recommended)"],
-      ["Retainer", "Prepaid for the period (annual or quarterly)", "Monthly service confirmation (customer, month, activities)", "The confirmation isn't acceptance. Report burn and expiry together"],
-      ["Expenses", "Actual cost, no markup, monthly in arrears, separate purchase order", "Receipts, travel details", "Prior written approval and a cap. Estimate by number of trips (observed: 1 overseas workshop + about 20 domestic meetings)"]
+      ["Retainer", "Prepaid for the period (annual or quarterly)", "Monthly service confirmation (customer, month, activities)", "The confirmation isn't acceptance. Burn and expiry reported together"],
+      ["Expenses", "Actual cost, no markup, monthly in arrears, separate purchase order", "Receipts, travel details", "Prior written approval and a cap. Estimates based on the number of trips (observed: 1 overseas workshop + about 20 domestic meetings)"]
     ], "note": "Terms such as payment due dates and late payment interest follow your company's standard terms. In the observed contract, payment was due 30 days after invoice." },
 
     { "t": "sec", "id": "msa", "text": "Master services agreement (MSA) concept checklist" },
-    { "t": "callout", "kind": "rule", "title": "Always have your legal team review contract clauses", "text": "Below is a **list of concepts** drawn from the observed contracts. It isn't legal advice. Use it only to check whether a clause exists and which way it points. Your company's legal team must write and review the actual wording." },
+    { "t": "callout", "kind": "rule", "title": "Having your legal team review contract clauses (recommended)", "text": "Below is a **list of concepts** drawn from the real contracts behind this guide. It isn't legal advice. We recommend using it only to check whether a clause exists and which way it points, and having your company's legal team write and review the actual wording." },
     { "t": "checklist", "id": "commercial-msa", "title": "MSA review concepts", "items": [
       "**Order of precedence**: You've set which document prevails when the MSA, SOW, scope change request, and proposal conflict (observed: the core attachment prevails over the other attachments)",
       "**IP and ownership of outputs**: You've set that your company's methods, tools, and know-how stay yours to reuse, customer materials stay the customer's, and outputs are licensed for internal use on a perpetual, non-exclusive, non-transferable basis",
       "**Source code**: You've set that source code for custom code is provided under a separate source code license",
       "**Confidentiality**: You've set reasonable protection duties, return or destruction at termination, standard exceptions, and a survival period (observed: 3 years)",
       "**Warranty and disclaimer of results**: You've warranted skilled personnel and reasonable care, made re-performance or staff replacement the sole remedy, and stated that results and benefit forecasts aren't guaranteed",
-      "**Limitation of liability**: You've capped liability at the fees for the SOW or the amount paid over a recent period, and mutually excluded indirect and consequential damages (observed: SOW total, prior 24 months)",
-      "**Acceptance approach**: You've distinguished no-acceptance outputs from deliverables subject to acceptance, and set a 5–10 business day review period, deemed acceptance on no response, and up to 2 reissued revisions",
+      "**Limitation of liability**: You've capped liability at the fees for the SOW or the amount paid over a recent period, and mutually excluded indirect and consequential damages (observed: the SOW total, or the amount paid in the prior 24 months)",
+      "**Acceptance approach**: You've distinguished no-acceptance outputs from deliverables subject to acceptance, and set a 5–10 business day review period, deemed acceptance on no response, and up to 2 releases per document (the first release + 1 revised release)",
       "**Conditions of performance**: You've included the right to adjust scope, schedule, and cost, or to stop work, if customer responsibilities or assumptions aren't met",
       "**Termination**: You've set written notice and a 30-day cure period for termination for cause, termination for prolonged force majeure (observed: 60 days or more), and how prepaid balances are handled",
       "**Data protection and data location**: You've set a data processing agreement (DPA), the tenant data center region, least-privilege access, and access revocation at close-out",
@@ -135,34 +135,34 @@
     ] },
 
     { "t": "sec", "id": "autodesk", "text": "Autodesk licensing context and co-selling" },
-    { "t": "p", "text": "Customers buy Autodesk Fusion Manage licenses from Autodesk or a reseller under a subscription or usage-based agreement. Your company sells **services** separately. Don't promise license prices or terms to the customer; just understand the context below. It's background information only, so check current terms with your Autodesk contact." },
+    { "t": "p", "text": "Customers buy Autodesk Fusion Manage licenses from Autodesk or a reseller under a subscription or usage-based agreement. Your company sells **services** separately. We recommend not promising license prices or terms to the customer and using the context below for understanding only. It's background information, so it's best to check current terms with your Autodesk contact." },
     { "t": "list", "title": "How licensing context affects service design", "items": [
-      "**Role design changes license usage.** In the observed contract, usage counted only on days a full-access user logged in, and views by basic-access users weren't counted. When you map permissions, give full access only to roles that truly need it.",
+      "**Role design changes license usage.** In the observed contract, usage counted only on days a full-access user logged in, and views by basic-access users weren't counted. When you map permissions, it's best to give full access only to roles that truly need it.",
       "**Integration and system accounts need licenses too.** Integration accounts needed a higher-tier license, and the same applied in the sandbox tenant. It was safer to run automation through a single declared service account.",
       "**Non-production tenants count too.** Logins to development and test tenants were included in usage and had to be deducted separately.",
-      "**The number of tenants is a contractual entitlement.** A second sandbox was nonstandard and required a separate annual subscription. Check before you promise the customer extra tenants.",
+      "**The number of tenants is a contractual entitlement.** A second sandbox was nonstandard and required a separate annual subscription. We recommend checking before you promise the customer extra tenants.",
       "**Go-live delays erode the customer's license value.** When usage ramps up late, pressure on the sponsor grows. Your schedule commitments are tied to the customer's license investment.",
-      "**The customer starts preparing for renewal about 10 months ahead.** Time your next-phase SOW proposals to that schedule ([[roadmap|13 Roadmap]])."
+      "**The customer starts preparing for renewal about 10 months before the subscription ends.** It helps to time your next-phase SOW proposals to that schedule ([[roadmap|13 Roadmap]])."
     ] },
     { "t": "tiles", "title": "Co-selling and collaboration patterns with Autodesk", "items": [
-      { "tag": "Observed", "title": "Partner delivery within an Autodesk program", "text": "Within a program led by Autodesk, a separate work request covered only the partner's involvement (for example, 24h of migration support). The customer asked for the outputs within those hours to be listed." },
-      { "tag": "Observed", "title": "Partner quotes directly + Autodesk oversight", "text": "For two workstreams, an engineering services partner quoted the customer directly, and Autodesk kept only advisory hours for oversight." },
-      { "tag": "Observed", "title": "Subcontracting by Autodesk", "text": "Work such as writing training content was assigned through a subcontract statement of work. It included tasks, deliverables with due dates, acceptance by the prime contractor, a fixed fee (on completion or by milestone), and preapproved expenses with a cap." },
-      { "tag": "Observed", "title": "Partner tasks within a customer success plan", "text": "Tasks performed by the partner were marked separately in the action table of the customer success plan." },
-      { "tag": "Recommended", "title": "Your own services + Autodesk licenses", "text": "This is the most common model for new partners. Share discovery results and the user and role plan with your Autodesk contact to align the license configuration with the service scope." }
+      { "icon": "portfolio", "tag": "Observed", "title": "Partner delivery within an Autodesk program", "text": "Within a program led by Autodesk, a separate work request covered only the partner's involvement (for example, 24h of migration support). The customer asked for the outputs within those hours to be listed." },
+      { "icon": "contract", "tag": "Observed", "title": "Partner quotes directly + Autodesk oversight", "text": "For two workstreams, an engineering services partner quoted the customer directly, and Autodesk kept only advisory hours for oversight." },
+      { "icon": "document", "tag": "Observed", "title": "Subcontracting by Autodesk", "text": "Work such as writing training content was assigned through a subcontract statement of work. It included tasks, deliverables with due dates, acceptance by the prime contractor, a fixed fee (on completion or by milestone), and preapproved expenses with a cap." },
+      { "icon": "target", "tag": "Observed", "title": "Partner tasks within a customer success plan", "text": "Tasks performed by the partner were marked separately in the action table of the customer success plan." },
+      { "icon": "partners", "tag": "Recommended", "title": "Your own services + Autodesk licenses", "text": "This is the most common model for new partners. Sharing discovery results and the user and role plan with your Autodesk contact helps align the license configuration with the service scope." }
     ] },
     { "t": "list", "title": "Co-selling ground rules (recommended)", "items": [
-      "Agree in writing with the Autodesk account team on prime contractor and subcontractor roles, scope, and customer touchpoints.",
-      "Use a RACI to set scope boundaries so Autodesk services and your services don't overlap at the same customer ([[team|09 Team and governance]]).",
-      "If you need a contractor that specializes in legacy PDM or specialist tools, bring them in from day one. In the observed case, the specialist joined late, and attribute mapping took far too long.",
-      "Follow the Autodesk partner program rules for opportunity registration and co-selling procedures."
+      "We recommend agreeing in writing with the Autodesk account team on prime contractor and subcontractor roles, scope, and customer touchpoints.",
+      "A RACI helps set scope boundaries so Autodesk services and your services don't overlap at the same customer ([[team|09 Team and governance]]).",
+      "If you need a contractor that specializes in legacy PDM or specialist tools, consider bringing them in from day one. In the observed case, the specialist joined late, and attribute mapping took far too long.",
+      "Opportunity registration and co-selling procedures follow the Autodesk partner program rules."
     ] },
 
     { "t": "quiz", "items": [
-      { "q": "Which commercial model is recommended for a new customer's current-state and future-state design phase?", "options": ["Capped T&M or a small fixed price, with 30% or more contingency", "A single fixed price that includes the full build", "Free discovery"], "answer": 0, "why": "Observed assessment and design phases overran by +10% to +213%. Separate high-uncertainty phases into capped T&M or a small fixed price, and lock the build after To-Be approval." },
-      { "q": "A retainer customer postponed booked work 10 days before the start. If you included the observed rule, what happens?", "options": ["The hours stay in the pool", "Half the hours are drawn down", "Under the 15-day rule, the booked hours count as used"], "answer": 2, "why": "Schedule changes within 15 days of the start were treated as use. This protects your company for the staff it kept available." },
-      { "q": "What's the basis for using PM 15% and contingency 20% as defaults?", "options": ["They're industry averages", "Observed PM ran 8–20%, and contract change orders signed with 5–10% contingency still overran by 21–72%", "The customer requires them"], "answer": 1, "why": "The defaults come from observed PM ratios and actual overrun rates. If you lower PM below 15%, record why." },
-      { "q": "In the monthly report, hours burned are ahead of plan. What's the right interpretation?", "options": ["The project is ahead", "Burn rate isn't progress, so check milestone and go-live progress separately", "Reduce the retainer size"], "answer": 1, "why": "In the observed program, hours burned ran ahead while go-live fell behind. Report burn and milestones side by side." }
+      { "q": "Which commercial model is recommended for a new customer's current-state and future-state design phase?", "options": ["Capped T&M or a small fixed price, with 30% or more contingency", "A single fixed price that includes the full build", "Free discovery"], "answer": 0, "why": "Observed assessment and design phases ran 10–213% over their estimates. We recommend separating high-uncertainty phases into capped T&M or a small fixed price and locking the build after To-Be approval." },
+      { "q": "A retainer customer postponed booked work 10 days before the start. If your contract included the observed rescheduling rule, what happens?", "options": ["The hours stay in the pool", "Half the hours are drawn down", "Under the 15-day rule, the booked hours count as used"], "answer": 2, "why": "Schedule changes within 15 days of the start were treated as use. This protects your company for the staff it kept available." },
+      { "q": "What's the basis for using PM 15% and contingency 20% as defaults?", "options": ["They're industry averages", "Observed PM ran 8–20%, and scope change requests signed with 5–10% contingency still overran by 21–72%", "The customer requires them"], "answer": 1, "why": "The defaults come from observed PM ratios and actual overrun rates. If you lower PM below 15%, it helps to record why." },
+      { "q": "In the monthly report, hours burned are ahead of plan. What's the right interpretation?", "options": ["The project is ahead", "Burn rate isn't progress, so check milestone and go-live progress separately", "Reduce the retainer size"], "answer": 1, "why": "In the observed program, hours burned ran ahead while go-live fell behind. We recommend reporting burn and milestones side by side." }
     ] }
   ]
 }

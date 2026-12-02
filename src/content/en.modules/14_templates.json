@@ -7,7 +7,7 @@
   "goal": "Copy the outlines and column layouts of 20 documents an Autodesk Fusion Manage project needs, from sales to operations, and use them right away as drafts in your company's format.",
   "facts": [["Study time", "30 minutes (reference)"], ["Audience", "PMs, consultants, and sales"], ["Output", "Draft standard document set for your company"]],
   "blocks": [
-    { "t": "lead", "text": "These templates generalize the document structures that observed projects used again and again. Use the **Copy** button on each template to take its outline and paste it into your company's format. Build the habit at the template stage: write **roles**, not customer or person names." },
+    { "t": "lead", "text": "These templates generalize the document structures used again and again in the projects this guide is based on (about 10 years of Vault and Fusion Manage records from one multinational manufacturer). You can use the **Copy** button on each template to take its outline and paste it into your company's format. We recommend building the habit at the template stage of writing **roles**, not customer or person names." },
     { "t": "table", "title": "Templates at a glance", "head": ["Phase", "Template", "When to write it", "Main author"], "rows": [
       ["Sales", "1. Discovery workshop agenda", "Before the contract or right after mobilization", "Presales and lead consultant"],
       ["Sales", "2. Sales-to-delivery handover memo", "Right after the deal is won", "Sales and presales"],
@@ -27,18 +27,18 @@
       ["Go-live", "16. Go-live plan", "Before UAT starts", "PM"],
       ["Go-live", "17. Close-out deck", "When hypercare ends", "PM"],
       ["Go-live", "18. Training feedback form", "Right after training and at close-out", "Trainer"],
-      ["Operations", "19. Success plan", "Around go-live; updated quarterly", "PM and sales"],
+      ["Operations", "19. Success plan", "Drafted before go-live, finalized at the first QBR; updated quarterly", "PM and sales"],
       ["Operations", "20. QBR agenda", "Quarterly", "PM and sales"]
     ], "note": "For guidance on SOW clauses, see [[sow|05 Writing the SOW]]. For effort estimates, see [[estimate|03 Scoping and estimating]]. For role structure, see [[team|09 Team and governance]]." },
 
     { "t": "sec", "id": "sales", "text": "Sales" },
-    { "t": "template", "title": "1. Discovery workshop agenda (3 hours)", "intro": "Use this before the contract or right after mobilization to map the current and future state of one process (for example, engineering change) quickly. Set up the online whiteboard frames in the same order as the agenda, and keep the board open for about 1 week after the workshop. The time allocations are recommended values.", "sections": [
+    { "t": "template", "title": "1. Discovery workshop agenda (3 hours)", "intro": "This template is for mapping the current and future state of one process (for example, engineering change) quickly, before the contract or right after mobilization. It helps to set up the online whiteboard frames in the same order as the agenda and to keep the board open for about 1 week after the workshop. The time allocations are recommended values.", "sections": [
       { "h": "Preparation", "items": ["Attendees: representatives from engineering, manufacturing, quality, purchasing, and IT, plus the sponsor (about 20 people recommended)", "Advance questions for each stakeholder: for each business driver, “Why?” and “How will you measure success?”", "Collect samples of current forms, SOPs, monthly change reports, and system lists"] },
       { "h": "Agenda", "items": ["Check-in and purpose (10 min)", "Engagement and scope summary (10 min)", "Terms and process definitions (15 min)", "Current-state swim lanes and pain points (40 min)", "Needs, gaps, and ideas with dot voting (30 min)", "Break (10 min)", "Future-state sketch: roles and handoff points (40 min)", "In scope and out of scope, plus next actions (20 min)", "Check-out: did we meet the goal? (5 min)"] },
       { "h": "Items you must record", "items": ["Baselines: lead time for simple and complex changes, monthly changes per site, number of sites, and affected roles", "Reporting and dashboard needs (being unable to report on status and approvals is a common weak point)", "ERP and PDM integration touchpoints, and who owns integration on the customer side", "Open questions with owners and due dates"] },
-      { "h": "Output: workshop report", "items": ["Summary: main goals, focus areas, and a priority heat map (pain × impact)", "Workstream list, number of inputs, rough duration, and a tentative schedule with phases and gates", "30–60-day action plan", "Appendix: board content by group (what works, what needs improvement, what doesn't work)"] }
+      { "h": "Output: workshop report", "items": ["Summary: main goals, focus areas, and a priority heat map (pain × impact)", "Workstream list, number of comments collected, rough duration, and a tentative schedule with phases and gates", "30–60-day action plan", "Appendix: board content by group (what works, what needs improvement, what doesn't work)"] }
     ] },
-    { "t": "template", "title": "2. Sales-to-delivery handover memo", "intro": "Sales and presales write this right after the deal is won, before mobilization, and hand it to the PM and lead consultant. Write it as a **narrative**, not a list. What the customer turned down, and why, is the most important information.", "sections": [
+    { "t": "template", "title": "2. Sales-to-delivery handover memo", "intro": "Sales and presales write this right after the deal is won, before mobilization, and hand it to the PM and lead consultant. We recommend writing it as a **narrative**, not a list. What the customer turned down, and why, is the most important information.", "sections": [
       { "h": "Background", "items": ["The customer business initiative (CBI) in 1–2 sentences, in the customer's own words", "Initiative goals and project goals (SMART)", "Sponsor and decision-making structure (by role)"] },
       { "h": "What we sold", "items": ["Scope, caps (“up to N”), and commercial model: fixed price, time and materials (T&M), or retainer (prepaid hours pool)", "Promised schedule and calendar assumptions (customer availability)", "Items agreed as customer responsibilities"] },
       { "h": "What the customer turned down and why", "items": ["Excluded scope and the customer's reasons for rejecting it", "Concessions made in price and schedule negotiations"] },
@@ -49,20 +49,20 @@
     ] },
 
     { "t": "sec", "id": "contract", "text": "Contract" },
-    { "t": "callout", "kind": "rule", "title": "Have your legal team review every contract clause", "text": "The templates below give you a structure and items to check. They aren't legal advice. Finalize the actual clause wording only after your company's legal review." },
-    { "t": "template", "title": "3. SOW summary", "intro": "Keep it to about 2 pages per task. For clause-by-clause guidance and sample wording, follow [[sow|05 Writing the SOW]]. Here, you copy only the outline.", "sections": [
-      { "h": "Header", "items": ["Document number and version, customer and partner, parent agreement, effective date", "Revision history table: revision (n.1, n.2) | hours added or removed (signed) | running total | date"] },
+    { "t": "callout", "kind": "rule", "title": "Legal review of every contract clause (recommended)", "text": "The templates below give you a structure and items to check. They aren't legal advice. We recommend finalizing the actual clause wording only after your company's legal review." },
+    { "t": "template", "title": "3. SOW summary", "intro": "Keeping it to about 2 pages per task works well. Clause-by-clause guidance and sample wording are in [[sow|05 Writing the SOW]]; here, you copy only the outline.", "sections": [
+      { "h": "Header", "items": ["Document number and version, customer and partner, parent agreement, effective date", "Revision history table: revision (n.1, n.2) | hours added or removed (+ or −) | running total | date"] },
       { "h": "Background and goals", "items": ["Business challenge, success criteria, related initiatives"] },
-      { "h": "Scope by task (repeat for each task)", "items": ["Description", "Deliverables (state whether each is subject to acceptance)", "Assumptions", "Customer responsibilities", "Caps: up to N meetings and workshops (number of attendees), UAT rounds, defect-fix days per round, and go-live support hours"] },
+      { "h": "Scope by task (repeat for each task)", "items": ["Description", "Deliverables (state whether each is subject to acceptance)", "Assumptions", "Customer responsibilities", "Caps: up to N meetings and workshops (number of attendees), UAT rounds, defect-fix person-days per round, and go-live support hours"] },
       { "h": "Common assumptions and customer responsibilities", "items": ["UAT execution, defect prioritization, data preparation and cleansing, end-user training, SOP writing, and the customer's own integration testing", "Key user time commitment (about 20% per week) and approval deadlines"] },
       { "h": "Exclusions", "items": ["Ongoing support, basic product training, integrations not specified, data cleansing and migration, infrastructure, third-party coordination, and effort beyond the estimate", "Custom code (web apps and loaders) is a PoC; production deployment and maintenance need a separate contract"] },
       { "h": "Schedule and location", "items": ["Calendar duration and customer availability assumptions", "Remote or on-site (minimum 8h per on-site day)"] },
       { "h": "Effort table", "items": ["Task | Hours (h) | Person-days | Notes", "Separate rows for mobilization, PM, and close-out", "Contingency"] },
-      { "h": "Commercial model", "items": ["Choose one of fixed price, T&M, or retainer (prepaid hours pool), plus the billing structure (amounts go in your company's quote)", "For a retainer: expiry date, non-cancellable, and any rescheduling within 15 days counts as used"] },
-      { "h": "Changes and acceptance", "items": ["Up to +10% over the estimate is allowed without reapproval; beyond that, use a scope change request", "Acceptance: monthly activity confirmation, or deemed acceptance after a review period (5–10 days); up to 2 document releases"] },
+      { "h": "Commercial model", "items": ["Choose one of fixed price, T&M, or retainer (prepaid hours pool), plus the billing structure (amounts go in your company's quote)", "For a retainer: expiry date, non-cancellable, and any rescheduling within 15 days of the booked start date counts as used"] },
+      { "h": "Changes and acceptance", "items": ["Up to +10% over the estimate is allowed without reapproval; beyond that, use a scope change request", "Acceptance: monthly activity confirmation, or deemed acceptance after a review period (5–10 business days); up to 2 releases per document (the first release + 1 revised release), and a third release needs a scope change request"] },
       { "h": "Signatures", "items": ["Signatures from both parties, or where the approval emails are stored"] }
     ] },
-    { "t": "template", "title": "4. Scope change request", "intro": "Use this when the scope, effort, or schedule in the SOW changes. Always call it a “scope change request” so no one confuses it with an engineering change request (ECR) or engineering change order (ECO). Do the math for the approver so they don't have to recalculate anything.", "sections": [
+    { "t": "template", "title": "4. Scope change request", "intro": "This template is for changes to the scope, effort, or schedule in the SOW. We recommend consistently calling it a “scope change request” so no one confuses it with an engineering change request (ECR) or engineering change order (ECO). It also helps to do the math for the approver so they don't have to recalculate anything.", "sections": [
       { "h": "Header", "items": ["Change request number, parent SOW and new version (n.1), effective date, requesting role"] },
       { "h": "Reason for the change and business benefit", "items": ["What the customer gains, such as compliance, an audit trail, reduced risk, or removing a go-live blocker", "The matching number in the additional request log"] },
       { "h": "Change details", "items": ["New task block (description, deliverables, assumptions, customer responsibilities, caps) or the wording before and after the change"] },
@@ -72,13 +72,13 @@
       { "h": "Unchanged terms", "items": ["“All terms not stated in this change request remain as in the original SOW.”"] },
       { "h": "Approval", "items": ["Signatures from both parties or a link to the approval email, and the approval date"] }
     ] },
-    { "t": "template", "title": "5. Additional request log", "intro": "This log stops small requests of 4–20 hours from being absorbed quietly. Observed: in one analysis task, 41% of the hours spent went to out-of-scope work. Review it weekly, and bundle items into a scope change request before you exceed the +10% allowance.", "sections": [
+    { "t": "template", "title": "5. Additional request log", "intro": "This log stops small requests of 4–20 hours from being absorbed quietly. Observed: in one analysis task, small requests piled up until 41% of the hours spent went to out-of-scope work. We recommend reviewing it weekly and bundling items into a scope change request before you exceed the +10% allowance (actual effort may exceed the estimate by up to 10% without reapproval).", "sections": [
       { "h": "Columns", "items": ["No. | Request date | Requesting role | Description", "Category (additional hours, defect, enhancement, technical improvement) | Business benefit | Impact", "Effort h and person-days | Schedule delay (Y/N)", "Approved? | Approval date | Approver role | Approval email link", "Within SOW budget? | Scope change request needed? | Change request number | Notes"] },
       { "h": "Operating rules", "items": ["Fix defects within the SOW; start enhancements only after an effort estimate and written approval", "Record hours and reasons internally, even for items you handle free of charge", "Move enhancement requests raised during UAT to the backlog", "Review new and unapproved items in the weekly meeting"] }
     ] },
 
     { "t": "sec", "id": "mobilise", "text": "Mobilization" },
-    { "t": "template", "title": "6. Mobilization deck", "intro": "This is the deck for the 1-hour kickoff meeting. Mark who owns each slide (PM, sales, or consultant). For a fixed-price contract, always include the scope and limitations slide.", "sections": [
+    { "t": "template", "title": "6. Mobilization deck", "intro": "This is the deck for the 1-hour kickoff meeting. It helps to mark who owns each slide (PM, sales, or consultant). For a fixed-price contract, we recommend including the scope and limitations slide.", "sections": [
       { "h": "Meeting purpose and agenda", "items": ["Confirm stakeholders, roles and prerequisites, expectations, schedule, and how you'll communicate"] },
       { "h": "Introductions", "items": ["Partner team: role, location and time zone, area of responsibility", "Customer team: site, function, project role, and RACI category (sponsor, lead, consulted, informed)"] },
       { "h": "Why we're doing this", "items": ["Business challenge, goals, and sponsor", "Success criteria: item | description", "Success impact: theme | impact | metric | baseline"] },
@@ -91,26 +91,26 @@
       { "h": "Communication", "items": ["Weekly status email, weekly 15-minute meeting (fixed day), monthly one-pager, document repository, and chat response expectation (1 business day)"] },
       { "h": "Next steps", "items": ["No. | Action | Owner | Due date | Notes", "Principles for handling confidential and personal information"] }
     ] },
-    { "t": "template", "title": "7. RAID log", "intro": "Open it in the first week of mobilization and review it in every weekly meeting. Write each risk in this form: “Because of [cause], [event] occurs, resulting in [consequence].”", "sections": [
+    { "t": "template", "title": "7. RAID log", "intro": "We recommend opening it in the first week of mobilization and reviewing it in every weekly meeting. It helps to write each risk in this form: “Because of [cause], [event] occurs, resulting in [consequence].”", "sections": [
       { "h": "Risk sheet", "items": ["No. | Status (open, closed) | Title | Description", "Probability (1–5) | Impact (1–5) | Exposure (probability × impact, 1–25)", "Strategy (avoid, transfer, mitigate, accept, contingency plan) | Response | Early warning signs | Owner | Date logged | Notes"] },
       { "h": "Issue sheet", "items": ["No. | Workstream | Description | Priority | Status | Raised by | Owner | Date logged | Date closed | Notes"] },
       { "h": "Action sheet", "items": ["No. | Description | Project | Action owner | Priority", "Status (new, not started, in progress, done, on hold) | Start | Due | % complete | Overdue flag | Notes"] },
       { "h": "Decision sheet", "items": ["No. | Decision | Decided by (role) | Date | Reason"] },
       { "h": "Supporting sheets", "items": ["Dependencies: workstream | provides | needed by | waiting or aligned", "Lessons learned log, document index (date | document | location | status | author), weekly agenda"] }
     ] },
-    { "t": "template", "title": "8. Weekly recap and monthly one-page status", "intro": "Send a recap email within 1–3 days of each weekly 15-minute meeting, and send the customer a one-page status for each project every month. Move detailed technical discussions to separate meetings.", "sections": [
+    { "t": "template", "title": "8. Weekly recap and monthly one-page status", "intro": "We suggest sending a recap email within 1–3 days of each weekly 15-minute meeting and sending the customer a one-page status for each project every month. Detailed technical discussions work better in separate meetings.", "sections": [
       { "h": "Weekly recap email", "items": ["Subject: [Customer]_[Project]_[Topic] weekly meeting recap (date)", "Follow-ups: topic: action (owner) due date [status]", "Milestone table: phase | start | end | notes (keep earlier dates instead of deleting them)", "Notes by topic; add a disclaimer if you use auto-generated meeting notes", "Vacation and absence notices"] },
       { "h": "Monthly one-pager: header", "items": ["Overall status (on track, delayed, at risk, stopped) and a one-line status", "Sponsor, PMs on both sides (by role), date updated"] },
       { "h": "Monthly one-pager: body", "items": ["Background and goals, scope and boundaries (in scope and out of scope, RACI)", "Achievements in the last 90 days", "Top 3 risks and issues: risk | impact | response", "Decisions and support requested from the sponsor", "Next 30 days: in progress and planned next"] },
-      { "h": "Monthly one-pager: schedule and effort", "items": ["Milestone target date history (A → B → C) and current target", "Phase band: mobilization, discovery, build, UAT, go-live, close-out", "% complete, effort burn against the baseline, and forecast"] },
-      { "h": "Monthly one-pager: RAG by dimension", "items": ["Scope, schedule, effort, resources", "Acceptance criteria, assumptions and dependencies, adoption readiness criteria"] }
+      { "h": "Monthly one-pager: schedule and effort", "items": ["Milestone target date history (original date → each revised date) and current target", "Phase band: mobilization, discovery, build, UAT, go-live, close-out", "% complete, effort burn against the baseline, and forecast"] },
+      { "h": "Monthly one-pager: RAG status (red, amber, green) by dimension", "items": ["Scope, schedule, effort, resources", "Acceptance criteria, assumptions and dependencies, adoption readiness criteria"] }
     ] },
-    { "t": "template", "title": "9. Effort burn tracker", "intro": "Share it with the customer every month. Show approved SOW hours next to actual burn, and record any change to planned hours on the day it happens. Observed: documenting an overrun 13 days late damaged the customer's trust.", "sections": [
+    { "t": "template", "title": "9. Effort burn tracker", "intro": "We recommend sharing it with the customer every month. It helps to show approved SOW hours next to actual burn and to record any change to planned hours on the day it happens. Observed: documenting an overrun 13 days late damaged the customer's trust.", "sections": [
       { "h": "Header metrics", "items": ["Total contracted hours | used | remaining", "Burn rate compared with elapsed time"] },
       { "h": "Columns", "items": ["No. | Task (SOW or change request) | Planned h and person-days | Cumulative used h and person-days | Remaining h and person-days", "Burn rate (person-days) | Task progress | Status | Additional approved hours | Notes"] },
       { "h": "Sub-rows", "items": ["One row per revision (n.1, n.2) showing increases and decreases"] },
       { "h": "Footer", "items": ["Total", "Planned hours change history: “Changed to X (previously Y)” plus the date", "Estimate at completion (EAC) and expected overrun"] },
-      { "h": "Rules", "items": ["Within +10%, record and absorb it; if you expect an overrun, raise a scope change request right away", "Show any unused hours with their expiry date"] }
+      { "h": "Rules", "items": ["Within the +10% allowance over the estimate (no reapproval needed), we recommend recording and absorbing it; if you expect an overrun, we recommend raising a scope change request right away", "Show any unused hours with their expiry date"] }
     ] },
     { "t": "raci", "title": "Standard project RACI (example)", "roles": ["Customer sponsor", "Customer PM", "Customer admin", "Key user", "Customer IT and integration team", "Partner PM", "Partner consultant"], "rows": [
       ["Approve the SOW and scope change requests", "A", "R", "I", "-", "-", "R", "C"],
@@ -127,10 +127,10 @@
     ] },
 
     { "t": "sec", "id": "design", "text": "Design" },
-    { "t": "template", "title": "10. Current state (As-Is) document", "intro": "Write one per workstream. Observed effort: 48–80h (up to 244h for a complex pilot with many workshops). This document records **problems and baselines**, not solutions.", "sections": [
+    { "t": "template", "title": "10. Current state (As-Is) document", "intro": "We recommend writing one per workstream. Observed effort: 48–80h (up to 244h for a complex pilot with many workshops). This document records **problems and baselines**, not solutions.", "sections": [
       { "h": "Summary", "items": ["Project and initiative background, document description"] },
       { "h": "Introduction", "items": ["Purpose, background, assumptions, and caveats"] },
-      { "h": "Current process", "items": ["SIPOC or BPMN process map", "Use cases", "Related processes (by system)"] },
+      { "h": "Current process", "items": ["SIPOC (suppliers, inputs, process, outputs, customers) or BPMN process map", "Use cases", "Related processes (by system)"] },
       { "h": "Organization and technical environment", "items": ["System list, documents in use and whether each is required, roles"] },
       { "h": "Known problems", "items": ["Problem or risk | Workaround | Impact", "Baseline KPIs (lead time, volume, rework)"] },
       { "h": "Voice of the customer", "items": ["What works, what needs improvement, what doesn't work, and nice-to-haves (mark those outside this scope)"] },
@@ -138,7 +138,7 @@
       { "h": "Summary and recommendations", "items": ["Business-level recommendations", "Tool- and architecture-level recommendations"] },
       { "h": "Document control", "items": ["Change history, distribution list, approval history, reference documents, abbreviations and terms", "Appendix: workshop notes and board captures"] }
     ] },
-    { "t": "template", "title": "11. Future state (To-Be) document (business future state)", "intro": "This describes the future state from a business perspective. Keep configuration-level detail in template 12, the configuration design document. **Written approval of a stated version** is the gate for starting the build. Observed approval delays ran about 3 months, so include an approval deadline.", "sections": [
+    { "t": "template", "title": "11. Future state (To-Be) document (business future state)", "intro": "This describes the future state from a business perspective. We recommend keeping configuration-level detail in template 12, the configuration design document. **Written approval of a stated version** is the gate for starting the build. Observed approval delays ran about 3 months, so it helps to include an approval deadline.", "sections": [
       { "h": "Summary and introduction", "items": ["Purpose and intended readers", "Principles: standard configuration plus a description of deviations only, and a note that screen mockups are illustrative"] },
       { "h": "Future process", "items": ["SIPOC or BPMN map", "Agreed use cases: actor | goal | description | preconditions"] },
       { "h": "Screen layout by workspace", "items": ["Content by section, who edits it, and access permissions"] },
@@ -150,7 +150,7 @@
       { "h": "Limitations", "items": ["Items excluded from this phase, platform constraints"] },
       { "h": "Approval", "items": ["Version | Approver (role) | Date | Comments", "Approval deadline"] }
     ] },
-    { "t": "template", "title": "12. Configuration design document (per workspace)", "intro": "After To-Be approval, this becomes the basis for the build. After go-live, keep maintaining it as the as-built document. Write it in enough detail to reproduce the configuration on a new tenant, and record changes made during UAT here too.", "sections": [
+    { "t": "template", "title": "12. Configuration design document (per workspace)", "intro": "After To-Be approval, this becomes the basis for the build. After go-live, we recommend continuing to maintain it as the as-built document. It helps to write it in enough detail to reproduce the configuration on a new tenant and to record changes made during UAT here too.", "sections": [
       { "h": "Configuration overview", "items": ["Workspace table: name | category | standard or new | type | document location", "On-hold and retired workspaces, workspace dependency diagram"] },
       { "h": "Common settings", "items": ["Descriptors, email and notifications, security and client IDs, revision control, BOM settings", "Groups and roles, main menu, naming conventions (such as [DEV] and [Unused] prefixes)"] },
       { "h": "Per workspace: settings", "items": ["Name, category, ID, type, descriptor"] },
@@ -160,7 +160,7 @@
       { "h": "Automation and limitations", "items": ["In-scope automation, known platform constraints"] },
       { "h": "Document control", "items": ["Change history, approval history, location of configuration export snapshots"] }
     ] },
-    { "t": "template", "title": "13. Data structure and source document plus master attribute list", "intro": "This document and workbook lock down the data model before anything else. Item layouts, data loads, integration mappings, and access permissions all come from here. Observed: estimated at 32 hours, actual 68 hours. The team ran four 1-hour field definition sessions over 2 weeks and left a summary and homework after each one.", "sections": [
+    { "t": "template", "title": "13. Data structure and source document plus master attribute list", "intro": "This document and workbook lock down the data model before anything else. Item layouts, data loads, integration mappings, and access permissions all come from here. Observed: estimated at 32 hours, actual 68 hours, about twice the estimate. Because every later phase has to be reworked if it's late, we recommend giving data definition 30% or more contingency. The team ran four 1-hour field definition sessions over 2 weeks and left a summary and homework after each one.", "sections": [
       { "h": "Document: sources and structure", "items": ["Source systems in scope (ERP, PDM, PIM, and others)", "Data structure (general and by function)", "Current data flow: path from document to item, and which parts are configurable"] },
       { "h": "Document: analysis", "items": ["Cross-system field analysis, field ownership matrix (link to the workbook)", "Current data handling problems: tool causes and process causes", "Summary"] },
       { "h": "Workbook columns", "items": ["Field name | Description | Data type | Field ID | Length or precision | Unit | Default value", "Required? | Owning system (PLM, ERP, PDM, or on create only) | Picklist source", "Master or branch | Vault mapping | Fusion Manage mapping | Governance rule | Notes"] },
@@ -168,14 +168,14 @@
       { "h": "Color legend", "items": ["Required, recommended, optional, system-generated, branch, supplier, do not use, hidden"] },
       { "h": "Supporting sheets", "items": ["Questions and comments, data type list, system ownership list, business function list"] }
     ] },
-    { "t": "template", "title": "14. Requirements traceability matrix (RTM)", "intro": "This proves that each requirement carries all the way through design, build, and testing. Use it to link UAT failures to To-Be rules and as evidence when a scope dispute comes up.", "sections": [
+    { "t": "template", "title": "14. Requirements traceability matrix (RTM)", "intro": "This proves that each requirement carries all the way through design, build, and testing. It's useful for linking UAT failures to To-Be rules and as evidence when a scope dispute comes up.", "sections": [
       { "h": "Header", "items": ["Project, PM, technical lead, description, version"] },
       { "h": "Columns", "items": ["Requirement ID | Business requirement (definition phase) | Functional or nonfunctional requirement | Rationale", "Technical assumption or customer need | Priority (high, medium, low) | Fit criteria | Status", "Use case number | To-Be and configuration design reference | Workspace and script", "Test case number | Release delivered in | Notes"] },
       { "h": "Writing rules", "items": ["Write requirement statements in technology-neutral terms", "UAT is ready only when every requirement links to at least one test case"] }
     ] },
 
     { "t": "sec", "id": "test", "text": "Testing" },
-    { "t": "template", "title": "15. UAT workbook (test scripts and defect log)", "intro": "Draw the scenarios from the To-Be and write the workbook during the build. Split scripts by process, and freeze the configuration during UAT. Observed: changing scripts and workspaces during UAT broke the links in test records.", "sections": [
+    { "t": "template", "title": "15. UAT workbook (test scripts and defect log)", "intro": "We recommend drawing the scenarios from the To-Be and writing the workbook during the build. It also helps to split scripts by process and to freeze the configuration during UAT. Observed: changing scripts and workspaces during UAT broke the links in test records.", "sections": [
       { "h": "Introduction", "items": ["Tool and version, target workflows and roles, test environment, test users by role"] },
       { "h": "Script header", "items": ["Author, title, tester, ID, date, version", "Purpose, preconditions (test data, approver list)", "Customer sign-off: witness, approved (Y/N), date"] },
       { "h": "Step table", "items": ["Step ID | Action | Expected result | Actual result | Pass/fail | Severity | Screenshot | Defect number"] },
@@ -187,17 +187,17 @@
     ] },
 
     { "t": "sec", "id": "golive", "text": "Go-live" },
-    { "t": "template", "title": "16. Go-live plan", "intro": "Plan the move to the production tenant as a separate package. Observed: 78 hours across the items, 156 hours with contingency, and about 5 weeks. For detailed effort ranges, use the production tenant cutover items in [[estimate|03 Scoping and estimating]].", "sections": [
-      { "h": "Week-by-week schedule (observed pattern)", "items": ["Week 1: post-UAT cleanup (consolidate the script library, numbering scheme, and approver lists)", "Week 2: clone to the production tenant, smoke test", "Week 3: finalize groups and roles, support pilot training", "Weeks 4–5: import in-flight changes, set up coordinators and task templates"] },
+    { "t": "template", "title": "16. Go-live plan", "intro": "We recommend planning the move to the production tenant as a separate package. Observed: 78 hours on the cutover task sheet (including migration of in-flight records), 156 hours with contingency, and about 5 weeks. Detailed effort ranges are in the production tenant cutover items in [[estimate|03 Scoping and estimating]].", "sections": [
+      { "h": "Week-by-week schedule after UAT (observed pattern)", "items": ["Week 1: post-UAT cleanup (consolidate the script library, numbering scheme, and approver lists)", "Week 2: clone to the production tenant, smoke test", "Week 3: finalize groups and roles, support pilot training", "Weeks 4–5: import in-flight changes, set up coordinators and task templates"] },
       { "h": "Workspace cutover list", "items": ["Workspace | Data source | Import method | Dev | Production | Production start | Alignment needed | Handed over to operations | Notes"] },
       { "h": "Data", "items": ["Scope and owner of the data to migrate", "Policy for in-flight legacy changes: close them in the old system and re-enter only what remains", "Snapshot or export before any bulk import, and test on a copy first", "Sync tool safeguards: review prompts and caps on the number of records created or modified"] },
-      { "h": "Users and permissions", "items": ["Confirm pilot sites, users, coordinators, and approver lists in writing", "Rules for consultant access to the production tenant (changes go DEV → CCB → applied by the customer)"] },
+      { "h": "Users and permissions", "items": ["Confirm pilot sites, users, coordinators, and approver lists in writing", "Rules for consultant access to the production tenant (changes are made in DEV, approved by the CCB, and then applied by the customer)"] },
       { "h": "Verification", "items": ["Smoke test scripts, a focused 1-day recheck in production", "Go/no-go criteria and decision-maker"] },
       { "h": "Cutover", "items": ["When the old process stops, user announcements, rollback and workaround plans"] },
       { "h": "Hypercare", "items": ["Duration and hours cap, support channel, daily checks, exit criteria"] },
-      { "h": "Support model after go-live", "items": ["Tier 1 site key users, Tier 2 customer central admin and CCB, Tier 3 partner and product support", "Change request tracker and CCB cadence"] }
+      { "h": "Support model after go-live", "items": ["Tier 0 self-help, Tier 1 site key users, Tier 2 customer central admin and CCB, Tier 3 partner, Tier 4 Autodesk product support", "Change request tracker and CCB cadence"] }
     ] },
-    { "t": "template", "title": "17. Close-out deck", "intro": "Use a 30–60-minute meeting and this deck to formally close the work and hand it over. Mark who owns each slide (PM, consultant, or sales).", "sections": [
+    { "t": "template", "title": "17. Close-out deck", "intro": "We recommend using a 30–60-minute meeting and this deck to formally close the work and hand it over. It helps to mark who owns each slide (PM, consultant, or sales).", "sections": [
       { "h": "Meeting purpose and agenda", "items": ["Work review, solution review, highlights and lowlights, benefits, conclusion"] },
       { "h": "Participants and RACI", "items": ["Roles on both sides"] },
       { "h": "The journey", "items": ["Goals and business case at the start vs. the original scope", "Actual milestone dates and approved additional hours"] },
@@ -207,7 +207,7 @@
       { "h": "Retrospective and lessons learned", "items": ["What went well, what could have gone better, opportunities", "Lessons learned: no. | description | impact | recommendation | action"] },
       { "h": "Next steps and recommendations", "items": ["What | Who | When", "Resources: document repository, self-paced learning, community, contacts", "Satisfaction survey notice"] }
     ] },
-    { "t": "template", "title": "18. Training feedback form", "intro": "Collect feedback task by task right after training. Use it alongside the satisfaction survey at close-out. For training design, see [[training|11 Training design]].", "sections": [
+    { "t": "template", "title": "18. Training feedback form", "intro": "We suggest collecting feedback task by task right after training and using it alongside the satisfaction survey at close-out. Training design is covered in [[training|11 Training design]].", "sections": [
       { "h": "Rows: tasks performed (examples)", "items": ["Create an item, link a document, create a change request, approve and reject, change the workflow state", "Review and edit the BOM, attachments and links, search and views, view reports"] },
       { "h": "Columns", "items": ["Could you do it? | Was it easy? | Was there enough time? | Will you use it daily? | Does it make your work clearer? (Y/N) | Comments"] },
       { "h": "Satisfaction survey (at close-out)", "items": ["Overall satisfaction (5-point scale), with a follow-up question for neutral or lower", "Were we easy to work with?", "Quality and value of deliverables (1–5) and why", "Expected outcomes (multiple choice)", "Team rating: PM (schedule and communication), consultant knowledge, understanding of requirements", "One thing to improve next time"] },
@@ -215,7 +215,7 @@
     ] },
 
     { "t": "sec", "id": "run", "text": "Operations" },
-    { "t": "template", "title": "19. Success plan", "intro": "Write it with the customer around go-live and update it at every QBR. Use one page per initiative. Present expected value as a conservative lower bound, and report only verified value as results.", "sections": [
+    { "t": "template", "title": "19. Success plan", "intro": "We recommend drafting it before go-live, finalizing it with the customer at the first QBR, and updating it at every QBR. One page per initiative works well. It's safer to present expected value as a conservative lower bound and to report only verified value as results.", "sections": [
       { "h": "Initiative", "items": ["Title, goal, customer business initiative (CBI), sponsor, date updated", "Status and blockers"] },
       { "h": "Challenge, need, and solution", "items": ["The challenge, the need, and the solution direction, in the customer's words"] },
       { "h": "Value targets", "items": ["Metric | Baseline | Target | Measurement method | Owner", "Hierarchy: operational KPIs → sub-initiatives → group initiatives"] },
@@ -223,9 +223,9 @@
       { "h": "Adoption metrics", "items": ["Target number of users, MAU target, status by site × function"] },
       { "h": "Action table", "items": ["Action | Expected outcome | Activity | Value | Phase | Effort needed (person-days)"] },
       { "h": "Risks and review cadence", "items": ["Key risks and responses", "Monthly and quarterly review schedule"] },
-      { "h": "Value verification register", "items": ["Initiative | Value type (quantitative or qualitative) | Customer verifier (role) | Evidence | Actual realization"] }
+      { "h": "Value validation register", "items": ["Initiative | 3-year value (hours) | Benefit type (confirmed / estimated / non-financial) | Customer validator (role) | Evidence | Actual realization"] }
     ] },
-    { "t": "template", "title": "20. QBR agenda (90 minutes)", "intro": "Hold it every quarter in a fixed 90-minute slot. Show **value and adoption** before effort burned. In the final year before renewal, use the QBR to identify what the renewal needs.", "sections": [
+    { "t": "template", "title": "20. QBR agenda (90 minutes)", "intro": "We suggest holding it every quarter in a fixed 90-minute slot. It helps to show **value and adoption** before effort burned. In the final year before renewal, the QBR is a good place to identify what the renewal needs.", "sections": [
       { "h": "Welcome and purpose (5 min)", "items": ["Attendees, decisions needed today"] },
       { "h": "Customer update (10 min)", "items": ["The customer presents priorities, progress and value, and support and alignment"] },
       { "h": "Performance and adoption (10 min)", "items": ["MAU vs. target, site × function matrix, support case and CCB status"] },
@@ -237,8 +237,8 @@
     ] },
 
     { "t": "quiz", "items": [
-      { "q": "What's the main reason to keep an additional request log?", "options": ["To show the customer the free services you provide", "To keep small requests from quietly pushing you past the +10% allowance", "To replace the weekly meeting minutes"], "answer": 1, "why": "Small requests of 4–20 hours add up and exceed the allowance. In one observed task, 41% of the hours spent went to out-of-scope work." },
-      { "q": "What's the recommended way to document the future state (To-Be)?", "options": ["Separate it into a business future-state document and a configuration design document", "Add it as an appendix to the current-state document", "Include it in the body of the SOW"], "answer": 0, "why": "Get approval on the business-level document, and keep configuration-level detail in a separate configuration design document that you maintain as the as-built document." },
+      { "q": "What's the main reason to keep an additional request log?", "options": ["To show the customer the free services you provide", "To keep small requests from quietly pushing you past the +10% allowance over the estimate", "To replace the weekly meeting minutes"], "answer": 1, "why": "Small requests of 4–20 hours add up and exceed the allowance. In one observed task, 41% of the hours spent went to out-of-scope work." },
+      { "q": "What's the recommended way to document the future state (To-Be)?", "options": ["Separate it into a business future-state document and a configuration design document", "Add it as an appendix to the current-state document", "Include it in the body of the SOW"], "answer": 0, "why": "We recommend getting approval on the business-level document and keeping configuration-level detail in a separate configuration design document that you maintain as the as-built document." },
       { "q": "How is UAT defect severity 2 defined?", "options": ["System down (crash)", "Runs but could be improved", "Error; can't run"], "answer": 2, "why": "1 is a crash, 2 is an error that stops it from running, 3 is a warning but it still runs, and 4 runs but could be improved." }
     ] }
   ]

@@ -4,20 +4,20 @@
   "group": "contract",
   "title": "How to write a short SOW with *clear caps and exclusions*",
   "short": "Writing the SOW",
-  "goal": "Adapt the observed two-page request format to your company's SOW, so you can write your own SOWs and scope change requests with caps, customer responsibilities, exclusions, revision history, and an approval process.",
+  "goal": "Adapt the two-page work request format used in the real program this guide is based on to your company's SOW, so you can write your own SOWs and scope change requests with caps, customer responsibilities, exclusions, revision history, and an approval process.",
   "facts": [["Study time", "45 min"], ["Audience", "PMs, sales, and presales"], ["Outputs", "SOW draft, scope change request, request log"]],
   "blocks": [
-    { "t": "lead", "text": "The SOWs in the observed projects were two-page requests, yet they managed thousands of hours over 1–2 years without major disputes. The secret wasn't length. It was **an \"up to N\" cap on every activity, customer responsibilities, exclusions, and revision history**. This module shows you how to carry that structure into your own SOW." },
+    { "t": "lead", "text": "In the real program this guide is based on (one multinational manufacturer with dozens of sites, about 10 years of records), SOWs were two-page requests, yet they managed thousands of hours over 1–2 years without major disputes. The secret wasn't length. It was **an \"up to N\" cap on every activity, customer responsibilities, exclusions, and revision history**. This module shows you how to carry that structure into your own SOW." },
     { "t": "sec", "id": "why", "text": "Why short SOWs worked" },
-    { "t": "p", "text": "**The observed approach.** The customer secured a prepaid pool of consulting hours through an enterprise agreement. For each workstream (or phase), the customer approved a two-page work request and drew down hours against it. Requests were revised as n.1, n.2, and one customer approver approved them by email. Actual effort could run up to 10% over the estimate without reapproval. The terms were 8h = 1 person-day, a best effort basis, no acceptance, and software development limited to PoC." },
+    { "t": "p", "text": "**The observed approach.** In the real program behind this guide, the customer secured a prepaid pool of consulting hours through an enterprise agreement. For each workstream (or phase), the customer approved a two-page work request and drew down hours against it. Requests were revised as n.1, n.2, and one customer approver approved them by email. Actual effort could run up to 10% over the estimate without reapproval. The terms were 8h = 1 person-day, a best effort basis, no formal acceptance of deliverables, and software development limited to PoC." },
     { "t": "table", "title": "Adapting the observed approach to yours", "head": ["Observed approach", "Your approach", "Where it's covered"], "rows": [
       ["Enterprise agreement + prepaid hours pool", "Master services agreement (MSA) + choice of commercial model (fixed price, time and materials (T&M), retainer, or a phased mix)", "[[commercial|06 Commercial models]]"],
-      ["Two-page request per workstream", "SOW per phase or feature. Keep the body short and attach the estimate table (recommended)", "SOW structure"],
+      ["Two-page request per workstream", "SOW per phase or feature, with a short body and the estimate table attached (recommended)", "SOW structure"],
       ["Revisions n.1, n.2 + a table of +/− changes", "SOW revision number + scope change request + revision history table", "Revisions and version control"],
       ["Approver's email approval", "Signature or email approval by a named approver (validity stated in the MSA)", "Approval workflow"],
       ["10% overrun allowed", "Tolerance clause + small request log", "Scope change requests"],
-      ["Best effort, no acceptance", "Distinguish outputs from deliverables subject to acceptance", "SOW structure"],
-      ["Software development = PoC", "PoC clause + a separate contract for production use", "Standard wording blocks"]
+      ["Best effort, no acceptance", "A clear split between outputs and deliverables subject to acceptance", "SOW structure"],
+      ["Software development limited to PoC", "PoC clause + a separate contract for production use", "Standard wording blocks"]
     ] },
     { "t": "list", "title": "Four reasons short SOWs were safe", "items": [
       "**Caps contained the risk.** Meetings, workshops, UAT rounds, defect fix days, and go-live support were all \"up to N.\" That gave even an hours-based, best effort model a defined end.",
@@ -25,29 +25,29 @@
       "**One document held the history.** Each feature had one SOW, which grew through a revision history table. Even 1–2 years later, you could trace who approved how many hours and why.",
       "**Customer responsibilities were conditions of performance.** The SOW stated that if customer responsibilities or assumptions weren't met, scope, schedule, and cost could be adjusted, or work could stop."
     ] },
-    { "t": "callout", "kind": "tip", "title": "Short doesn't mean thin", "text": "The observed program's retrospective concluded that \"every project's SOW should be more specific.\" Tasks that promised only an outcome, without defined milestones, failed at schedule control. Keep the body short, but always include **milestones, customer approval deadlines, caps, and success criteria**." },
+    { "t": "callout", "kind": "tip", "title": "Short doesn't mean thin", "text": "The observed program's retrospective concluded that \"every project's SOW should be more specific.\" Tasks that promised only an outcome, without defined milestones, failed at schedule control. We recommend keeping the body short but still including **milestones, customer approval deadlines, caps, and success criteria**." },
     { "t": "sec", "id": "anatomy", "text": "The 16 sections of a SOW" },
     { "t": "table", "head": ["#", "Section", "What to write", "Why it matters (observed)"], "num": [0], "rows": [
       ["1", "Header", "SOW number and revision number, customer approver, your PM, date, service type, total estimated effort (h and person-days)", "The customer rejected SOWs whose file name or number didn't match the workstream"],
       ["2", "Background and business initiative", "Challenge, need, expected outcomes, success criteria, references to prior documents", "Approvers judge \"why these hours.\" A revision that stated the business benefit was approved the same day"],
       ["3", "Scope and line items by phase", "Table of tasks, caps, and estimated hours; PM as a separate line", "SOWs whose days and hours didn't add up were rejected"],
-      ["4", "Deliverables and outputs", "Distinguish deliverables subject to acceptance from outputs not subject to acceptance", "This is central to the best effort model"],
-      ["5", "Assumptions", "Standard tenant baseline, To-Be first, \"up to\" durations may be shorter, prep time included", "If an assumption proves wrong, it's the basis for adjustment"],
+      ["4", "Deliverables and outputs", "The distinction between deliverables subject to acceptance and outputs not subject to acceptance", "This is central to the best effort model"],
+      ["5", "Assumptions", "Standard tenant as the baseline, build follows the approved To-Be, \"up to\" durations may finish sooner, prep time counts as effort", "If an assumption proves wrong, it's the basis for adjustment"],
       ["6", "Customer responsibilities", "Requirements, participation, approvals, running UAT, data, training", "Most delays came from the customer's schedule"],
       ["7", "Exclusions", "Standard exclusion list + exclusions specific to this SOW", "Backs up \"if it isn't stated, it's out of scope\""],
       ["8", "Work location", "Remote by default; onsite conditions (minimum 8h per day, 2 weeks' notice)", "Prevents disputes over onsite hours and expenses"],
       ["9", "Schedule and milestones", "Start and end dates, 3–5 milestones, customer review and approval deadlines", "Waiting for design approval (weeks to months) was the biggest cause of delay"],
       ["10", "Delivery team", "Your roles and customer roles; contractor and subcontractor involvement stated", "The customer asked for contractor involvement, and the outputs within those hours, to be listed"],
-      ["11", "Governance", "Weekly meeting, monthly burn and status report, steering committee, RAID", "Every revision request was based on burn status"],
-      ["12", "Change control", "10% tolerance, scope change request process, small request log, revision history table", "Stops small requests from leaking past the buffer"],
+      ["11", "Governance", "Weekly meeting, monthly burn (hours used) and status report, steering committee, RAID log (risks, actions, issues, decisions)", "Every revision request was based on burn status"],
+      ["12", "Change control", "Tolerance of up to 10% over the estimate without reapproval, scope change request process, small request log, revision history table", "Stops small requests from leaking past the 10% tolerance"],
       ["13", "Acceptance and completion confirmation", "Review period and criteria for deliverables subject to acceptance; reconciliation of remaining hours at close-out", "Even a no-acceptance model needs proof of completion"],
-      ["14", "Commercial terms reference", "Commercial model, billing method, expense principles, MSA reference", "Keep amounts in the commercial terms document, not in the body (recommended)"],
-      ["15", "Confirmations", "Confirm export control, data location, and the PoC clause", "Fixed wording in every observed request"],
+      ["14", "Commercial terms reference", "Commercial model, billing method, expense principles, MSA reference", "Amounts kept in the commercial terms document, not in the body (recommended)"],
+      ["15", "Confirmations", "Confirmation of export control, data location, and the PoC clause", "Fixed wording in every observed request"],
       ["16", "Signatures and revision history", "Signatures of both parties (e-signature allowed), revision history table", "Proof of approval and an audit trail"]
     ] },
-    { "t": "template", "title": "SOW template (copy and adapt to your format)", "intro": "Text in angle brackets is guidance. Numbers default to the observed caps, so adjust them to the customer's size. Have your company's legal team review any wording with contractual effect.", "sections": [
+    { "t": "template", "title": "SOW template (copy and adapt to your format)", "intro": "Text in angle brackets is guidance. Numbers default to the observed caps, so we recommend adjusting them to the customer's size. We also strongly recommend having your company's legal team review any wording with contractual effect.", "sections": [
       { "h": "Header", "items": [
-        "SOW number: <customer short name>-SOW-<2-digit number>, revision: v<n>.<m> (for example, 05.2)",
+        "SOW number: <customer short name>-SOW-<2-digit number>, revision: v<n>.<m> (for example, v05.2 = SOW 05, revision 2)",
         "Master services agreement (MSA) reference: <agreement name and date signed>",
         "Customer approver: <name and title> (naming 1 alternate approver is recommended)",
         "Your PM: <name>, date: <YYYY-MM-DD>",
@@ -69,7 +69,7 @@
         "Implementation: configuration based on the approved To-Be",
         "Internal testing: basic testing",
         "Pre-UAT: UAT material support, introduction for UAT users",
-        "UAT support: 1 round (up to <N> days), defect fixes up to <N> days per round",
+        "UAT support: 1 round (up to <N> person-days of support), defect fixes up to <N> person-days per round",
         "Go-live support: up to <N>h",
         "Close-out: complete documentation, project retrospective. Meeting up to 2h",
         "Project management: separate line. Mobilization 0.5 person-day + close-out 0.5 person-day + regular meetings"
@@ -78,7 +78,7 @@
         "Deliverables subject to acceptance: <list, or \"none\">. State acceptance criteria and a review period for each",
         "Outputs (not subject to acceptance): meeting notes, workshop summaries, current-state and future-state design documents, configured workspaces, draft training materials",
         "Format and language: PDF or Office files, <English or the customer's language>",
-        "Document review: 5 business days, 1 consolidated set of comments, up to 2 reissued revisions. From the third, a scope change request applies"
+        "Document review: 5 business days, 1 consolidated set of comments, up to 2 releases per document (the first release + 1 revised release). From the third release, a scope change request applies"
       ] },
       { "h": "Assumptions", "items": [
         "Configuration is based on the standard tenant, and the To-Be describes only differences from the standard. Anything not stated is out of scope.",
@@ -149,30 +149,30 @@
       ] }
     ] },
     { "t": "sec", "id": "caps", "text": "Library of \"up to N\" caps" },
-    { "t": "p", "text": "Caps are what make the best effort model safe. The values below are caps actually used in the observed SOWs. Use them as your defaults. For larger customers, raise the counts, but **never remove the cap itself**. For the effort that matches each cap, see [[estimate|03 Scoping and estimating]]." },
+    { "t": "p", "text": "Caps are what make the best effort model safe. The values below are caps actually used in the observed SOWs. They can serve as your defaults. For larger customers, you can raise the counts, but we recommend **never removing the cap itself**. The effort that matches each cap is covered in [[estimate|03 Scoping and estimating]]." },
     { "t": "table", "head": ["Activity", "Observed cap", "Recommended default wording"], "rows": [
       ["Kickoff meeting", "Up to 1h (+ prep)", "The kickoff meeting lasts up to 1 hour."],
       ["Alignment and review workshop", "Up to 3h; 1-day workshops have up to 10 attendees", "There is one alignment and review workshop of up to 3 hours."],
       ["Current-state (As-Is) workshops", "Up to 7 for a complex pilot", "There are up to N current-state analysis workshops."],
       ["Regular meetings", "Weekly progress meeting, integration meeting every two weeks", "Weekly meetings last up to 1 hour, and integration meetings are held every two weeks."],
-      ["Internal validation rounds", "2. If 1 is enough, 2–3 days are returned", "Internal validation before UAT is limited to 2 rounds, and unused hours are returned."],
+      ["Internal validation rounds", "Up to 2 rounds. If 1 round is enough, 2–3 days are returned", "Internal validation before UAT is limited to 2 rounds, and unused hours are returned."],
       ["UAT rounds", "1 round of up to 2–3 days; up to 2 rounds in some cases", "UAT is 1 round (up to 3 days)."],
       ["Defect fixes per round", "Up to 1 day for standard configuration, 2 days for PoC, 5 days for large builds", "Defect fixes are limited to N days per round, and the customer sets priorities."],
       ["UAT tester training", "2h × 2 sessions per track (remote)", "UAT tester training is 2 sessions of 2 hours each per track."],
       ["Admin training", "Up to 2h + follow-up Q&A up to 2h", "Admin training lasts up to 2 hours, with follow-up Q&A of up to 2 hours."],
       ["Training material support", "Up to 4h (the customer delivers the final training)", "Training material support is limited to 4 hours, and the customer delivers end-user training."],
       ["In-flight record migration", "Up to 12h (paper change orders and similar)", "Support for migrating in-flight records is limited to 12 hours."],
-      ["Go-live support", "8h, 16h, 3 days, up to 5 days", "Go-live support is limited to N hours (or N days)."],
+      ["Go-live support", "Varied by SOW: 8h, 16h, 3 days, or up to 5 days", "Go-live support is limited to N hours (or N days)."],
       ["Enhancements per site rollout", "Up to 2–4 per rollout", "Each site rollout includes up to N enhancements."],
-      ["Document review", "5 business days (10 for large documents), 1 consolidated set of comments, up to 2 reissues", "The review period is 5 business days. If no comments arrive within that period, the document is considered approved."],
+      ["Document review", "5 business days (10 for large documents), 1 consolidated set of comments, up to 2 releases (the first release + 1 revised release)", "The review period is 5 business days. If no comments arrive within that period, the document is considered approved."],
       ["Onsite", "Requested 2 weeks ahead, at least 8h per visit day", "Onsite work is requested 2 weeks ahead, and at least 8 hours is drawn down per visit day."],
       ["Class size", "Up to 8 per user course, 4–6 for admin courses", "Each course is limited to 8 participants."]
-    ], "note": "The observed caps come from enterprise multi-site projects. Even if you change the numbers, keep the words \"up to\" and the customer's right to set priorities." },
+    ], "note": "The observed caps come from enterprise multi-site projects. Even if you change the numbers, we recommend keeping the words \"up to\" and the customer's right to set priorities." },
     { "t": "callout", "kind": "example", "title": "Sample wording: UAT support package", "text": "\"The customer runs UAT and prioritizes defects. Your company supports UAT script writing and delivers tester training remotely (2 sessions of 2 hours each per track). UAT is 1 round (up to 3 days), and defect fixes are limited to 2 days. Remaining defects are handled in the order the customer sets, within the remaining effort.\" Observed UAT support packages with this structure were 112–128h." },
     { "t": "sec", "id": "blocks", "text": "Standard wording blocks" },
-    { "t": "p", "text": "Paste the blocks below into every SOW unchanged. When the wording is the same, approvers check only what changed, so approval is faster. For integration approaches, see [[data|10 Data and integration]]." },
+    { "t": "p", "text": "We recommend pasting the blocks below into every SOW unchanged. When the wording is the same, approvers check only what changed, so approval is faster. Integration approaches are covered in [[data|10 Data and integration]]." },
     { "t": "tiles", "items": [
-      { "tag": "Block A", "title": "Standard customer responsibilities", "items": [
+      { "icon": "org-design", "tag": "Block A", "title": "Standard customer responsibilities", "items": [
         "Provide business requirements, including goals, needs, challenges, and constraints",
         "Ensure the right stakeholders take part, and participate actively in meetings",
         "Approve the To-Be and implementation plan before the next phase",
@@ -183,7 +183,7 @@
         "Identify change management and training needs, co-develop the plan, and deliver end-user training",
         "Lead the production rollout and enterprise-wide expansion, and own long-term governance"
       ] },
-      { "tag": "Block B", "title": "Integration customer responsibilities", "items": [
+      { "icon": "link", "tag": "Block B", "title": "Integration customer responsibilities", "items": [
         "Provide requirements clear enough for SIT and UAT to focus on quality",
         "Prepare and cleanse data",
         "Provide access to systems",
@@ -194,7 +194,7 @@
         "Document integration processes, configuration, and customizations",
         "Review fields populated from ERP and Autodesk Vault"
       ] },
-      { "tag": "Block C", "title": "Standard exclusions", "items": [
+      { "icon": "security-policy-enforcement", "tag": "Block C", "title": "Standard exclusions", "items": [
         "Ongoing support and maintenance (separate contract)",
         "Training on core ERP, PDM, or PLM functionality",
         "Integration with any other system not stated",
@@ -211,70 +211,70 @@
       "Code beyond scripts (proxies, sync tools, admin tools, web apps) is delivered as a **proof of concept (PoC) or prototype**. It isn't production grade in quality, performance, scalability, or stability.",
       "Testing is limited. It doesn't cover the full dataset or edge cases.",
       "Production deployment and maintenance require a separate contract.",
-      "Source code is provided after a separate source code license (such as an SCLA) is signed. In the observed case, the license was signed late, which stalled UAT and pushed the code handover back by about 1 month.",
-      "Custom tools aren't covered by Autodesk support. Name the operations support owner (the customer or your company's maintenance contract) in the SOW."
+      "Source code is provided after a separate source code license, such as a source code license agreement (SCLA), is signed. In the observed case, the license was signed late, which stalled UAT and pushed the code handover back by about 1 month.",
+      "Custom tools aren't covered by Autodesk support. We recommend naming the operations support owner (the customer or your company's maintenance contract) in the SOW."
     ] },
     { "t": "h", "text": "Export control and data location checks (conceptual)" },
     { "t": "table", "head": ["Check", "Observed wording (summary)", "Applying it to your SOW"], "rows": [
-      ["End use", "The project isn't exclusively for military, aerospace (including drones), or submersible use. Later wording confirmed that only non-military examples and data are used and that no end-use data is needed", "Include it as a customer confirmation. If it applies, run your company's compliance review before you accept the work"],
-      ["Data control", "Customer materials aren't subject to controls that restrict storage location, work location, or personnel nationality", "Check this especially when you staff offshore or remote personnel"],
-      ["Data center region", "The customer made production tenant approval conditional on a data center in the same region as the development tenant (data protection law)", "Confirm the tenant region and name at mobilization. The tenant name can't be changed later"],
-      ["Access management", "No passwords requested, access only as needed, all access revoked at close-out", "Include it as standard wording in the kickoff deck and the SOW"],
-      ["Personal data and cross-border transfer", "No separate clause in the observed materials", "Confirm the customer's policies and local legal requirements with the customer (recommended)"]
+      ["End use", "The project isn't exclusively for military, aerospace (including drones), or submersible use. Later wording confirmed that only non-military examples and data are used and that no end-use data is needed", "We recommend including it as a customer confirmation and, if it applies, running your company's compliance review before you accept the work"],
+      ["Data control", "Customer materials aren't subject to controls that restrict storage location, work location, or personnel nationality", "Worth checking especially when you staff offshore or remote personnel"],
+      ["Data center region", "The customer made production tenant approval conditional on a data center in the same region as the development tenant (data protection law)", "We recommend confirming the tenant region and name at mobilization. The tenant name can't be changed later"],
+      ["Access management", "No passwords requested, access only as needed, all access revoked at close-out", "Worth including as standard wording in the kickoff deck and the SOW"],
+      ["Personal data and cross-border transfer", "No separate clause in the observed materials", "Confirming the customer's policies and local legal requirements with the customer (recommended)"]
     ] },
-    { "t": "callout", "kind": "rule", "title": "Always have your legal team review contract clauses", "text": "The wording in this module is a conceptual example that summarizes the observed structure. It isn't legal advice. In particular, use acceptance, liability, work stoppage, export control, and data protection wording only after your company's legal team has reviewed it." },
+    { "t": "callout", "kind": "rule", "title": "Legal review of contract clauses (strongly recommended)", "text": "The wording in this module is a conceptual example that summarizes the observed structure. It isn't legal advice. In particular, we strongly recommend using acceptance, liability, work stoppage, export control, and data protection wording only after your company's legal team has reviewed it." },
     { "t": "sec", "id": "revision", "text": "Revisions and version control" },
-    { "t": "p", "text": "Keep one SOW per feature, and add a **revision number (n.1, n.2)** each time it changes. Put the change log, newest first, at the top of the body, and a history table of +/− changes at the bottom. With this approach, the observed program tracked one feature for nearly 20 months." },
-    { "t": "list", "title": "Revision rules", "ordered": true, "items": [
-      "Record each revision's change with a sign (+182h, −62h). Returns and scope splits are revisions too.",
-      "In each revision request, state the burn as of a reference date (for example, \"230h used as of the reference date\"). Then request hours used + remaining work + contingency.",
-      "Classify the reason: added scope, no scope change but unexpected complexity, extended customer testing, restart after a team change, error correction, return of unused hours, or on hold.",
-      "State the business benefit in one line (audit trail, compliance, go-live requirement, and so on). Revisions with a clear benefit were approved the same day.",
-      "Get approval again for every revision, and keep the proof of approval in the SOW folder.",
-      "At close-out, use a reconciliation revision to return or settle unused hours, and show the usage in the close-out report."
+    { "t": "p", "text": "We recommend keeping one SOW per feature and adding a **revision number (n.1, n.2)** each time it changes. A practical layout puts the change log, newest first, at the top of the body, and a history table of +/− changes at the bottom. With this approach, the observed program tracked one feature for nearly 20 months." },
+    { "t": "list", "title": "Revision rules (recommended)", "ordered": true, "items": [
+      "We recommend recording each revision's change with a sign (+182h, −62h). Returns and scope splits are revisions too.",
+      "In each revision request, it helps to state the burn as of a reference date (for example, \"230h used as of the reference date\"), then request hours used + remaining work + contingency.",
+      "It's worth classifying the reason: added scope, no scope change but unexpected complexity, extended customer testing, restart after a team change, error correction, return of unused hours, or on hold.",
+      "We suggest stating the business benefit in one line (audit trail, compliance, go-live requirement, and so on). Revisions with a clear benefit were approved the same day.",
+      "We recommend getting approval again for every revision and keeping the proof of approval in the SOW folder.",
+      "At close-out, a reconciliation revision can return or settle unused hours, and it helps to show the usage in the close-out report."
     ] },
     { "t": "table", "title": "Worked example: revision history of an asset management PoC SOW (observed)", "head": ["Revision", "Change (h)", "Cumulative (h)", "Reason", "Approval"], "num": [1, 2], "rows": [
       ["v1 (original)", "368", "368", "Mobilization, alignment and review, current-state and future-state design, implementation and testing, UAT (defect fixes up to 2 days), close-out", "Signature"],
       ["v1.1", "+182", "550", "After the To-Be was finalized, 11 automation scripts added to scope (7 explicitly excluded)", "Email"],
       ["v1.2", "+36", "586", "UAT and script refinements", "Email"],
-      ["v1.3", "+24", "610", "10% buffer used for notification changes; 2-week UAT extension", "Email"],
+      ["v1.3", "+24", "610", "10% buffer (overrun allowed without reapproval) used for notification changes; 2-week UAT extension", "Email"],
       ["Σ final", "+242", "610", "1.66× the original", ""]
     ], "note": "The largest revision came right after the design was finalized. That's why it's safer to lock the build estimate after To-Be approval ([[method|08 Delivery method]])." },
     { "t": "list", "title": "Example change log at the top of the body (newest first)", "items": [
-      "**Change v1.3 (<date>)**: +24h. 8h of notification rule changes came from the 10% buffer, and UAT was extended by 2 weeks at the customer's request. As of the reference date, <N>h used, <N>h remaining.",
+      "**Change v1.3 (<date>)**: +24h in total: 8h of notification rule changes, taken from the 10% buffer, plus a 2-week UAT extension at the customer's request (the remaining 16h). As of the reference date, <N>h used, <N>h remaining.",
       "**Change v1.2 (<date>)**: +36h. Script refinements identified during UAT.",
       "**Change v1.1 (<date>)**: +182h. 11 automation scripts included based on the approved To-Be, 7 excluded (list attached)."
     ] },
-    { "t": "callout", "kind": "tip", "title": "Record reductions the same way", "text": "The observed cases included many return revisions. A 472h build SOW returned −86.25h and closed at 385.75h, and the on-hold legacy PLM migration returned −119.25h. A record of returns builds customer trust and speeds up approval of the next SOW." },
+    { "t": "callout", "kind": "tip", "title": "Recording reductions the same way (recommended)", "text": "The observed cases included many return revisions. A 472h build SOW returned −86.25h and closed at 385.75h, and the on-hold legacy PLM migration returned −119.25h. A record of returns builds customer trust and speeds up approval of the next SOW." },
     { "t": "sec", "id": "approval", "text": "Approval workflow and handling customer pushback" },
     { "t": "steps", "title": "5 steps to approval (observed flow)", "items": [
-      { "title": "Share the estimate first", "text": "Before you send the SOW, send an estimate email. Attach a person-day breakdown by phase and a link to the planned schedule (task numbers).", "meta": "Owner: your PM · To: approver and first reviewer" },
-      { "title": "Address inline comments", "text": "The customer comments directly in the email. After you address the comments, you get a reply saying \"submit when ready.\" Most comments on terminology, deliverables, and contractor involvement come up at this step.", "meta": "Output: agreed estimate table" },
-      { "title": "Submit the SOW", "text": "Put the SOW number and title in the file name and email subject. For example: <customer short name>_SOW_05.1_<title>_approval request. In one case, a SOW was rejected because the file name didn't match the workstream number and description.", "meta": "Owner: your PM" },
-      { "title": "Receive the approval statement", "text": "The approver replies with a set sentence. For example: \"I approve the estimated effort of 120h for SOW no. 05.1 <title>.\" If the reply attaches conditions (data center region, branding, and so on), add them to the SOW and record them.", "meta": "Observed turnaround: same day to 2 days; up to about 10 days when the wording was disputed" },
-      { "title": "Hard-book and mobilize", "text": "As soon as the SOW is approved, confirm staff assignments and hold the kickoff meeting. Save the approval email as a PDF in the SOW folder, named \"_approved_<date>\".", "meta": "Audit trail: keep the approval email" }
+      { "title": "Sharing the estimate first", "text": "Before you send the SOW, we recommend sending an estimate email with a person-day breakdown by phase and a link to the planned schedule (task numbers) attached.", "meta": "Owner: your PM · To: approver and first reviewer" },
+      { "title": "Addressing inline comments", "text": "The customer comments directly in the email. After you address the comments, you get a reply saying \"submit when ready.\" Most comments on terminology, deliverables, and contractor involvement come up at this step.", "meta": "Output: agreed estimate table" },
+      { "title": "Submitting the SOW", "text": "It helps to put the SOW number and title in the file name and email subject. For example: <customer short name>_SOW_05.1_<title>_approval request. In one case, a SOW was rejected because the file name didn't match the workstream number and description.", "meta": "Owner: your PM" },
+      { "title": "Receiving the approval statement", "text": "The approver replies with a set sentence. For example: \"I approve the estimated effort of 120h for SOW no. 05.1 <title>.\" If the reply attaches conditions (data center region, branding, and so on), we recommend adding them to the SOW and recording them.", "meta": "Observed turnaround: same day to 2 days; up to about 10 days when the wording was disputed" },
+      { "title": "Hard-booking and mobilizing", "text": "As soon as the SOW is approved, staff assignments can be confirmed and the kickoff meeting held. We suggest saving the approval email as a PDF in the SOW folder, named \"_approved_<date>\".", "meta": "Audit trail: approval email kept on file" }
     ] },
-    { "t": "callout", "kind": "warn", "title": "Work done before approval and invisible prep time are hard to bill", "text": "In one observed case, the customer disputed about 8 hours of offline prep time, and the supplier ended up writing those hours off. At the kickoff meeting, state that **research, preparation, and documentation time counts as effort**, and share the weekly burn. As a rule, don't start work before approval." },
-    { "t": "table", "title": "Customer pushback patterns and how to prevent them", "head": ["Pushback pattern", "Observed case", "How to prevent it"], "rows": [
-      ["Days and hours don't add up", "Rejected because 11 person-days of support was written as 96h", "Put PM mobilization (0.5 person-day) and close-out (0.5 person-day) on separate lines, and show both h and person-days on every line"],
-      ["PM time isn't visible", "Request to state PM days explicitly", "Make PM its own line and show the percentage (15% by default)"],
-      ["Unclear outputs for the hours", "Request for a list of what 24h of contractor involvement produces", "List outputs for every line item"],
-      ["Contractor involvement not stated", "Request to state contractor involvement in the SOW", "State the contractor, scope covered, and hours in the delivery team section"],
-      ["Resistance to terminology", "Request to change \"mockup\" to \"development workspace\"", "Follow the customer's glossary"],
-      ["Suspicion of duplicate work", "Request to add \"no duplicate work\" to a mockup SOW", "State that mockup and PoC results carry forward into the build"],
-      ["Unclear next steps", "Request for a breakdown of the remaining phases before further approval", "Attach the remaining phases and their expected effort ranges"],
-      ["Questioning the need", "The question \"Is this really required for go-live?\"", "Write down the go-live requirements and link them to the SOW"],
-      ["Doubt about benefit figures", "Pushback on figures such as \"30% faster approvals\" from a generic template", "Use benefit figures the customer has validated, or mark them as \"example\""]
+    { "t": "callout", "kind": "warn", "title": "Work done before approval and invisible prep time are hard to bill", "text": "In one observed case, the customer disputed about 8 hours of offline prep time, and the supplier ended up writing those hours off. At the kickoff meeting, we recommend stating that **research, preparation, and documentation time counts as effort** and sharing the weekly burn. As a rule, it's safer not to start work before approval." },
+    { "t": "table", "title": "Customer pushback patterns and how to prevent them", "head": ["Pushback pattern", "Observed case", "How to prevent it (recommended)"], "rows": [
+      ["Days and hours don't add up", "Rejected because 11 person-days of support was written as 96h; the 96h included 1 PM day that wasn't shown", "PM mobilization (0.5 person-day) and close-out (0.5 person-day) on separate lines, with both h and person-days shown on every line"],
+      ["PM time isn't visible", "Request to state PM days explicitly", "PM as its own line, with the percentage shown (15% by default)"],
+      ["Unclear outputs for the hours", "Request for a list of what 24h of contractor involvement produces", "Outputs listed for every line item"],
+      ["Contractor involvement not stated", "Request to state contractor involvement in the SOW", "The contractor, scope covered, and hours stated in the delivery team section"],
+      ["Resistance to terminology", "Request to change \"mockup\" to \"development workspace\"", "The customer's glossary as the reference"],
+      ["Suspicion of duplicate work", "Request to add \"no duplicate work\" to a mockup SOW", "A statement that mockup and PoC results carry forward into the build"],
+      ["Unclear next steps", "Request for a breakdown of the remaining phases before further approval", "The remaining phases and their expected effort ranges attached"],
+      ["Questioning the need", "The question \"Is this really required for go-live?\"", "Go-live requirements written down and linked to the SOW"],
+      ["Doubt about benefit figures", "Pushback on figures such as \"30% faster approvals\" from a generic template", "Benefit figures the customer has validated, or figures marked as \"example\""]
     ] },
     { "t": "sec", "id": "change", "text": "Scope change requests and the small request log" },
-    { "t": "p", "text": "Handle changes in one of four ways, depending on size. If you write the criteria into the SOW, you don't have to negotiate each time." },
+    { "t": "p", "text": "We suggest handling changes in one of four ways, depending on size. If you write the criteria into the SOW, you don't have to negotiate each time." },
     { "t": "table", "head": ["Size of change", "How to handle it", "Record"], "rows": [
-      ["Within 10% of the estimate, same scope", "Proceed without reapproval (when effort remains)", "Burn report, small request log"],
-      ["Small requests of 4–20h each", "Proceed after email approval. If the cumulative total exceeds 10%, use a scope change request", "Small request log (link to the approval email)"],
-      ["Over 10%, or a change to scope or schedule", "Issue a scope change request, then assign a SOW revision number", "Scope change request, revision history table"],
+      ["Within 10% of the estimate, same scope", "Proceeding without reapproval (when effort remains)", "Burn report, small request log"],
+      ["Small requests of 4–20h each", "Proceeding after email approval; a scope change request if the cumulative total exceeds 10%", "Small request log (link to the approval email)"],
+      ["Over 10%, or a change to scope or schedule", "A scope change request, then a SOW revision number", "Scope change request, revision history table"],
       ["New feature or new site", "New SOW", "New SOW number"]
     ] },
-    { "t": "template", "title": "Scope change request template", "intro": "Leave the rest of the parent SOW's terms as they are, and write only what changes as a new work block.", "sections": [
+    { "t": "template", "title": "Scope change request template", "intro": "We suggest leaving the rest of the parent SOW's terms as they are and writing only what changes as a new work block.", "sections": [
       { "h": "Identification", "items": [
         "Scope change request number: CR-<SOW number>-<sequence>",
         "Parent SOW and number after revision: for example, SOW 05 → v05.2",
@@ -321,13 +321,13 @@
       ["SOW revision needed", "Yes or no; whether the revision is approved, with a link"],
       ["Notes", "Rationale for calling it a defect or an enhancement"]
     ], "note": "A copy-ready log form is in [[templates|14 Templates]]." },
-    { "t": "p", "text": "**Whether it's a defect or an enhancement decides who pays.** In one observed case, the customer's IT lead ruled a missing ERP validation a defect and a business risk, not an enhancement, so it was handled as a must-fix before go-live. Write \"Was it in the requirements or the To-Be?\" into the SOW as the test. Safeguard clauses for each risk are collected in [[risk|07 Risks and safeguards]]." },
-    { "t": "callout", "kind": "tip", "title": "Draft quickly from a scope template", "text": "Choose a template in [[builder|17 SOW and estimate builder]] to see line items, an estimate summary, and a SOW draft that reflect the principles in this module (for reference)." },
+    { "t": "p", "text": "**Whether it's a defect or an enhancement decides who pays.** In one observed case, the customer's IT lead ruled a missing ERP validation a defect and a business risk, not an enhancement, so it was handled as a must-fix before go-live. We recommend writing \"Was it in the requirements or the To-Be?\" into the SOW as the test. Safeguard clauses for each risk are collected in [[risk|07 Risks and safeguards]]." },
+    { "t": "callout", "kind": "tip", "title": "Drafting quickly from a scope template", "text": "Choosing a template in [[builder|17 SOW and estimate builder]] shows line items, an estimate summary, and a SOW draft that reflect the principles in this module (for reference)." },
     { "t": "quiz", "items": [
       { "q": "What was the main reason the observed two-page request was safe even under a best effort model?", "options": ["The functional specification was very detailed", "Every meeting, UAT round, defect fix, and go-live support activity had an \"up to N\" cap and customer responsibilities", "The customer fully trusted the supplier"], "answer": 1, "why": "Caps and customer responsibilities defined the end of an hours-based model. Standardized wording also sped up approval." },
-      { "q": "Actual effort looks set to exceed the estimate by 7%. If your SOW includes the observed rule, what do you do?", "options": ["Write a new SOW immediately", "Absorb it at no charge", "Proceed without reapproval because it's within 10%, and record it in the burn report"], "answer": 2, "why": "You can run up to 10% over without reapproval. But effort must remain, and you must record the overrun in the burn report and request log." },
+      { "q": "Actual effort looks set to exceed the estimate by 7%. If your SOW includes the observed overrun tolerance rule, what do you do?", "options": ["Write a new SOW immediately", "Absorb it at no charge", "Proceed without reapproval because it's within 10%, and record it in the burn report"], "answer": 2, "why": "Under that rule, up to 10% over is allowed without reapproval, provided effort remains and the overrun is recorded in the burn report and request log." },
       { "q": "The customer rejected a SOW, asking, \"It's 11 person-days, so why 96h?\" How do you prevent this?", "options": ["Put PM mobilization and close-out at 0.5 person-day each on separate lines, and show both h and person-days on every line", "Remove the hours and show only days", "Lower the estimate to 11 person-days"], "answer": 0, "why": "96h is 11 person-days of support + 1 person-day of PM. If you hide PM, the math looks wrong and the SOW gets rejected." },
-      { "q": "Your SOW includes web app development. What handling matches the observed clause?", "options": ["Guarantee production-grade quality and maintain it through Autodesk support", "Deliver it as a PoC, put production deployment and maintenance under a separate contract, and provide source code after a separate license is signed", "Leave anything about code out of the SOW"], "answer": 1, "why": "Limit code to PoC, and write the terms for production use, maintenance, and source code delivery in advance. That prevents UAT stalls and support disputes." }
+      { "q": "Your SOW includes web app development. What handling matches the observed software development clause?", "options": ["Guarantee production-grade quality and maintain it through Autodesk support", "Deliver it as a PoC, put production deployment and maintenance under a separate contract, and provide source code after a separate license is signed", "Leave anything about code out of the SOW"], "answer": 1, "why": "Limiting code to PoC and writing the terms for production use, maintenance, and source code delivery in advance helps prevent UAT stalls and support disputes." }
     ] }
   ]
 }

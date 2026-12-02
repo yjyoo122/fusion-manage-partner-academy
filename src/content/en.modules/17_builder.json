@@ -7,19 +7,19 @@
   "goal": "Choose a scope template and enter your parameters to see, in a few minutes, what the line items, estimate summary, and SOW draft will look like.",
   "facts": [["Study time", "20 min"], ["Audience", "Sales and PMs"], ["Output", "SOW and estimate draft (reference)"]],
   "blocks": [
-    { "t": "lead", "text": "After your first customer meeting, use this tool to check quickly: \"With this scope, what would the SOW and estimate look like?\" The result is a **draft for review**, and every document carries a reference-only watermark." },
-    { "t": "callout", "kind": "warn", "title": "Don't send this builder's output to the customer as is", "items": [
-      "Effort values are observed in a past enterprise project (some are estimates). Always adjust them with your own experience and customer discovery.",
-      "SOW wording, caps, customer responsibilities, and exclusions are structural examples. They need your legal team's review before real use.",
+    { "t": "lead", "text": "After your first customer meeting, this tool helps you check quickly: \"With this scope, what would the SOW and estimate look like?\" The result is a **draft for review**, and every document carries a reference-only watermark." },
+    { "t": "callout", "kind": "warn", "title": "We recommend not sending this builder's output to the customer as is", "items": [
+      "Effort values come from projects in the program this guide is based on (about 10 years of records from one multinational manufacturer) and from other Fusion Manage service records (some are estimates). Templates I–K (quick-start pilot, single-process workflow, and NPI stage-gate projects) rest on fewer cases. We recommend adjusting them with your own experience and customer discovery.",
+      "SOW wording, caps, customer responsibilities, and exclusions are structural examples. We recommend having your legal team review them before real use.",
       "This builder and its output aren't official Autodesk material, and they don't guarantee estimate accuracy or project success."
     ] },
     { "t": "sec", "id": "how", "text": "How to use it" },
     { "t": "steps", "items": [
-      { "title": "Choose a scope template", "text": "Pick the one of A–H that's closest to the customer's situation. Each template comes preloaded with line items, deliverables, caps, exclusions, and billing milestones.", "meta": "Template basis: recommended packages in [[catalog|04 Project types]] and baseline effort in [[estimate|03 Scoping and estimating]]" },
-      { "title": "Enter parameters", "text": "Enter the customer name and your company name (shown in documents), number of sites, number of users, PM and contingency percentages, FTE assigned, and your rate per person-day (optional). You can also switch every item's complexity to S, M, or L at once." },
-      { "title": "Adjust line items", "text": "Turn off items you don't need and turn on optional ones. When you change an item's S/M/L level, the effort recalculates immediately." },
-      { "title": "Review and export the results", "text": "Review the **Estimate summary** (effort, person-days, reference amount by phase, and billing milestones), **Line items**, and **SOW draft** tabs, then export to Word (.doc), CSV (Excel), or print/PDF." },
-      { "title": "Validate and finalize", "text": "Move the draft into your own SOW template, and finalize it with your discovery results, your rates, and legal review.", "meta": "Structure and wording principles: [[sow|05 Writing the SOW]]; commercial models: [[commercial|06 Commercial models]]" }
+      { "title": "Choosing a scope template", "text": "We suggest picking the one of A–K that's closest to the customer's situation. Each template comes preloaded with line items, deliverables, caps, exclusions, and billing milestones.", "meta": "Template basis: recommended packages in [[catalog|04 Project types]] and baseline effort in [[estimate|03 Scoping and estimating]]" },
+      { "title": "Entering parameters", "text": "Inputs are the customer name and your company name (shown in documents), number of sites, number of users, PM and contingency percentages, FTE assigned, and your rate per person-day (optional). You can also switch every item's complexity to S (simple), M (standard), or L (complex) at once." },
+      { "title": "Adjusting line items", "text": "You can turn off items you don't need and turn on optional ones. When you change an item's S/M/L level, the effort recalculates immediately." },
+      { "title": "Reviewing and exporting the results", "text": "You can review the **Estimate summary** (effort, person-days, reference amount by phase, and billing milestones), **Line items**, and **SOW draft** tabs, then export to Word (.doc), CSV (Excel), or print/PDF." },
+      { "title": "Validating and finalizing", "text": "We recommend moving the draft into your own SOW template and finalizing it with your discovery results, your rates, and legal review.", "meta": "Structure and wording principles: [[sow|05 Writing the SOW]]; commercial models: [[commercial|06 Commercial models]]" }
     ] },
     { "t": "sec", "id": "tool", "text": "SOW and estimate builder" },
     { "t": "builder" },
@@ -31,30 +31,34 @@
       ["C Vault integration quick start", "Customers using Vault; one-way integration through the standard connector", "Fixed price (fixed attribute list)"],
       ["D PLM foundation package", "When you propose A+B+C together (duplicates removed)", "Mixed by phase; a SOW per phase is recommended"],
       ["E Quality management rollout", "Audit, NCR, CAPA, and RMA, with standard functions first", "Fixed price (based on the approved To-Be)"],
-      ["F Supplier management phase 1", "Onboarding, approved list, performance, and supplier part numbers", "Discovery as T&M → fixed price"],
+      ["F Supplier management phase 1", "Onboarding, approved list, performance, and supplier part numbers", "Discovery as capped T&M → fixed price"],
       ["G Site rollout", "Adding sites after the pilot", "Fixed price per site package + a cap on the number of enhancements"],
-      ["H Application support (AMS) retainer", "Monthly support after go-live", "Prepaid hours pool (monthly cap and expiry rules)"]
+      ["H Application support (AMS) retainer", "Monthly support after go-live", "Prepaid hours pool (monthly cap and expiry rules)"],
+      ["I Quick-start pilot (capped)", "First deal at a smaller customer. Standard process first, with a scope cap table as the fixed-price boundary", "Fixed price against the scope cap table, with milestone payments tied to acceptance"],
+      ["J Single-process workflow (guided)", "One new process (purchase request, NCR, or design-to-manufacturing flow). The customer admin builds alongside you", "Prepaid hours or capped T&M (best effort)"],
+      ["K NPI stage-gate projects", "New product introduction with gates, deliverables, and approvals. Naming the sponsor and a pilot project first is recommended", "Capped T&M for design → fixed price for the template build"]
     ], "note": "Some items in G and H (training and go-live support per site, and the AMS monthly bucket) are a recommended setup based on observed patterns." },
+    { "t": "callout", "kind": "source", "title": "What templates I–K are based on", "items": ["**I** A sample SOW, a deployment task order, and a partner proposal for similar scope (52–416h).", "**J** 5 single-capability service requests (72–132h).", "**K** 2 delivered NPI requests (120h and 432h, about 80–128h per stage) and 2 estimates (288–336h). Limited evidence, so we recommend validating it in discovery.", "**Defaults** PM is 10% for I and 8% for J, because small service requests showed 6–10% project management, not the 15% builder default. Contingency for J is 10%, matching the +10% tolerance of prepaid-hours requests (actual effort may exceed the estimate by up to 10% without a scope change request)."] },
     { "t": "sec", "id": "read", "text": "How to read the results" },
     { "t": "list", "items": [
-      "**Total estimated effort** = sum of line items + PM (15% by default) + contingency (20% by default, applied to work + PM).",
-      "**Estimated duration** = person-days ÷ (FTE × 5 days) × 1.5. The 1.5 is an allowance for customer approvals and tester wait time. In the observed project, duration grew before effort did.",
+      "**Total estimated effort** = sum of line items + PM (by default, 15% of the line-item sum) + contingency (by default, 20% of line items + PM).",
+      "**Estimated duration** = person-days ÷ (FTE × 5 days) × 1.5. The 1.5 is an allowance for customer approvals and tester wait time. In the program this guide is based on, duration grew before effort did, because customer staff had other jobs and limited availability.",
       "**Reference amount** is calculated only from the rate you enter. This guide doesn't suggest any rate.",
-      "**Billing milestone percentages** are a structural example (recommended). Change them to fit your policy and contract.",
-      "If discovery shows L signals (multiple approval boards, web apps, multi-source data, or ERP integration), switch those items to L or split them out into a scope change request."
+      "**Billing milestone percentages** are a structural example (recommended). Consider changing them to fit your policy and contract.",
+      "If discovery shows signals of L (complex), such as multiple approval boards, web apps, multi-source data, or ERP integration, we recommend switching those items to L or splitting them out into a scope change request."
     ] },
-    { "t": "checklist", "id": "builder-before-send", "title": "Check before you use the draft", "items": [
-      "Recheck the template, line items, and complexity against your discovery results.",
-      "Adjust the effort by comparing it with your own past results.",
-      "Edit customer responsibilities, exclusions, and caps to fit the customer's situation.",
-      "Write the customer prerequisites behind the duration estimate (approval deadlines and key user time) into the SOW.",
-      "Get legal review before you move the draft into your SOW format and remove the watermark and reference notes.",
-      "Make sure no wording remains that makes it look like official Autodesk material."
+    { "t": "checklist", "id": "builder-before-send", "title": "Checks before you use the draft", "items": [
+      "Rechecked the template, line items, and complexity against your discovery results",
+      "Adjusted the effort by comparing it with your own past results",
+      "Edited customer responsibilities, exclusions, and caps to fit the customer's situation",
+      "Wrote the customer prerequisites behind the duration estimate (approval deadlines and key user time) into the SOW",
+      "Got legal review before moving the draft into your SOW format and removing the watermark and reference notes",
+      "No wording remains that makes it look like official Autodesk material"
     ] },
     { "t": "quiz", "items": [
-      { "q": "What's the right way to use a SOW draft from the builder?", "options": ["Remove the watermark and send it to the customer", "Finalize it in your own format after your review, discovery, and legal review", "Present it as a standard Autodesk SOW"], "answer": 1, "why": "Builder output is an unofficial reference draft. It needs your own review and legal review, and you must never present it as official Autodesk material." },
+      { "q": "What's the right way to use a SOW draft from the builder?", "options": ["Remove the watermark and send it to the customer", "Finalize it in your own format after your review, discovery, and legal review", "Present it as a standard Autodesk SOW"], "answer": 1, "why": "Builder output is an unofficial reference draft. We recommend running your own review and legal review, and because it isn't official Autodesk material, it's safer not to present it as such." },
       { "q": "Why is the estimated duration multiplied by 1.5?", "options": ["Consultant vacations", "An allowance for customer approvals and tester wait time", "Exchange rate changes"], "answer": 1, "why": "In the observed project, duration ran longer than effort because customer staff had other jobs and limited availability." },
-      { "q": "What should you do if discovery reveals a new ERP integration requirement?", "options": ["Quietly absorb it into the existing estimate", "Turn on the optional item or split it out into a separate scope change request", "Ignore it"], "answer": 1, "why": "Integration depends heavily on the customer's team, so it shakes the schedule and effort. Put it explicitly in scope or split it out." }
+      { "q": "What should you do if discovery reveals a new ERP integration requirement?", "options": ["Quietly absorb it into the existing estimate", "Turn on the optional item or split it out into a separate scope change request", "Ignore it"], "answer": 1, "why": "Integration depends heavily on the customer's team, so it shakes the schedule and effort. We recommend putting it explicitly in scope or splitting it out." }
     ] }
   ]
 }

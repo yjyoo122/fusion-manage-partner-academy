@@ -7,32 +7,32 @@
   "goal": "When you finish this module, you can compare and choose ERP and Autodesk Vault integration approaches and delivery models, and plan field mapping, initial data loads, legacy PLM migration, and integration testing, including effort and safeguards.",
   "facts": [["Study time", "45 min"], ["Audience", "Consultants, integration leads, and PMs"], ["Deliverables", "Data readiness checklist and integration requirements document"]],
   "blocks": [
-    { "t": "lead", "text": "In the observed projects, schedules broke down not on configuration but on **data and integration**. As long as the ERP owns part numbers, you have to decide the item and BOM model together with the integration design. This module covers what to start in the first week, from choosing an integration approach to data loads, migration, and testing." },
+    { "t": "lead", "text": "In the real program this guide is based on (one multinational manufacturer with dozens of sites, about 10 years of implementation records), schedules broke down not on configuration but on **data and integration**. As long as the ERP owns part numbers, the item and BOM model can't be decided apart from the integration design. This module covers what to start in the first week of mobilization, from choosing an integration approach to data loads, migration, and testing." },
 
-    { "t": "sec", "id": "why", "text": "Why start in the first week" },
+    { "t": "sec", "id": "why", "text": "Why start data and integration work in the first week of mobilization" },
     { "t": "stats", "items": [
-      { "value": "8–12 months", "label": "Delay against plan for work that depended on integration (observed)" },
-      { "value": "~180h", "label": "Effort per interface when supporting the customer's middleware team (replaced a 960h partner-built proposal)" },
-      { "value": "5–15 days", "label": "Time to go-live for the Vault–Autodesk Fusion Manage connector (35–82 days for general-purpose iPaaS)" },
-      { "value": "+73%", "label": "Increase in the legacy PLM migration re-estimate (discovery used ~60% of the budget)" }
+      { "icon": "security-alert", "value": "2+ years", "label": "How long a customer-built integration planned for 10 weeks went without going live (observed: the customer's middleware team was still learning the API). See the first-week actions below" },
+      { "icon": "link", "value": "~180h", "label": "Effort per interface when supporting the customer's middleware team (observed: the whole Vault–Fusion Manage integration was sized at 176h this way, replacing a 960h partner-built proposal)" },
+      { "icon": "construction-handover", "value": "5–15 person-days", "label": "Effort to go-live for the Vault–Autodesk Fusion Manage connector (35–82 person-days for general-purpose iPaaS)" },
+      { "icon": "bim-predictive-analytics", "value": "+73%", "label": "Legacy PLM migration re-estimate (721h) over the original 416h budget. Discovery and design alone used ~60% of that budget (observed)" }
     ] },
     { "t": "list", "title": "Why integration decides the item and BOM model", "items": [
       "**The ERP owns part numbers.** Part number schemes, field lengths, units, and ERP code tables constrain PLM field definitions. Observed: a 30-character limit on classification names (ERP code length) and mismatched operation number formats (5 digits declared vs 3 digits in the ERP).",
       "**The ERP accepts only sites (branches) and mBOMs.** In multi-site manufacturing, the integration scope decided the model that separates the master (eBOM) from site branches (mBOM).",
       "**One data field matrix feeds three tasks.** The item screen layout, initial load fields, and integration exchange fields all come from the same matrix. The observed program's sequencing principle was “You need to know the attributes to map them, and you need to know the attributes to design permissions.”",
-      "**The customer ERP and integration teams are the bottleneck.** The second most common observed delay cause was the availability of the customer integration and ERP teams, and in one case the ERP team joined more than a year late.",
-      "**The mobilization plan was optimistic.** The initial plan allowed about 10 weeks for Vault and ERP integration, but the customer middleware team was still learning the API."
+      "**The customer ERP and integration teams are the bottleneck.** The second most common observed delay cause was the availability of the customer integration and ERP teams, and in one case the ERP team joined more than a year later than planned.",
+      "**The mobilization plan was optimistic.** The initial plan allowed about 10 weeks for Vault and ERP integration, but the customer middleware team was still learning the API, and the integration still hadn't gone live more than 2 years later."
     ] },
     { "t": "callout", "kind": "rule", "title": "What to do in the first week (recommended)", "items": [
-      "Get the ERP type and version and the upgrade plan for the next 24 months in writing.",
-      "Confirm a named customer integration owner and the in-house middleware standard.",
-      "Set the schedule for the data field matrix (ERP, PDM, PLM, and PIM ownership) and name its customer-side owner.",
-      "Request sample data (items, BOMs, routings, ERP code tables, suppliers, and sites).",
+      "We recommend getting the ERP type and version and the upgrade plan for the next 24 months in writing.",
+      "It helps to confirm a named customer integration owner and the in-house middleware standard.",
+      "We suggest setting the schedule for the data field matrix, which records whether the ERP, PDM, PLM, or PIM (product information management) system owns each attribute, and naming its customer-side owner.",
+      "A good practice is to request sample data (items, BOMs, routings, ERP code tables, suppliers, and sites).",
       "Consider a quick win that can go live without integration as the first release. In the observed case, only the non-integrated engineering change pilot went live first, unaffected by integration delays."
     ] },
 
     { "t": "sec", "id": "arch", "text": "Integration architecture options" },
-    { "t": "p", "text": "Don't start by choosing a tool. The observed integration proposal narrowed the choices in this order—**connection level → trigger → event start method → technology**—and ended with a benchmark and a single recommendation." },
+    { "t": "p", "text": "We recommend not starting with the choice of tool. In the real program behind this guide, the integration proposal narrowed the choices in this order—**connection level → trigger → event start method → technology**—and ended with a benchmark and a single recommendation." },
     { "t": "table", "title": "Step 1: Connection level", "head": ["Level", "Method", "Strengths", "Limits"], "rows": [
       ["Link", "Stores only the external system URL", "Real time, and uses the external system's permissions as-is", "Can't be used in business logic"],
       ["Online view", "Shown in the item details as an iFrame", "No data replication", "Needs external authentication, and the screen slows down"],
@@ -41,15 +41,15 @@
     { "t": "table", "title": "Steps 2–3: Trigger and event start method", "head": ["Method", "Behavior", "Cautions"], "rows": [
       ["On demand (button)", "The user clicks a button to send. In the observed case, the button called a middleware endpoint from the client side", "Users must click every time, and custom behavior lowers acceptance"],
       ["Timer (flag polling)", "Sets a flag and finds target records with a search", "Server load and no guarantee of processing within business hours. Flag changes show up in the change history"],
-      ["Webhook event", "Subscribes to events, receives the record ID, and queries the details", "Prepare for repeated or reverted workflow events"],
+      ["Webhook event", "Subscribes to events, receives the record ID, and queries the details", "Needs handling for repeated or reverted workflow events"],
       ["Job queue workspace", "Logs events and errors in a hidden workspace and retries", "Needs regular purging. Clearest logging and reprocessing"],
       ["Wait in state", "The workflow waits in a specific state until processing finishes", "Needs rules for records stuck after a failure"]
     ], "note": "Observed setup: integration started at the change order release point through a webhook or a queue workspace, and a computed field badge showed ERP and Vault sync status. Immediate API calls risk timeouts and leave no log, so the queue approach is safer." },
-    { "t": "table", "title": "Step 4: Observed benchmarks by technology", "head": ["Method", "Time to go-live", "Project duration", "Notes"], "rows": [
-      ["General-purpose iPaaS (3 products, such as Jitterbit)", "35–82 days", "About 1 year", "BOM traversal and file upload still need development"],
-      ["Vault–ERP connector (powerGate)", "25–45 days", "About 1 year", "Connects PDM and ERP directly"],
-      ["Vault–Fusion Manage connector (powerPLM)", "5–15 days", "1–5 months", "Vault Job Processor plug-in. Good for proving value quickly"],
-      ["Vault–Fusion Manage integration built directly on iPaaS", "About 50 days", "—", "Took long because every transaction was built without a Vault app → afterward, the Vault plug-in was recommended"]
+    { "t": "table", "title": "Step 4: Technology—observed time to go-live and project duration", "head": ["Method", "Effort to go-live", "Project duration", "Notes"], "rows": [
+      ["General-purpose iPaaS (3 products, such as Jitterbit)", "35–82 person-days", "About 1 year", "BOM traversal and file upload still need development"],
+      ["Vault–ERP connector (powerGate)", "25–45 person-days", "About 1 year", "Connects PDM and ERP directly"],
+      ["Vault–Fusion Manage connector (powerPLM)", "5–15 person-days", "1–5 months", "Vault Job Processor plug-in. Good for proving value quickly"],
+      ["Vault–Fusion Manage integration built directly on iPaaS", "About 50 person-days", "—", "Took long because every transaction was built without a Vault app → afterward, the Vault plug-in was recommended"]
     ], "note": "Source: benchmarks the provider presented to the customer based on records from earlier projects (observed). If the customer's middleware is on-premises, the middleware runtime must also sit inside the internal network." },
     { "t": "table", "title": "Option comparison: Vault and ERP integration (observed estimate)", "head": ["Option", "Setup", "Partner effort", "Characteristics"], "num": [2], "rows": [
       ["A. Connector", "Vault ↔ Fusion Manage connector (powerPLM)", "21 person-days", "Simplest. The ongoing cost driver is the annual connector license"],
@@ -57,42 +57,42 @@
       ["C. Full middleware build (Vault)", "Middleware calls the Vault SOAP API directly", "22 person-days", "Most complex. Many calls must be sequenced correctly, and it needs maintenance with every Vault release"],
       ["D. Full middleware build (PLM and ERP)", "Middleware uses the Fusion Manage REST API and an ERP connector", "23 person-days", "Earlier API versions stayed available, so it didn't need changes for each new API version"],
       ["E. File load", "File → PLM with the provider's data load tool", "18 person-days", "Good for slowly changing data and proofs of concept. Report exports can be automated through the API"]
-    ], "note": "Partner effort is the presented total: requirements review, handover documentation, use cases, and biweekly meetings (3 person-days each), plus option-specific training, development, attribute review, and UAT support. The customer effort row was left blank for the customer to fill in. Some row totals in the original table don't match the grand total, so use it as a structural reference only." },
-    { "t": "callout", "kind": "tip", "title": "A proven proposal pattern: customer standard + interim connector + long-term plug-in", "text": "In the observed case, the provider had more experience with a different iPaaS, but one week after the options presentation, the customer decided to “use only our in-house standard integration tool.” The provider reshaped its proposal into (1) a role supporting the customer integration team, (2) an interim connector to prove value quickly, and (3) a Vault plug-in approach with low long-term maintenance cost. Keep the option analysis short (the customer asked for 1 day or less), present it simply with pros and cons and one recommendation, and then **record the customer's choice in writing.**" },
+    ], "note": "Partner effort is the presented total: requirements review, handover documentation, use cases, and biweekly meetings (3 person-days each), plus option-specific training, development, attribute review, and UAT support. In the original table, the customer effort row was left blank for the customer to fill in. Some row totals in the original table don't match the grand total, so this table is best used as a structural reference only." },
+    { "t": "callout", "kind": "tip", "title": "A proven proposal pattern: customer standard + interim connector + long-term plug-in", "text": "In the observed case, the provider had more experience with a different iPaaS, but one week after the options presentation, the customer decided to “use only our in-house standard integration tool.” The provider reshaped its proposal into (1) a role supporting the customer integration team, (2) an interim connector to prove value quickly, and (3) a Vault plug-in approach with low long-term maintenance cost. We recommend keeping the option analysis short (the customer asked that it take no more than 1 day of effort), presenting it simply with pros and cons and one recommendation, and then **recording the customer's choice in writing.**" },
 
     { "t": "sec", "id": "model", "text": "Delivery models and responsibility split" },
-    { "t": "p", "text": "For the same integration, partner effort can differ several times over depending on **who builds it**. Estimate baselines: ERP integration (supporting the customer middleware team) 120 / 184 / 264h, and Vault–Fusion Manage integration 40 / 120 / 176h." },
+    { "t": "p", "text": "For the same integration, partner effort can differ several times over depending on **who builds it**. Estimate baselines (S simple / M standard / L complex): ERP integration (supporting the customer middleware team) 120 / 184 / 264h, and Vault–Fusion Manage integration 40 / 120 / 176h." },
     { "t": "tiles", "title": "Three delivery models", "items": [
-      { "tag": "Model 1", "title": "Partner-built", "text": "The partner designs and configures the connector and integration and is responsible through go-live.", "items": [
+      { "icon": "partners", "tag": "Model 1", "title": "Partner-built", "text": "The partner designs and configures the connector and integration and is responsible through go-live.", "items": [
         "Observed: a 960h draft for a connector-based Vault–Fusion Manage integration (use cases, error handling, object exchange, attributes, data exchange concept, and configuration)",
         "Fits when the customer has no integration team or needs a quick win",
-        "Name the post-go-live maintenance owner in the contract"
+        "We recommend naming the post-go-live maintenance owner in the contract"
       ] },
-      { "tag": "Model 2", "title": "Supporting the customer middleware team", "text": "The customer integration team builds on its own middleware, and the partner handles requirements, use cases, API training, mapping reviews, and UAT support.", "items": [
-        "Observed: the 960h build proposal was replaced by a support model of about 180h (176–184h) per interface",
+      { "icon": "people-network", "tag": "Model 2", "title": "Supporting the customer middleware team", "text": "The customer integration team builds on its own middleware, and the partner handles requirements, use cases, API training, mapping reviews, and UAT support.", "items": [
+        "Observed: the 960h build proposal for the whole Vault–Fusion Manage integration was replaced by 176h of support. The support model runs about 180h (176–184h) per interface",
         "The biggest risks are the customer team's API learning curve and availability",
         "Principle: “training first”"
       ] },
-      { "tag": "Model 3", "title": "Proxy layer", "text": "The partner puts a proxy service in front of Fusion Manage and Vault that translates generic middleware calls into multiple product API calls.", "items": [
-        "Observed: ERP proxy 104 → 264h, Vault proxy 80h",
+      { "icon": "network", "tag": "Model 3", "title": "Proxy layer", "text": "The partner puts a proxy service in front of Fusion Manage and Vault that translates generic middleware calls into multiple product API calls.", "items": [
+        "Observed: with a proxy added, one ERP integration estimate grew from 104h to 264h. Vault proxy: 80h",
         "The customer middleware calls only simple endpoints and gets item identifiers in the response to reconcile errors",
-        "Because it's custom code, agree on source code licensing, hosting, and support responsibility up front"
+        "Because it's custom code, it's safer to agree on source code licensing, hosting, and support responsibility up front"
       ] }
     ] },
     { "t": "table", "title": "Integration line items (observed estimate structure)", "head": ["Line item", "Effort", "Notes"], "num": [1], "rows": [
       ["Solution requirements review", "3 person-days", "Common to all options"],
       ["Requirements documentation for handover to the integration team", "3 person-days", "Common to all options"],
       ["Use case definition and documentation", "3 person-days", "Triggers and fields in both directions"],
-      ["Biweekly meetings (3h a week × 8 weeks)", "3 person-days", "Common to all options"],
+      ["Regular meetings (3h every week for 8 weeks = 24h)", "3 person-days", "Common to all options"],
       ["Vault API training / Fusion Manage API training", "4 / 3 person-days", "Before the build"],
       ["API support (during the build)", "7 person-days", "Varies by option. Sometimes listed as optional"],
       ["PowerShell basics", "1 person-day", "Plug-in option"],
       ["Import tool training / support", "2 / 7 person-days", "File load option"],
-      ["Connector or plug-in development / handover / training", "2–10 / 2 / 3 person-days", "Connector 2, plug-in 10"],
+      ["Connector or plug-in development / handover / training", "2–10 / 2 / 3 person-days", "Development: 2 person-days for the connector, 10 for the plug-in"],
       ["Attribute information review and update", "2–4 person-days", "Includes mapping rework"],
       ["UAT support", "5–6 person-days", ""],
-      ["Σ presented total per option", "18–29 person-days", "Partner effort only. Customer effort is separate"]
-    ], "note": "Other estimates showed about 22 person-days per middleware interface and 9–14 person-days of integration definition advisory per system. For detailed estimates, use the calculator in [[estimate|03 Scoping and estimating]]." },
+      ["Presented total per option", "18–29 person-days", "Partner effort only. Customer effort is separate"]
+    ], "note": "Other estimates showed about 22 person-days per middleware interface and 9–14 person-days of integration definition advisory per system. For detailed estimates, the calculator in [[estimate|03 Scoping and estimating]] can help." },
     { "t": "raci", "title": "Integration RACI (recommended default)", "roles": ["Partner", "Customer PLM admin", "Customer integration team", "Customer ERP team"], "rows": [
       ["Option comparison and recommendation", "R/A", "C", "C", "C"],
       ["Integration approach decision", "C", "A", "R", "C"],
@@ -112,21 +112,21 @@
       "Production migration, ongoing support, and maintenance are excluded from the integration scope and handled in a separate contract.",
       "Coordinating third-party vendors isn't the partner's responsibility.",
       "If the customer integration isn't ready, the related UAT phase goes on hold, and the schedule impact is handled through a scope change request."
-    ], "text": "Contract clauses must always go through your company's legal review. For detailed wording, see [[sow|05 Writing the SOW]] and [[risk|07 Risks and safeguards]]." },
+    ], "text": "We recommend that contract clauses always go through your company's legal review. Detailed wording is in [[sow|05 Writing the SOW]] and [[risk|07 Risks and safeguards]]." },
 
     { "t": "sec", "id": "mapping", "text": "Field mapping and phased Vault integration" },
-    { "t": "p", "text": "Mapping is the blueprint of the integration. In the observed project, the data field matrix was estimated at 32h but took 68h, complex mappings took “about two days per map,” and the ERP side had far more attributes than Vault. **Put mapping in the plan, and set aside separate time for rework.** Estimate baseline: data field matrix 32 / 68 / 100h." },
-    { "t": "template", "title": "Master Attribute List columns", "intro": "Each attribute is one row (observed: about 280 rows). Fill in the first 5 columns right away in a workshop with key users, and fill in the mapping columns later. Assign a list manager role on the customer side.", "sections": [
+    { "t": "p", "text": "Mapping is the blueprint of the integration. In the real program behind this guide, the data field matrix was estimated at 32h but took 68h, complex mappings took “about two days per map,” and the ERP side had far more attributes than Vault. **We recommend putting mapping in the plan and setting aside separate time for rework.** Estimate baseline (S simple / M standard / L complex): data field matrix 32 / 68 / 100h." },
+    { "t": "template", "title": "Master Attribute List columns", "intro": "Each attribute is one row (observed: about 280 rows). It works well to fill in the first 5 columns right away in a workshop with key users and fill in the mapping columns later. We also recommend assigning a list manager role on the customer side.", "sections": [
       { "h": "Basic definition (fill in during the workshop)", "items": ["Field name", "Description", "Data type, length, and decimal places", "Field ID", "Owning system (PLM / ERP / on create only)"] },
       { "h": "Sources and rules", "items": ["Picklist source and ERP code table", "Required or not (required / optional / conditional)", "Whether there's a default value, and the value", "Editable or not (yes / no / only during a change order)", "Whether it's a site (branch) field", "Whether it's derived or calculated"] },
-      { "h": "Mapping", "items": ["Vault property name, ID, and handling category", "Fusion Manage field ID (master / branch / supplier P/N / product / product hierarchy)", "ERP table, field, and screen section", "Direction (PLM → ERP write / ERP → PLM write)", "UAT phase (1/2) and whether the data load tool is used"] },
+      { "h": "Mapping", "items": ["Vault property name, ID, and handling category", "Fusion Manage field ID (master / branch / supplier P/N / product / product hierarchy)", "ERP table, field, and screen section", "Direction (PLM → ERP write / ERP → PLM write)", "UAT phase (1 or 2) and whether the data load tool is used"] },
       { "h": "Management", "items": ["Active (Y / N / on hold)", "Locked baseline version (per ERP version, rechecked on Vault upgrades)", "Notes and example values"] }
     ] },
-    { "t": "table", "title": "Data field matrix: decide ownership first", "head": ["Area", "Owning system", "Examples", "Handling in PLM"], "rows": [
+    { "t": "table", "title": "Data field matrix: deciding ownership first (recommended)", "head": ["Area", "Owning system", "Examples", "Handling in PLM"], "rows": [
       ["Design attributes", "PDM (Vault)", "File name, revision, state, mass, and material", "Shown read-only on the master only. Mass comes in as a decimal number to roll up BOM weight"],
       ["ERP planning and inventory attributes", "ERP", "Planning and inventory type, ERP unit, and planning parameters", "Read-only section written only by the integration user"],
       ["PLM-controlled attributes", "PLM", "Classification, design authority, quality requirements, certificates, and obsolescence", "Edited under change order control"],
-      ["Product information", "PIM", "Marketing description and sales code", "Start with a link, and integrate in a later phase"]
+      ["Product information", "PIM", "Marketing description and sales code", "Linked first, integrated in a later phase"]
     ], "note": "Observed model: a single “composite” item had an ERP master section, a Vault master section, and a PLM master section, and the integration updated only the working revision. The ERP master section moved to the PLM master as sites switched to authoring in PLM." },
     { "t": "list", "title": "Vault property handling categories (observed: one per property)", "items": [
       "Map to a master or branch field",
@@ -145,99 +145,99 @@
       "Is it needed only for looking up history?"
     ] },
     { "t": "flow", "title": "Four stages of Vault–Fusion Manage integration (recommended)", "items": [
-      { "title": "Understand PLM", "text": "Learn users, groups, and roles, workspaces, workflows, BOMs, revisions, and change orders first. Without an understanding of PLM, a PDM–PLM discussion goes nowhere" },
-      { "title": "One-way, read-only", "text": "Publish viewer files and BOMs from Vault → Fusion Manage. Change control and impact analysis happen in Fusion Manage", "hi": true },
-      { "title": "Change in Fusion Manage", "text": "Run the change process in Fusion Manage and the actual design work in Vault, and publish the results read-only" },
-      { "title": "State control comes last", "text": "Decide whether Fusion Manage controls Vault lifecycle states only after the earlier stages are stable" }
+      { "title": "Understanding PLM", "text": "It helps to learn users, groups, and roles, workspaces, workflows, BOMs, revisions, and change orders first. Without an understanding of PLM, a PDM–PLM discussion goes nowhere" },
+      { "title": "One-way, read-only", "text": "Viewer files and BOMs are published from Vault → Fusion Manage. Change control and impact analysis happen in Fusion Manage", "hi": true },
+      { "title": "Change in Fusion Manage", "text": "The change process runs in Fusion Manage and the actual design work in Vault, and the results are published read-only" },
+      { "title": "State control comes last", "text": "We recommend deciding whether Fusion Manage controls Vault lifecycle states only after the earlier stages are stable" }
     ] },
     { "t": "p", "text": "Many CAD users found it hard to move from PDM to PDM+PLM in one step. Splitting the move into stages gives each stage its own value and lets you split the estimate by stage too. Consider keeping a separate part structure in PLM only when BOM management goes beyond the CAD BOM." },
     { "t": "list", "title": "Vault integration prechecks (observed)", "items": [
-      "**Version:** At the time observed, the standard connector required a Vault 2026 server or later, and there was no connector for earlier versions. Confirm server and connector versions during scoping.",
-      "**Part number rules:** Part numbers had to match on both sides and be 25 characters or fewer. Clean up mixed use of “-” and “/” (Autodesk Inventor file names can't contain “/”).",
+      "**Version:** At the time observed, the standard connector required a Vault 2026 server or later, and there was no connector for earlier versions. We recommend confirming server and connector versions during scoping.",
+      "**Part number rules:** Part numbers had to match on both sides and be 25 characters or fewer. It helps to clean up mixed use of “-” and “/” (Autodesk Inventor file names can't contain “/”).",
       "**Creation order:** In the observed case, a required PLM field (inventory type) meant items were created in PLM first and then sent to Vault.",
-      "**Connector plug-in prerequisites:** Vault Job Server in use, TLS 1.2, the APS app allowed on the tenant, a unique ID property that never changes, and behavior based on managed items and linked items.",
+      "**Connector plug-in prerequisites:** Vault Job Server in use, TLS 1.2, the APS (Autodesk Platform Services) app allowed on the tenant, a unique ID property that never changes, and behavior based on managed items and linked items.",
       "**External exposure:** If Vault must be called from outside, you need Vault Gateway and SSO and Autodesk ID controls.",
-      "**Schedule conflicts:** Keep Vault upgrades (such as those during year-end freeze periods) from overlapping with integration UAT."
+      "**Schedule conflicts:** It's safer not to let Vault upgrades (such as those during year-end freeze periods) overlap with integration UAT."
     ] },
 
     { "t": "sec", "id": "load", "text": "Initial data load" },
-    { "t": "p", "text": "An initial load isn't “load once and you're done.” The observed project repeatedly loaded read-only items per site until go-live, and stopped loading for a site once that site switched to integration-based authoring. Estimate baseline: initial data load 48 / 140 / 200h (observed: 48h to deploy, configure, and train on the sync tool)." },
+    { "t": "p", "text": "An initial load isn't “load once and you're done.” The real program behind this guide repeatedly loaded read-only items per site until go-live, and stopped loading for a site once that site switched to integration-based authoring. Estimate baseline (S simple / M standard / L complex): initial data load 48 / 140 / 200h (observed: 48h to deploy, configure, and train on the sync tool)." },
     { "t": "steps", "title": "Five steps of the initial data load", "items": [
-      { "title": "Extract", "text": "Extract from the ERP or data warehouse in an agreed consolidated extract format. The source and structure must stay stable through the load period, and UTF-8 encoding is required at the source.", "meta": "Owner: customer data team · Output: sample extract file" },
-      { "title": "Map", "text": "Define source columns → target fields with the Master Attribute List. Freeze the target definition once it's agreed, and start regular loads only after the mapping is approved and tested.", "meta": "Owner: partner + customer data owner" },
-      { "title": "Test load", "text": "Load into the sandbox or development tenant, starting small. Load reference data first (units, countries, sites, suppliers, ERP code tables, and work centers). Create an import-only role and lengthen fields in advance.", "meta": "Observed: about 65 reference data import jobs" },
-      { "title": "Validate", "text": "Check with a view of missing required fields, pre- and post-load audit files, and sample comparisons. Also look for missing ownership and permission keys.", "meta": "Observed: about 300 of about 3.6k test-load records were missing permission keys" },
-      { "title": "Delta sync", "text": "Until go-live, reload only the changes. The customer automates the daily extract and monitors the job result emails. When a site switches to authoring in PLM, remove that site from the sync.", "meta": "Observed: delta comparison takes 2–7 min" }
+      { "title": "Extract", "text": "In this step, data is extracted from the ERP or data warehouse in an agreed consolidated extract format. The source and structure must stay stable through the load period, and UTF-8 encoding is required at the source.", "meta": "Owner: customer data team · Output: sample extract file" },
+      { "title": "Map", "text": "This step defines source columns → target fields with the Master Attribute List. We recommend freezing the target definition once it's agreed and starting regular loads only after the mapping is approved and tested.", "meta": "Owner: partner + customer data owner" },
+      { "title": "Test load", "text": "We recommend loading into the sandbox or development tenant, starting small, with reference data first (units, countries, sites, suppliers, ERP code tables, and work centers). It also helps to create an import-only role and lengthen fields in advance.", "meta": "Observed: about 65 reference data import jobs" },
+      { "title": "Validate", "text": "Validation works well with a view of missing required fields, pre- and post-load audit files, and sample comparisons. It also helps to look for missing ownership and permission keys.", "meta": "Observed: about 300 of about 3.6k test-load records were missing permission keys" },
+      { "title": "Delta sync", "text": "Until go-live, we recommend reloading only the changes. The customer automates the daily extract and monitors the job result emails. When a site switches to authoring in PLM, it's best to remove that site from the sync.", "meta": "Observed: delta comparison takes 2–7 min" }
     ] },
     { "t": "table", "title": "Standard import tool vs delta sync tool", "head": ["Aspect", "Standard import tool", "REST-based delta sync tool"], "rows": [
       ["Input", "First sheet of an Excel file, header in the first row, and one file per import", "List of extract files, source:target mapping, match keys and composite keys, and the target item list"],
       ["Best for", "Reference data, small bulk edits, and bulk deletes the UI can't do", "Initial loads and repeated updates of large volumes of items, branches, and BOMs"],
-      ["Update method", "Updates, skips, or deletes matching records by primary key or composite key", "Calculates only the changes (date and number formats 3 = 3.00 = 003, Unicode normalization)"],
+      ["Update method", "Updates, skips, or deletes matching records by primary key or composite key", "Calculates only the changes, after normalizing date and number formats (so 3, 3.00, and 003 count as the same value) and Unicode text"],
       ["Can't load", "Relationships, links, multi-select picklists, BOM fields, duplicate BOM rows, attachments, images, grids, workflow states, minor revisions, and historical created dates and creators", "Filtered picklists can't be assigned by lookup—values can only be copied (observed)"],
       ["Safeguards", "Rule choice (add / skip / error) and an “ignore validation” option", "Review prompt, maxCreates/maxUpdates, and pre- and post-load audit files"],
-      ["Cautions", "Takes the same effort even when only a little data changes, and isn't suited to large volumes. File size limits apply", "Custom tool, so you need to agree on source code licensing and support responsibility"]
+      ["Cautions", "Takes the same effort even when only a little data changes, and isn't suited to large volumes. File size limits apply", "Custom tool, so agreeing on source code licensing and support responsibility is recommended"]
     ] },
     { "t": "table", "title": "Observed throughput (delta sync tool)", "head": ["Target", "Record count", "Initial load", "Delta comparison", "Update per record"], "num": [1], "rows": [
       ["Master items", "~28k", "6h (single-threaded)", "2 min", "Under 1 second"],
       ["Branch items", "~500k", "13h (multithreaded)", "7 min", "~1 second"]
-    ], "note": "The extract files had more than 100 columns. Multithreaded loads put a strain on the tenant, so the tool handed over to the customer was limited to a single thread. The provider also assessed that bulk loading through a general-purpose iPaaS gives about 20% lower throughput (observed)." },
+    ], "note": "The extract files had more than 100 columns. Multithreaded loads put a strain on the tenant, so the tool handed over to the customer was limited to a single thread. The provider also assessed that bulk loading through a general-purpose iPaaS gives about 20% lower throughput than this load tool (observed)." },
     { "t": "callout", "kind": "rule", "title": "Sync tool safeguards (observed → recommended)", "items": [
       "**maxCreates / maxUpdates**: Caps on creates and updates per run (for example, 100 / 1,000). The run stops when a cap is exceeded, which prevents mass damage.",
       "**Review prompt**: A person checks the create and update counts before the run.",
-      "**Checksum-based BOM delta**: Build the BOM as JSON, compare its MD5 checksum with a PLM field, and update only when they differ. The BOM changes only when the parent and every child are matched.",
-      "**Site include list**: Name the target sites explicitly instead of relying on extract filters, so you don't overwrite sites where PLM is the master.",
-      "**Sync source protection**: Update only when the sync source field is empty or holds the tool's own value, to protect manual edits and values from other integrations.",
-      "**Audit files**: Keep pre- and post-run inputs, PLM snapshots, and create and update details as XLSX.",
-      "**Batch size**: Keep create and update batches at around 1,000 records.",
-      "**Sync rules**: Send required fields already filled in, and don't put default values in the sync. Defaults overwrite user edits."
+      "**Checksum-based BOM delta**: The BOM is built as JSON, its MD5 checksum is compared with a PLM field, and the BOM is updated only when they differ. The BOM changes only when the parent and every child are matched.",
+      "**Site include list**: Naming the target sites explicitly, instead of relying on extract filters, keeps you from overwriting sites where PLM is the master.",
+      "**Sync source protection**: The tool updates only when the sync source field is empty or holds the tool's own value, which protects manual edits and values from other integrations.",
+      "**Audit files**: We recommend keeping pre- and post-run inputs, PLM snapshots, and create and update details as XLSX.",
+      "**Batch size**: It helps to keep create and update batches at around 1,000 records.",
+      "**Sync rules**: We recommend sending required fields already filled in and avoiding default values in the sync. Defaults overwrite user edits."
     ] },
     { "t": "details", "items": [
       { "title": "Data hygiene lessons (observed)", "blocks": [
         { "t": "list", "items": [
-          "Converting TSV to Excel breaks dates and strips leading zeros. Pay special attention to leading zeros in code values.",
-          "There were file encoding (byte order mark) problems. Require UTF-8 at the source.",
-          "Clean up tabs and line breaks inside values.",
+          "Converting TSV to Excel breaks dates and strips leading zeros. Leading zeros in code values deserve special attention.",
+          "There were file encoding (byte order mark) problems. We recommend requiring UTF-8 at the source.",
+          "It helps to clean up tabs and line breaks inside values.",
           "If the same key appears in several files, the last row read wins.",
           "Spaces in match keys create near-duplicate records.",
           "If PLM field lengths, types, or picklist values differ from the source, the sync gets stuck in a repeat loop.",
-          "Fix source problems, such as values stored 100 times too large in the ERP extract, in the extract query, not in scripts.",
-          "Troubleshooting principle: look at the values in the file first. If the file values are right, it's a sync problem; if they're wrong, it's the extract owner's problem. Make the owners of the ERP → warehouse → file chain clear.",
+          "Source problems, such as values stored 100 times too large in the ERP extract, are best fixed in the extract query, not in scripts.",
+          "The troubleshooting principle is to look at the values in the file first. If the file values are right, it's a sync problem; if they're wrong, it's the extract owner's problem. It helps to make the owners of the ERP → warehouse → file chain clear.",
           "Repeated syncing of ERP extracts left the item and reference workspaces in disarray, and a separate data cleansing project was needed.",
           "Bulk loading too early can trigger later changes and pull attention away from other workstreams."
         ] }
       ] },
       { "title": "Site-by-site go-live pattern (observed)", "blocks": [
         { "t": "list", "ordered": true, "items": [
-          "Extract from the ERP data warehouse.",
+          "Data is extracted from the ERP data warehouse.",
           "The data load tool loads items and mBOMs per site as read-only records.",
-          "When a site goes live with change management and integration, stop loading for that site. Mark integration records with the sync source flag, and give the site group edit permissions.",
+          "When a site goes live with change management and integration, loading stops for that site. Integration records are marked with the sync source flag, and the site group gets edit permissions.",
           "Item flow from then on: create → add to a change order → link Vault documents → approve the change order → create the item in the ERP."
         ] },
-        { "t": "p", "text": "Rather than creating a temporary duplicate workspace, the recommended approach was to open the final master item workspace first, kept read-only through permissions (observed). Before go-live, the development tenant was purged and reloaded. Purges and production migration went through Autodesk support requests, so build the request lead time into the schedule." }
+        { "t": "p", "text": "Rather than creating a temporary duplicate workspace, the recommended approach was to open the final master item workspace first, kept read-only through permissions (observed). Before go-live, the development tenant was purged and reloaded. Purges and production migration went through Autodesk support requests, so it helps to build the request lead time into the schedule." }
       ] }
     ] },
 
     { "t": "sec", "id": "migrate", "text": "Legacy PLM migration" },
-    { "t": "p", "text": "Legacy PLM migration isn't a data copy—it's **process redesign**. In the observed legacy PLM (Oracle Agile) migration, discovery and current and future state design used about 60% of a 416h budget, the re-estimate grew by +73% (721h), and the work was put on hold about 7.5 months after mobilization. A phased go-live wasn't possible either (big-bang cutover). Estimate baseline: migration discovery and sandbox 200 / 416 / 721h." },
+    { "t": "p", "text": "Legacy PLM migration isn't a data copy—it's **process redesign**. In the legacy PLM (Oracle Agile) migration in the real program behind this guide, discovery and current and future state design used about 60% of a 416h budget, and the re-estimate grew to 721h (+73% over that budget). About 7.5 months after mobilization, the work was put on hold because the ERP upgrade plan surfaced late (see the callout below). A phased go-live wasn't possible either (big-bang cutover: everything switches at once). We recommend managing this risk with the re-estimate gate in the steps below. Estimate baseline (S simple / M standard / L complex): migration discovery and sandbox 200 / 416 / 721h." },
     { "t": "steps", "title": "Migration discovery method (observed)", "items": [
-      { "title": "On-site current state workshops", "text": "Capture each plant's current state on whiteboards, and write a gap analysis in 7 categories (current state → gap → resolution).", "meta": "Output: gap analysis document and deck" },
-      { "title": "Field definition sessions", "text": "Run about 4 recorded remote sessions × 1h over 2 weeks. First ask whether a mapping already exists. Then key users share, in order, the legacy item screens → BOM columns (legacy and ERP screens side by side) → fields sent to the ERP → change forms and workflows.", "meta": "Observed: actual 73 / 41 / 59 / 96 min, often over time" },
+      { "title": "On-site current state workshops", "text": "A good start is to capture each plant's current state on whiteboards and write a gap analysis in 7 categories (current state → gap → resolution).", "meta": "Output: gap analysis document and deck" },
+      { "title": "Field definition sessions", "text": "We suggest about 4 recorded remote sessions × 1h over 2 weeks. It helps to first ask whether a mapping already exists. Then key users share, in order, the legacy item screens → BOM columns (legacy and ERP screens side by side) → fields sent to the ERP → change forms and workflows.", "meta": "Observed: the 4 sessions actually ran 73, 41, 59, and 96 min against a planned 60 min each, so they often ran over" },
       { "title": "Post-session summaries and homework", "text": "The architect rewatches the recordings and sends a structured summary and open information requests. Homework: screens showing fields by subclass, the unit list with ERP abbreviations, picklist contents, and a list of other legacy processes.", "meta": "Tip: build 3 sample homework formats first and show them" },
-      { "title": "Object and workflow mapping", "text": "Map legacy forms and screens to target objects (for example, change form part 1 → change request, parts 2 and 3 → change order, execution checklist → change task). Reuse existing Fusion Manage capabilities first, such as cancellation, rejection without a CO, fast-track changes, and multiple COs.", "meta": "Output: future state (To-Be) v1–v3" },
-      { "title": "Classification consolidation", "text": "Merge legacy classes and subclasses (observed: 79) into a single Items workspace, and switch section visibility by classification.", "meta": "Effect: fewer workspaces and a lighter maintenance burden" },
-      { "title": "Re-estimate gate", "text": "Re-estimate the build effort when the future state design is approved, and split new requirements into separate scope change requests.", "meta": "Observed: 645h of additional requirements split into a separate request" }
+      { "title": "Object and workflow mapping", "text": "This step maps legacy forms and screens to target objects (for example, change form part 1 → change request, parts 2 and 3 → change order, execution checklist → change task). We recommend reusing existing Fusion Manage capabilities first, such as cancellation, rejection without a change order (CO), fast-track changes, and multiple COs.", "meta": "Output: future state (To-Be) v1–v3" },
+      { "title": "Classification consolidation", "text": "Consider merging legacy classes and subclasses (observed: 79) into a single Items workspace and switching section visibility by classification.", "meta": "Effect: fewer workspaces and a lighter maintenance burden" },
+      { "title": "Re-estimate gate", "text": "We recommend re-estimating the build effort when the future state design is approved and splitting new requirements into separate scope change requests.", "meta": "Observed: 645h of additional requirements split into a separate request" }
     ] },
     { "t": "list", "title": "Migration mapping principles (observed)", "items": [
-      "Split BOM fields into **transaction fields** (on the BOM and sent to the ERP: component, quantity, operation sequence, supply type, yield, and find number) and **reference fields** (from the item master: lifecycle, description, revision, type, and unit).",
-      "Unit conversion table: legacy value → ERP value → ERP abbreviation. Lock the base unit after release.",
-      "Document ERP behavior, not just values: site organizations are activated after the master organization is created, template fields are used only on create, and lifecycle maps to ERP status.",
-      "The master BOM isn't sent to the ERP, and branches hold only the fields that differ from the master. Keep mBOMs per branch.",
-      "Revision scheme: separate preliminary (numeric) from production (alphabetic) revisions, let only engineering change order (ECO) approval raise the revision, and block new revisions on obsolete items. Check early for revision formats the ERP can't accept.",
-      "Separate configured items with a direction flag: non-configured items go PLM → ERP, and configured items go ERP → PLM.",
+      "It helps to split BOM fields into **transaction fields** (on the BOM and sent to the ERP: component, quantity, operation sequence, supply type, yield, and find number) and **reference fields** (from the item master: lifecycle, description, revision, type, and unit).",
+      "Unit conversion table: legacy value → ERP value → ERP abbreviation. We recommend locking the base unit after release.",
+      "We suggest documenting ERP behavior, not just values: site organizations are activated after the master organization is created, template fields are used only on create, and lifecycle maps to ERP status.",
+      "The master BOM isn't sent to the ERP, and branches hold only the fields that differ from the master. A good practice is to keep mBOMs per branch.",
+      "Revision scheme: we recommend separating preliminary (numeric) from production (alphabetic) revisions, letting only engineering change order (ECO) approval raise the revision, and blocking new revisions on obsolete items. It also helps to check early for revision formats the ERP can't accept.",
+      "Consider separating configured items with a direction flag: non-configured items go PLM → ERP, and configured items go ERP → PLM.",
       "There can be two data sources: the BOM structure is exported from the ERP, while the history exists only in the legacy PLM. In one case, access to the legacy admin console was limited to 1 VM and 1–2 concurrent users."
     ] },
     { "t": "details", "items": [
-      { "title": "12 areas for a legacy PLM migration RFI (generalized)", "blocks": [
+      { "title": "12 areas for a legacy PLM migration RFI (request for information, generalized)", "blocks": [
         { "t": "table", "head": ["#", "Area", "Key questions"], "rows": [
           ["1", "Integration landscape", "ERP type and version, future upgrade or replacement schedule (24-month roadmap in writing), middleware owner, whether a connector exists for that ERP version, error monitoring, and the end date of the legacy PLM support contract"],
           ["2", "Legacy scope", "Modules used beyond change (supplier, quality and audit, documents, NPI, and material specifications), number of users and sites, and archive vs migrate"],
@@ -251,48 +251,48 @@
           ["10", "UX and reporting", "Dashboards and list reports in use, work queues by role, and work time units (hours vs days)"],
           ["11", "Organization", "Budget, sponsor and decision makers, SME availability, admin skills, tester access, and who writes test scripts and runs UAT"],
           ["12", "Value", "Baseline metrics to capture before go-live, and success criteria"]
-        ], "note": "The observed RFI document was a blank form with only headings (format, deadline, criteria, procedure, follow-up, and schedule), and the questions were generalized from discovery records. Run it as a formal RFI with a stated request date and reply deadline." }
+        ], "note": "The observed RFI document was a blank form with only headings (format, deadline, criteria, procedure, follow-up, and schedule), and the questions were generalized from discovery records. We recommend running it as a formal RFI with a stated request date and reply deadline." }
       ] }
     ] },
-    { "t": "callout", "kind": "warn", "title": "The ERP roadmap is the gate for migration", "text": "The observed migration was put on hold for more than a year, about 7.5 months after mobilization. The customer's ERP owner disclosed late a plan for patch → OS → DB upgrade (about 9 months) → application upgrade (12–15 months), and “building integrations to endpoints that are about to change” was judged high risk. The legacy PLM support contract was also extended by about 2 years, which removed the deadline pressure. **Before you estimate, get the 24-month ERP, middleware, and legacy support roadmap in writing, and confirm a named customer integration owner.**" },
+    { "t": "callout", "kind": "warn", "title": "The ERP roadmap is the gate for migration", "text": "About 7.5 months after mobilization, the observed migration was put on hold for more than a year. The customer's ERP owner disclosed an upgrade plan late: patches, an OS upgrade, and a database upgrade, one after another over about 9 months, and then the application upgrade (12–15 months). “Building integrations to endpoints that are about to change” was judged high risk. The legacy PLM support contract was also extended by about 2 years, which removed the deadline pressure. **Before you estimate, we recommend getting the 24-month ERP, middleware, and legacy support roadmap in writing and confirming a named customer integration owner.**" },
     { "t": "list", "title": "What to do when the work goes on hold (observed)", "items": [
-      "Freeze and record the current state (for example, future state design effectively approved, no build).",
-      "Reconfirm the future state design after the ERP upgrade.",
-      "Return unused effort to the prepaid hours pool or reassign it to other workstreams.",
+      "We recommend freezing and recording the current state (for example, future state design effectively approved, no build).",
+      "It helps to reconfirm the future state design after the ERP upgrade.",
+      "Consider returning unused effort to the prepaid hours pool or reassigning it to other workstreams.",
       "During the hold, the customer keeps working on the field matrix and use cases.",
-      "Track restart conditions in the monthly program review."
+      "A good practice is to track restart conditions in the monthly program review."
     ] },
 
     { "t": "sec", "id": "test", "text": "Integration testing and cutover" },
-    { "t": "p", "text": "In integration testing, **close the technical flow first with SIT (system integration testing)**, and then confirm with business scenarios in UAT. The observed ERP–PLM integration milestone plan ran about 3 months from “integration ready” to close. For UAT as a whole, see [[method|08 Delivery method]]." },
+    { "t": "p", "text": "In integration testing, we recommend that you **close the technical flow first with SIT (system integration testing)**, and then confirm with business scenarios in UAT. The ERP–PLM integration milestone plan in the real program behind this guide ran about 3 months from “integration ready” to close. UAT as a whole is covered in [[method|08 Delivery method]]." },
     { "t": "steps", "title": "ERP–PLM integration milestones (observed, about 3 months)", "items": [
-      { "title": "Connector build complete", "text": "Prepare the middleware flows and proxy endpoints." },
-      { "title": "ERP writes confirmed", "text": "Connect the test tenant to the ERP test environment and confirm real writes." },
-      { "title": "Integration account ready", "text": "Get the integration account issued through an ERP change request.", "meta": "Observed: about 1 week for approval" },
-      { "title": "SIT", "text": "Run scenarios for two-way transfers, error responses, and resends.", "meta": "Output: SIT final report and sign-off" },
-      { "title": "UAT", "text": "Confirm with business scenarios alongside the Items and BOMs UAT.", "meta": "Output: UAT final report and sign-off" },
-      { "title": "Defect support and close", "text": "After a defect support period of about 3 weeks, close with a final report, lessons learned, and sign-off." }
+      { "title": "Connector build complete", "text": "The middleware flows and proxy endpoints are prepared." },
+      { "title": "ERP writes confirmed", "text": "The test tenant is connected to the ERP test environment, and real writes are confirmed." },
+      { "title": "Integration account ready", "text": "The integration account is issued through an ERP change request.", "meta": "Observed: about 1 week for approval" },
+      { "title": "SIT", "text": "Scenarios are run for two-way transfers, error responses, and resends.", "meta": "Output: SIT final report and sign-off" },
+      { "title": "UAT", "text": "Business scenarios are confirmed alongside the Items and BOMs UAT.", "meta": "Output: UAT final report and sign-off" },
+      { "title": "Defect support and close", "text": "After a defect support period of about 3 weeks, the work closes with a final report, lessons learned, and sign-off." }
     ] },
     { "t": "list", "title": "Testing principles (observed → recommended)", "items": [
-      "**Create errors on purpose.** Put missing fields, wrong codes, resends, out-of-order messages, and connection failures into the scenarios (observed plan note: “try to force errors”).",
-      "**Test against the build plan.** First decide on requirements ↔ test mapping, the test plan (scope, method, resources, schedule, and owner), where to log issues, who decides severity, and who signs off.",
+      "**We recommend creating errors on purpose.** It helps to put missing fields, wrong codes, resends, out-of-order messages, and connection failures into the scenarios (observed plan note: “try to force errors”).",
+      "**We suggest testing against the build plan.** It helps to decide first on requirements ↔ test mapping, the test plan (scope, method, resources, schedule, and owner), where to log issues, who decides severity, and who signs off.",
       "**The customer tests its own integration.** The partner supports script writing and sandbox scenarios.",
-      "**Have one error handling owner.** In one case, the proxy and the middleware each handled errors and overwrote each other. The decision: the proxy returns errors in the response body, and the middleware handles them.",
-      "**Check BOM completeness before the CCB.** An ECO sent without a BOM created a mixed-up BOM in the ERP. Because of script timeouts, the recursive “unreleased child items” check ran in the proxy, not inside Fusion Manage.",
-      "**Resends must not create duplicates.** In one case, an mBOM resend created duplicate rows in the ERP.",
-      "**Pin the ERP interface version.** The ERP team created a new integration-only interface version, which caused 2–4 weeks of rework.",
-      "Record the RACI and rollback procedure for **when the ERP overwrites PLM-owned fields**.",
-      "**Run 2–3 weeks of functional testing before UAT** so key users don't end up as beta testers."
+      "**One error handling owner works best.** In one case, the proxy and the middleware each handled errors and overwrote each other. The decision: the proxy returns errors in the response body, and the middleware handles them.",
+      "**It's safer to check BOM completeness before the CCB.** An ECO sent without a BOM created a mixed-up BOM in the ERP. Because of script timeouts, the recursive “unreleased child items” check ran in the proxy, not inside Fusion Manage.",
+      "**We recommend designing resends so they don't create duplicates.** In one case, an mBOM resend created duplicate rows in the ERP.",
+      "**We recommend pinning the ERP interface version.** The ERP team created a new integration-only interface version, which caused 2–4 weeks of rework.",
+      "It helps to record the RACI and rollback procedure for **when the ERP overwrites PLM-owned fields**.",
+      "We recommend that you **run 2–3 weeks of functional testing before UAT** so key users don't end up as beta testers."
     ] },
     { "t": "h", "text": "Cutover of in-progress records" },
-    { "t": "p", "text": "Decide in advance what to do with engineering change requests (ECRs) and ECOs still open at go-live. The observed default policy was to **finish them in the legacy system and manually re-enter only those still open months later**. Because the legacy form data was inconsistent, a bulk import offered little value for the effort, and in another case, migrating about 2,000 open legacy ECRs wasn't recommended. Even so, an import template was prepared." },
-    { "t": "template", "title": "In-progress ECO import template (similar for ECRs)", "intro": "Group the columns in the order of the workspace sections. Color coding: green = required, orange = drives scripts or behavior, and gray = reference only (usually set by scripts). You may need a separate task template.", "sections": [
+    { "t": "p", "text": "We recommend deciding in advance what to do with engineering change requests (ECRs) and ECOs still open at go-live. The observed default policy was to **finish them in the legacy system and manually re-enter only those still open months later**. Because the legacy form data was inconsistent, a bulk import offered little value for the effort, and in another case, migrating about 2,000 open legacy ECRs wasn't recommended. Even so, an import template was prepared." },
+    { "t": "template", "title": "In-progress ECO import template (similar for ECRs)", "intro": "It helps to group the columns in the order of the workspace sections. Color coding: green = required, orange = drives scripts or behavior, and gray = reference only (usually set by scripts). You may need a separate task template.", "sections": [
       { "h": "Header", "items": ["Descriptor", "Number", "Description", "Priority", "Requester", "Design authority"] },
       { "h": "Request summary", "items": ["Reason", "Linked CR", "Change category", "Fast-track change or not", "Task template"] },
       { "h": "Approval", "items": ["Coordinator", "Approver, approval status, and date by role (observed: 7 roles)", "Affected sites", "Notification list", "Affected suppliers", "External approval needed or not", "CCB comments", "Owner"] },
-      { "h": "Inventory disposition matrix (CR)", "items": ["Supplier / plant / WIP / warehouse / customer × not applicable / return / rework / scrap / use as is"] }
+      { "h": "Inventory disposition matrix (CR)", "items": ["A matrix of stock locations (supplier, plant, work-in-progress stock, warehouse, and customer) against actions (not applicable, return, rework, scrap, and use as is)"] }
     ] },
-    { "t": "p", "text": "In the observed go-live package, support for in-progress records was 22h: 4h to build the import template, 4h for test imports into the development tenant, 4h for imports and cleanup after the final purge, 4h to help coordinators with task templates and site settings, 2h of admin training support, and 4h of meetings." },
+    { "t": "table", "title": "Support for in-progress records in the observed go-live package (22h)", "head": ["Task", "Effort"], "num": [1], "rows": [["Build the import template", "4h"], ["Test imports into the development tenant", "4h"], ["Imports and cleanup after the final purge", "4h"], ["Help coordinators with task templates and site settings", "4h"], ["Admin training support", "2h"], ["Meetings", "4h"], ["Σ Total", "22h"]] },
     { "t": "checklist", "id": "data-readiness", "title": "Data readiness checklist", "items": [
       "Got the ERP type and version and the 24-month upgrade roadmap in writing",
       "Confirmed a named customer integration owner and the middleware standard (or its absence)",
@@ -309,7 +309,7 @@
       "Agreed on the cutover policy and import template for in-progress ECRs/ECOs",
       "Agreed on source code licensing and support responsibility for custom tools (sync tool and proxy)"
     ] },
-    { "t": "template", "title": "Integration RFI and requirements document template", "intro": "Write one per interface. The customer integration team and ERP team fill it in, and the partner reviews it.", "sections": [
+    { "t": "template", "title": "Integration RFI and requirements document template", "intro": "We suggest writing one per interface. The customer integration team and ERP team fill it in, and the partner reviews it.", "sections": [
       { "h": "Overview", "items": ["Requester, reference number, and scope (global / regional / site)", "Revision history and approval table", "Summary, business benefits, and general assumptions"] },
       { "h": "Current and future state processes", "items": ["Current state process map", "Future state process map", "Use case ID, name, trigger, and direction (PLM → ERP / ERP → PLM)"] },
       { "h": "Endpoints", "items": ["System name, version, and owner", "Location (cloud / on-premises), connection method, and environments (development / test / production)", "Infrastructure hosting the middleware runtime for on-premises endpoints", "Whether there's a disaster recovery endpoint"] },
@@ -320,9 +320,9 @@
     ] },
     { "t": "quiz", "items": [
       { "q": "When the customer had its own middleware team, how did the observed integration delivery model change?", "options": ["The 960h partner-built proposal stayed as it was", "It changed to a support model of about 180h per interface", "Integration was removed from scope entirely"], "answer": 1, "why": "Once the customer decided to build on its in-house middleware, the partner moved to a support model covering requirements, use cases, API training, mapping reviews, and UAT support." },
-      { "q": "Which of these is not an appropriate safeguard for a delta sync tool?", "options": ["maxCreates/maxUpdates caps", "Site include list", "Putting default values in the sync to fill empty fields"], "answer": 2, "why": "Default values in the sync overwrite user edits. Required fields must be filled in at the source before they're sent." },
-      { "q": "When you phase in Vault–Fusion Manage integration, what should you decide last?", "options": ["PLM concept training", "One-way, read-only publishing from Vault → Fusion Manage", "Fusion Manage controlling Vault lifecycle states"], "answer": 2, "why": "The recommended order is understand PLM → one-way read-only → change in Fusion Manage → state control. Decide on two-way state control only after the earlier stages are stable." },
-      { "q": "What must you get in writing before you estimate a legacy PLM migration?", "options": ["The legacy PLM user manual", "The 24-month ERP, middleware, and legacy support roadmap", "Quotes from other suppliers"], "answer": 1, "why": "The observed migration was put on hold at about 7.5 months because the ERP upgrade plan surfaced late. Building integrations to endpoints that are about to change is high risk." }
+      { "q": "Which of these is not an appropriate safeguard for a delta sync tool?", "options": ["maxCreates/maxUpdates caps", "Site include list", "Putting default values in the sync to fill empty fields"], "answer": 2, "why": "Default values in the sync overwrite user edits. We recommend filling in required fields at the source before they're sent." },
+      { "q": "When you phase in Vault–Fusion Manage integration, what should you decide last?", "options": ["PLM concept training", "One-way, read-only publishing from Vault → Fusion Manage", "Fusion Manage controlling Vault lifecycle states"], "answer": 2, "why": "The recommended order is understand PLM → one-way read-only → change in Fusion Manage → state control. It's best to decide on two-way state control only after the earlier stages are stable." },
+      { "q": "What must you get in writing before you estimate a legacy PLM migration?", "options": ["The legacy PLM user manual", "The 24-month ERP, middleware, and legacy support roadmap", "Quotes from other suppliers"], "answer": 1, "why": "The observed migration was put on hold about 7.5 months after mobilization because the ERP upgrade plan surfaced late. Building integrations to endpoints that are about to change is high risk." }
     ] }
   ]
 }

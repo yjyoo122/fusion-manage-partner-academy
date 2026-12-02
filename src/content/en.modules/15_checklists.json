@@ -4,22 +4,22 @@
   "group": "kit",
   "title": "*Gate checklists* from sales qualification to renewal",
   "short": "Checklists",
-  "goal": "Check the items to confirm at 9 gates, from before the deal is won through renewal, and prevent the omissions that cost observed projects the most.",
+  "goal": "Check the items to confirm at 9 gates, from before the deal is won through renewal, and prevent the omissions that cost the most in the real program this guide is based on.",
   "facts": [["Study time", "25 minutes (reference)"], ["Audience", "PMs, sales, and consultants"], ["Output", "A check record for each gate"]],
   "blocks": [
-    { "t": "lead", "text": "Each item is written as a **verifiable fact**. Instead of “ready,” the items say “received in writing” or “date agreed,” so they leave evidence. Your check status is saved automatically in this browser, so open the list for each project right before the gate meeting and confirm it." },
+    { "t": "lead", "text": "Each item is written as a **verifiable fact**. Instead of “ready,” the items say “received in writing” or “date agreed,” so they leave evidence. Your check status is saved automatically in this browser, so it helps to open the list for each project right before the gate meeting and confirm it." },
 
-    { "t": "sec", "id": "missed", "text": "Top 10 most-missed items" },
+    { "t": "sec", "id": "missed", "text": "Top 10 most-missed checklist items" },
     { "t": "table", "head": ["Item", "Observed result when it was missed"], "rows": [
-      ["Named UAT testers and protected test time", "UAT slipped 10–25 weeks on every major project, and the biggest cause was customer tester availability"],
-      ["Agreed To-Be approval deadline", "Approval waits of weeks to months, the largest cause of schedule delays. Design approval for Items and BOMs came about 3 months late"],
-      ["Separating integration from the first go-live", "Integration-dependent work slipped 8–12 months, and the Items and BOMs go-live slipped more than 10 months"],
+      ["Named UAT testers and protected test time", "In the program this guide is based on (about 10 years of Vault and Fusion Manage records from one multinational manufacturer), UAT ran 10–25 weeks behind plan on every major project, and the biggest cause was customer tester availability"],
+      ["Agreed To-Be approval deadline", "Approval waits of weeks to months, the largest cause of schedule delays. Design approval for Items and BOMs came about 3 months behind plan"],
+      ["Separating integration from the first go-live", "The integration, planned for 10 weeks and built by the customer's middleware team, was still not live 2 years after it was planned. The Items and BOMs pilot, which waited for it, went live about 21 months after its plan date"],
       ["Contingency for discovery and design", "Current-state analysis, future-state design, and data definition overran by +10%–+213%, while the build mostly stayed within the estimate"],
       ["Source code license agreement (SCLA) for custom code", "UAT paused, code handover was delayed, and the issue escalated to a top program risk"],
-      ["Additional request log and small scope change requests", "In one analysis task, 41% of the hours spent went to out-of-scope work"],
+      ["Additional request log and small scope change requests", "Without the log, small requests piled up: in one analysis task, 41% of the hours spent went to out-of-scope work"],
       ["Sponsor confirmed for each capability", "Supplier, asset, PPM, and NPI apps stalled after configuration because they had no sponsor or target users"],
-      ["Change management for adoption (champions, communication)", "After 2 years, 147 active users against a target of 3,000–5,000"],
-      ["Written confirmation of the customer's ERP and middleware roadmap", "A legacy PLM migration was put on hold at about month 7.5 (an ERP upgrade came to light late)"],
+      ["Change management for adoption (champions, communication)", "2 years after go-live, 147 active users against a target of 3,000–5,000"],
+      ["Written confirmation of the customer's ERP and middleware roadmap", "A legacy PLM migration planned for about 6 months was put on hold about 7.5 months after it started (an ERP upgrade came to light late)"],
       ["Snapshot and test on a copy before bulk imports", "After go-live, a bulk owner update corrupted data in an administrative workspace"]
     ], "note": "All of these are observed cases, and each item appears in the gate checklists below. For details on how to address them, see [[risk|07 Risks and safeguards]]." },
 
@@ -32,41 +32,41 @@
       "Confirmed who owns integration at the customer (whether they have their own middleware team)",
       "Confirmed cloud acceptance and the security review process",
       "Confirmed you can obtain change management baselines (lead time for simple and complex changes, monthly changes per site, number of sites, affected roles)",
-      "Heard from the customer that they can provide key users (about 20% per week) and a PM",
+      "Heard from the customer that they can provide key users (about 20% of their week) and a PM",
       "Checked whether the site requires labor relations or privacy consultations",
       "Asked about ERP upgrades, change freezes, and major IT project schedules for the next 24 months",
       "Demonstrated the closed loop of problem report → change request → change order → BOM revision on a standard tenant",
       "Agreed on 2–3 candidate time-based value metrics (for example, monthly processing time or change lead time)"
     ] },
     { "t": "checklist", "id": "cl15-estimate", "title": "2. Before the estimate is final", "items": [
-      "Chose S, M, or L for each line item based on discovery results and noted the rationale",
+      "Chose an effort size, S/M/L (small, medium, or large), for each line item based on discovery results and noted the rationale",
       "Added 30% or more contingency to the current-state analysis, future-state design, and data definition lines, and 20% to the rest",
-      "Kept PM effort as a separate line of 15% or more",
-      "Reviewed a structure where the partner defines and advises on integration (9–14 days per system) and the customer's middleware team builds it",
+      "Kept PM effort as a separate line of 15% or more of the line-item effort",
+      "Reviewed a structure where the partner defines and advises on integration (9–14 person-days per system) and the customer's middleware team builds it",
       "Estimated the production tenant cutover and hypercare as separate packages",
-      "Included a UAT support block (caps on the number of rounds and defect-fix days)",
-      "Presented calendar duration separately from effort, with customer availability assumptions and a ×1.5 factor",
+      "Included a UAT support block (caps on the number of rounds and on defect-fix person-days)",
+      "Presented calendar duration separately from effort, with customer availability assumptions and the ×1.5 customer wait allowance on duration",
       "Presented an estimate of customer-side effort (key users, site leads, testers, data owners) alongside your own",
-      "Stated that the first scope is a discovery slice and that later phases are estimated separately",
+      "Stated that the first scope covers discovery and design only (current and future state), and that the build and later phases are re-estimated after the future state (To-Be) is approved",
       "Estimated custom code (web apps and loaders) as a PoC and excluded production deployment and maintenance",
       "Answered the estimate risk questions (similar experience, data migration, customer IT cooperation, UAT experience, external dependencies)",
       "Shared the effort breakdown with the customer first and collected feedback before moving it into the SOW"
     ] },
 
     { "t": "sec", "id": "contract", "text": "Before the contract" },
-    { "t": "callout", "kind": "rule", "title": "Have your legal team review every contract clause", "text": "The items below are a checklist to prevent omissions. They aren't legal advice. Finalize clause wording with your company's legal team, using [[sow|05 Writing the SOW]] and [[commercial|06 Commercial models]] as references." },
+    { "t": "callout", "kind": "rule", "title": "Legal review of every contract clause (recommended)", "text": "The items below are a checklist to prevent omissions. They aren't legal advice. We recommend finalizing clause wording with your company's legal team, using [[sow|05 Writing the SOW]] and [[commercial|06 Commercial models]] as references." },
     { "t": "checklist", "id": "cl15-sow", "title": "3. Before the SOW is signed", "items": [
       "“Up to N” caps on meetings, workshops, UAT rounds, defect-fix days, and go-live support hours",
       "Customer responsibilities (UAT execution, defect prioritization, data preparation, end-user training, SOPs, the customer's own integration testing) listed by task",
       "Standard exclusions (ongoing support, basic product training, integrations not specified, data cleansing, infrastructure, third-party coordination) included",
-      "Up to +10% overrun allowed, with a scope change request procedure for anything beyond it",
+      "Actual effort allowed to exceed the estimate by up to 10%, with a scope change request procedure for anything beyond it",
       "Assumptions and customer responsibilities stated as conditions of performance, with the right to adjust the schedule if they aren't met",
-      "Acceptance method set (monthly activity confirmation, or deemed acceptance after a 5–10-day review; up to 2 document releases)",
-      "For a retainer: expiry date, non-cancellable terms, and rescheduling within 15 days counted as used",
+      "Acceptance method set (monthly activity confirmation, or deemed acceptance if the customer doesn't respond within a 5–10 business day review period; up to 2 releases per document: the first release + 1 revised release)",
+      "For a retainer: expiry date, non-cancellable terms, and the 15-day rule (rescheduling or canceling within 15 days of the start date counts as use of the booked hours)",
       "For custom code: source code license agreement (SCLA) and support boundaries agreed at the contract stage",
       "Named testers, protected test time, and sign-off deadlines included in customer responsibilities",
       "To-Be approval deadline included in the schedule assumptions",
-      "Revision history table (n.1, n.2, with signed increases and decreases) present from the first version",
+      "Revision history table present from the first version (revisions numbered n.1, n.2, …, each with its +/− effort change)",
       "At least one line of business benefit written for each task",
       "Your company's legal review completed, and a storage location set for customer approval emails"
     ] },
@@ -85,7 +85,7 @@
       "Marked calendar blockers such as ERP year-end close, change freezes, and legal agreements on the schedule",
       "Started collecting baseline KPIs",
       "Sent the first monthly report from the effort burn tracker",
-      "Added a target date history column (A → B → C) to the status report"
+      "Added a target date history column to the status report that keeps every date change in order (original date → revised date → next revised date)"
     ] },
     { "t": "checklist", "id": "cl15-tobe", "title": "5. Before To-Be approval", "items": [
       "Separated the business future-state document from the configuration design document",
@@ -99,7 +99,7 @@
       "Reflected reporting and dashboard needs in the design (including fields that record state change times, if needed)",
       "Mapped access permissions by function group × function",
       "Asked about the 3 common gaps in change processes (a single change register, multiple approval boards by site, task list review before approval)",
-      "Linked every requirement to a use case in the RTM",
+      "Linked every requirement to a use case in the requirements traceability matrix (RTM)",
       "Recorded the approved version (for example, v1.4), approver, and date in the document"
     ] },
     { "t": "checklist", "id": "cl15-uat", "title": "6. Before UAT starts", "items": [
@@ -114,20 +114,20 @@
       "Confirmed the customer prepared the test data",
       "Excluded immature components from round 1",
       "Completed tester training (a 2-hour session plus time for questions)",
-      "Built the deemed-approval deadline into the schedule (2× the period for multi-site rollouts)"
+      "Built the deemed-approval deadline into the schedule and, for multi-site rollouts, 2× the nominal UAT duration"
     ] },
 
     { "t": "sec", "id": "golive", "text": "Go-live" },
     { "t": "checklist", "id": "cl15-golive", "title": "7. Go-live go/no-go", "items": [
-      "Received UAT sign-off, with no open severity 1–2 defects",
+      "Received UAT sign-off, with no open severity 1–2 defects (1: system down; 2: error, can't run)",
       "Rehearsed the production tenant cutover procedure (clone, smoke test, roles, purge) at least once",
       "Confirmed pilot sites, users, coordinators, and approver lists in writing",
       "Agreed on the policy for in-flight legacy changes (close them in the old system, re-enter only what remains)",
       "Took a snapshot before bulk imports and tested on a copy first",
       "Set review prompts and caps on the number of records created or modified in the sync tool",
       "Got the source code license agreement (SCLA) for custom code signed",
-      "Got the customer's written confirmation of the support model after go-live (Tier 1–3 owners)",
-      "Prepared the change request tracker and CCB cadence",
+      "Got the customer's written confirmation of the support model after go-live (named owners for Tier 1 site key users, Tier 2 customer central admin team, and Tier 3 partner)",
+      "Prepared the change request tracker and the meeting cadence of the change control board (CCB)",
       "Scheduled broad user training after UAT",
       "Scheduled a focused 1-day recheck in production",
       "Confirmed the go-live date doesn't overlap ERP year-end close, change freezes, or patch schedules",
@@ -135,14 +135,14 @@
       "Named the go/no-go decision-maker (sponsor) and where the decision is recorded"
     ] },
     { "t": "checklist", "id": "cl15-hypercare", "title": "8. End of hypercare", "items": [
-      "Closed hypercare within its hours cap (observed: 8–16h, 3–5 days)",
+      "Closed hypercare within its hours cap (observed: 8–16h of support over up to 3 days, or up to 5 days for a PDM migration)",
       "Moved open defects and requests to the CCB tracker or backlog",
       "Handed over Tier 1–2 support to the customer admin and key users",
       "Completed admin training (to the level of running operations independently)",
       "Handed over the data load tools and user guides",
       "Updated the configuration design document to as-built and saved a configuration export snapshot",
       "Agreed on DEV/PROD operating rules (change log, change approval, maintenance windows)",
-      "Started measuring MAU and shared the first figure against target",
+      "Started measuring monthly active users (MAU) and shared the first figure against target",
       "Measured the first actuals for value metrics against the baseline",
       "Held the close-out meeting and collected training feedback and the satisfaction survey",
       "Wrote up the lessons learned log",
@@ -154,7 +154,7 @@
     { "t": "checklist", "id": "cl15-renewal", "title": "9. Renewal preparation", "items": [
       "Started renewal preparation about 10 months before expiry",
       "Agreed on the success plan and renewal scope with the customer first (commercial terms come after)",
-      "Reported expected value and verified value separately at each recent QBR",
+      "Reported expected value and verified value separately at each recent quarterly business review (QBR)",
       "Reported MAU against target (not the number of assigned users)",
       "Confirmed the value verification register shows the value type (quantitative or qualitative) and a customer verifier",
       "Shared the expiry schedule and usage plan for unused prepaid hours with the customer",
@@ -168,9 +168,9 @@
     ] },
 
     { "t": "quiz", "items": [
-      { "q": "In observed projects, what was the biggest cause of UAT delays?", "options": ["Customer tester availability", "Product defects", "Partner staff shortages"], "answer": 0, "why": "UAT ran 10–25 weeks late on every major project, and the top-ranked cause was customer tester availability. Put named testers and protected time in the SOW." },
-      { "q": "At the go-live go/no-go, what should you confirm about custom code (web apps and loaders)?", "options": ["The number of lines of code", "The signed source code license agreement (SCLA) and support boundaries", "The developers' résumés"], "answer": 1, "why": "Late SCLAs repeatedly paused UAT and delayed handover. Agree on it at the contract stage and confirm it's signed before go-live." },
-      { "q": "When you prepare for renewal, which metric correctly reports adoption?", "options": ["Number of assigned users", "Number of configured workspaces", "MAU against target"], "answer": 2, "why": "In one case, assigned users numbered in the thousands, but active users stayed in the hundreds. Report MAU against target so the renewal decision is accurate." }
+      { "q": "In observed projects, what was the biggest cause of UAT delays?", "options": ["Customer tester availability", "Product defects", "Partner staff shortages"], "answer": 0, "why": "In the observed program, UAT ran 10–25 weeks behind plan on every major project, and the top-ranked cause was customer tester availability. We recommend putting named testers and protected time in the SOW." },
+      { "q": "At the go-live go/no-go, what should you confirm about custom code (web apps and loaders)?", "options": ["The number of lines of code", "The signed source code license agreement (SCLA) and support boundaries", "The developers' résumés"], "answer": 1, "why": "Late SCLAs repeatedly paused UAT and delayed handover. It helps to agree on it at the contract stage and confirm it's signed before go-live." },
+      { "q": "When you prepare for renewal, which metric correctly reports adoption?", "options": ["Number of assigned users", "Number of configured workspaces", "MAU against target"], "answer": 2, "why": "In one case, assigned users numbered in the thousands, but active users stayed in the hundreds. Reporting MAU against target keeps the renewal decision accurate." }
     ] }
   ]
 }

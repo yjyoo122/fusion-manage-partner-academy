@@ -37,7 +37,32 @@ def load(lang):
             if fn.endswith('.json'):
                 mods.append(json.load(open(os.path.join(extra, fn), encoding='utf-8')))
         d['modules'] = mods
+    icons = os.path.join(SRC, 'content', 'icons.json')
+    if os.path.exists(icons):
+        _ic = json.load(open(icons, encoding='utf-8'))
+        d['modIcons'] = _ic.get('modules', {}); d['uiIcons'] = _ic.get('ui', {})
     return d
+
+ICDIR = os.path.join(SRC, 'assets', 'icons')
+def icon_css(d):
+    """CSS mask classes (.ic-<name>) for every icon the content uses. Unknown names fail the build."""
+    used = set(d.get('modIcons', {}).values()) | set(d.get('uiIcons', {}).values())
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k == 'icon' and isinstance(v, str): used.add(v)
+                else: walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+    walk(d.get('modules', []))
+    out = []
+    for n in sorted(used):
+        p = os.path.join(ICDIR, n + '.png')
+        if not os.path.exists(p):
+            sys.exit(f'unknown icon "{n}": add src/assets/icons/{n}.png or fix the content')
+        u = 'url(data:image/png;base64,' + base64.b64encode(open(p, 'rb').read()).decode() + ')'
+        out.append(f'.ic-{n}{{--icm:{u}}}')
+    return '\n'.join(out)
 
 def build(lang):
     d = load(lang)
@@ -58,9 +83,9 @@ def build(lang):
         '{{LANG}}': lang, '{{TITLE}}': html.escape(m['title']), '{{PRODUCT}}': html.escape(m['product']),
         '{{SUBTITLE}}': html.escape(m['subtitle']), '{{SEARCH}}': html.escape(d['ui']['search']),
         '{{SAVE}}': html.escape(d['ui']['save']), '{{AUTOSAVE}}': html.escape(d['ui']['autosave']),
-        '{{EXPORT}}': html.escape(d['ui']['export']), '{{IMPORT}}': html.escape(d['ui']['import']),
+        '{{EXPORT}}': html.escape(d['ui']['export']), '{{HIDENAV}}': html.escape(d['ui'].get('hideNav', 'Hide menu')), '{{SHOWNAV}}': html.escape(d['ui'].get('showNav', 'Show menu')), '{{IMPORT}}': html.escape(d['ui']['import']),
         '{{EXPHINT}}': html.escape(d['ui']['exportHint']), '{{BUILDER}}': html.escape(d['ui']['builderLink']),
-        '{{LANGS}}': ''.join(langs), '{{VERSION}}': html.escape(d['ui'].get('versionLabel', 'v{v}').replace('{v}', VERSION).replace('{d}', DATE)), '{{CSS}}': rd(os.path.join(SRC, 'app.css')),
+        '{{LANGS}}': ''.join(langs), '{{VERSION}}': html.escape(d['ui'].get('versionLabel', 'v{v}').replace('{v}', VERSION).replace('{d}', DATE)), '{{CSS}}': rd(os.path.join(SRC, 'app.css')) + '\n' + icon_css(d),
         '{{LOGO}}': base64.b64encode(open(LOGO, 'rb').read()).decode(),
     }
     for k, v in rep.items():

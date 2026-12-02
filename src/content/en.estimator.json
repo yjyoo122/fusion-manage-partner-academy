@@ -38,10 +38,10 @@
     "fee": "Reference amount (at your rate)",
     "copy": "Copy estimate (for pasting into Excel)",
     "copyHead": "Category\tItem\tComplexity\tEffort (h)",
-    "note": "S/M/L values are observed effort from a real enterprise project (some are derived from observed data). As the number of sites grows, site-dependent items get a per-site uplift. Duration = person-days ÷ (FTE × 5 days) × 1.5 (allowance for customer approvals and tester wait time). Amounts are calculated only from the rate you enter; this guide doesn't suggest any rate. Always validate with discovery before you finalize an estimate."
+    "note": "S/M/L values are observed effort from a real enterprise project (some are derived from observed data). Each site after the first adds a set share of a site-dependent item's hours (for example, +25% for current state analysis). PM is a percentage of the line-item total, and contingency is a percentage of the line-item total plus PM. Duration = person-days ÷ (FTE × 5 days) × 1.5 (allowance for customer approvals and tester wait time). Amounts are calculated only from the rate you enter; this guide doesn't suggest any rate. We recommend validating with discovery before you finalize an estimate."
   },
   "items": [
-    { "id": "mob", "group": "discover", "phase": "discover", "on": true, "label": "Mobilization and kickoff", "desc": "Bring stakeholders together, align expectations, and confirm the plan", "h": { "S": 8, "M": 16, "L": 24 } },
+    { "id": "mob", "group": "discover", "phase": "discover", "on": true, "label": "Mobilization and kickoff", "desc": "Bringing stakeholders together, aligning expectations, and confirming the plan", "h": { "S": 8, "M": 16, "L": 24 } },
     { "id": "asis", "group": "discover", "phase": "discover", "on": true, "label": "Current state (As-Is) analysis", "desc": "Workshops, interviews, and current documents. Complex pilots: up to 7 workshops", "h": { "S": 48, "M": 80, "L": 244 }, "perSite": 0.25 },
     { "id": "tobe", "group": "discover", "phase": "discover", "on": true, "label": "Future state (To-Be) design", "desc": "Design document for workspaces, fields, workflows, and roles, plus sign-off", "h": { "S": 60, "M": 120, "L": 200 } },
     { "id": "plan", "group": "discover", "phase": "discover", "on": true, "label": "Detailed implementation plan", "desc": "Schedule, resources, and meeting cadence", "h": { "S": 28, "M": 48, "L": 88 } },
@@ -54,7 +54,7 @@
     { "id": "hier", "group": "build", "phase": "build", "on": false, "label": "Product hierarchy", "desc": "Classification and hierarchy structure", "h": { "S": 60, "M": 134, "L": 200 } },
     { "id": "ppm", "group": "build", "phase": "build", "on": false, "label": "Product portfolio and end-of-life management", "desc": "Product families, products, and the end-of-life process", "h": { "S": 160, "M": 360, "L": 709 } },
     { "id": "supp", "group": "build", "phase": "build", "on": false, "label": "Supplier management (phase 1)", "desc": "Onboarding, approved supplier list, performance, and supplier part numbers", "h": { "S": 200, "M": 328, "L": 450 } },
-    { "id": "qms", "group": "build", "phase": "build", "on": false, "label": "Quality management (audit, NCR, CAPA, RMA)", "desc": "OOTB first", "h": { "S": 240, "M": 336, "L": 480 } },
+    { "id": "qms", "group": "build", "phase": "build", "on": false, "label": "Quality management (audit, NCR, CAPA, RMA)", "desc": "Starting from the standard (OOTB) configuration is recommended", "h": { "S": 240, "M": 336, "L": 480 } },
     { "id": "asset", "group": "build", "phase": "build", "on": false, "label": "Asset management (equipment, calibration, preventive maintenance)", "desc": "The scope of automation scripts drives the effort", "h": { "S": 368, "M": 610, "L": 800 } },
     { "id": "report", "group": "build", "phase": "build", "on": true, "label": "Reports and dashboards", "desc": "Standard dashboards and reports", "h": { "S": 40, "M": 80, "L": 160 } },
     { "id": "webapp", "group": "build", "phase": "build", "on": false, "label": "Web app and extension PoC", "desc": "e.g. an mBOM editor. Production deployment and maintenance need a separate contract", "h": { "S": 42, "M": 120, "L": 240 } },
@@ -64,7 +64,7 @@
     { "id": "legacy", "group": "integrate", "phase": "integrate", "on": false, "label": "Legacy PLM migration discovery", "desc": "Option definition, gap workshops, plan, and sandbox", "h": { "S": 200, "M": 416, "L": 721 } },
     { "id": "uat", "group": "test", "phase": "test", "on": true, "label": "UAT support (1 round + defect fixes)", "desc": "Script support, tester training, and a cap on defect-fix days", "h": { "S": 80, "M": 120, "L": 200 }, "perSite": 0.3 },
     { "id": "prod", "group": "test", "phase": "test", "on": true, "label": "Production tenant cutover", "desc": "Clone, smoke test, purge, and migration of in-flight data", "h": { "S": 46, "M": 80, "L": 156 } },
-    { "id": "hyper", "group": "test", "phase": "test", "on": true, "label": "Go-live support and hypercare", "desc": "State a cap per site", "h": { "S": 16, "M": 24, "L": 40 }, "perSite": 0.5 },
+    { "id": "hyper", "group": "test", "phase": "test", "on": true, "label": "Go-live support and hypercare", "desc": "Stating a cap on support hours per site is recommended", "h": { "S": 16, "M": 24, "L": 40 }, "perSite": 0.5 },
     { "id": "admin", "group": "train", "phase": "train", "on": true, "label": "Admin training", "desc": "2 stages: self-sufficient operation, then self-sufficient development", "h": { "S": 16, "M": 80, "L": 360 } },
     { "id": "keyuser", "group": "train", "phase": "train", "on": true, "label": "Key user and UAT tester training", "desc": "Baseline: 2 hours × 2 sessions per track", "h": { "S": 16, "M": 32, "L": 64 }, "perUsers": { "base": 50, "step": 50, "add": 8 } },
     { "id": "material", "group": "train", "phase": "train", "on": false, "label": "Training material support", "desc": "The customer delivers the final training", "h": { "S": 8, "M": 40, "L": 144 } },

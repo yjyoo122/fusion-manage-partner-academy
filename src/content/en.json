@@ -1,4 +1,18 @@
 {
+  "terms": [
+    {"k": ["S/M/L"], "d": "Effort size of a line item: S = small, M = medium, L = large. Each size has its own observed hours in the estimator (module 03)."},
+    {"k": ["observed", "Observed"], "d": "Observed: taken from real project records, either one multinational manufacturer's program of about 10 years or, where stated, other Fusion Manage service engagements. Not a promise for your project."},
+    {"k": ["derived from observed data", "Derived from observed data"], "d": "Derived from observed data: a value estimated from the observed records (for example, by interpolation), not measured directly."},
+    {"k": ["recommended", "Recommended"], "d": "Recommended: this guide's advice, built from the observed records. We suggest adapting it to your customer."},
+    {"k": ["FTE"], "d": "Full-time equivalent: 1 FTE = one person working full time."},
+    {"k": ["PoC"], "d": "Proof of concept: a small trial build that tests whether an approach works before you commit to it."},
+    {"k": ["MVP"], "d": "Minimum viable product: the smallest scope that still delivers usable value."},
+    {"k": ["KPI"], "d": "Key performance indicator: a metric used to judge progress or value."},
+    {"k": ["DEV"], "d": "The development (sandbox) tenant, where changes are built and tested before they reach production (PROD)."},
+    {"k": ["PROD"], "d": "The production tenant that users work in every day."},
+    {"k": ["4-eyes"], "d": "4-eyes review: a second consultant who isn't the author reviews the build before it goes to UAT."},
+    {"k": ["Phase 0", "phase 0"], "d": "Phase 0: the minimal first scope (MVP) of a new capability, used to prove value before a larger phase."}
+  ],
   "meta": {
     "lang": "en",
     "ackVersion": "1",
@@ -30,7 +44,7 @@
       "items": [
         "**This isn't official Autodesk material.** This guide isn't a training course, methodology, pricing policy, contract standard, or partner program material that Autodesk has reviewed, approved, or endorsed.",
         "**Don't present, cite, or distribute it as official Autodesk material or as material Autodesk endorses.** Autodesk logos and product names are used for identification only and don't imply sponsorship, endorsement, or approval by Autodesk.",
-        "**Don't use it as is in real work.** The effort, durations, templates, and wording are reference information extracted from the records of one past enterprise project. There's no guarantee of accuracy, completeness, currency, or fit for your situation.",
+        "**Don't use it as is in real work.** The effort, durations, templates, and wording are reference information extracted from records of past Fusion Manage projects and service engagements. There's no guarantee of accuracy, completeness, currency, or fit for your situation.",
         "**For real estimates, SOWs, proposals, contracts, and customer commitments,** use only content that has passed your own review, customer discovery, and legal review.",
         "**Success isn't guaranteed.** Following everything in this guide doesn't guarantee project success or any particular outcome. You're responsible for how you use this material and for its results.",
         "**This isn't legal, contract, or tax advice.** Contract-related content is a conceptual explanation only."
@@ -44,7 +58,7 @@
     "legal": "Unofficial reference material. This isn't official Autodesk material and hasn't been reviewed, approved, or endorsed by Autodesk. This guide is reference information taken from real enterprise Fusion Manage and Vault project records, with all customer names, personal names, contract numbers, and amounts removed so that only patterns and effort remain. It doesn't guarantee the accuracy or suitability of its content or the success of any project. Before you use it in real estimates, SOWs, or contracts, always put it through your own review, customer discovery, and legal review. This isn't legal or contract advice. Autodesk, Fusion, and Vault are registered trademarks or trademarks of Autodesk, Inc., in the USA and/or other countries, and are used here for identification only.",
     "storageVersion": "1"
   },
-  "ui": {
+  "ui": { "scrollHint": "Scroll right to see later months →", "evidence": "**Where the numbers come from.** Observed = real records from the program this guide is based on (one multinational manufacturer, about 10 years) or, where stated, other Fusion Manage service records. Recommended = this guide's advice. Details: [[start|00 90-day start guide]].", "hideNav": "Hide menu", "showNav": "Show menu",
     "search": "Search the guide",
     "progress": "{n}/{t} modules complete",
     "totalTime": "Full course about {h} hours {m} minutes · Each module shows its time at the top",
@@ -62,7 +76,7 @@
     "quizTitle": "Self-check",
     "quizScore": "{n}/{t} correct",
     "quizRetry": "Try again",
-    "quizHint": "Choose an answer to see the explanation. Select Try again to clear your choices and start over.",
+    "quizHint": "The explanation appears when you choose an answer. Try again clears your choices so you can start over.",
     "results": "{n} results for \"{q}\"",
     "raciKey": "R = responsible (does the work), A = accountable (final approval, 1 per activity), C = consulted beforehand, I = informed of the outcome",
     "save": "Save progress",
@@ -73,7 +87,7 @@
     "dismiss": "Dismiss",
     "export": "Export",
     "import": "Import",
-    "exportHint": "To move to another PC or browser, export your progress file and import it there",
+    "exportHint": "To move to another PC or browser, you can export your progress file and import it there",
     "importOk": "Progress imported",
     "importErr": "Can't read the file",
     "builderLink": "Go to the SOW and estimate builder",
@@ -109,7 +123,7 @@
     "nav": "Introduction",
     "kicker": "For implementation and services partners",
     "title": "Fusion Manage\n*implementation*\nguide for partners",
-    "sub": "Sell, scope, contract, deliver, and support Fusion Manage with one end-to-end reference built from a real enterprise project.",
+    "sub": "One end-to-end reference for selling, scoping, contracting, delivering, and supporting Fusion Manage, built from a real enterprise project.",
     "start": "Start learning →",
     "builder": "Try the SOW and estimate builder",
     "scroll": "See the full journey",
@@ -127,7 +141,7 @@
         "Document templates"
       ],
       [
-        "8",
+        "11",
         "Scope templates"
       ]
     ],
@@ -188,12 +202,12 @@
       [
         "estimate",
         "Estimate calculator",
-        "Pick line items to calculate effort, duration, and a reference amount"
+        "Calculates effort, duration, and a reference amount from the line items you pick"
       ],
       [
         "builder",
         "SOW and estimate builder",
-        "Export a draft SOW and estimate to Word and CSV from a scope template"
+        "Exports a draft SOW and estimate to Word and CSV from a scope template"
       ],
       [
         "templates",
@@ -203,7 +217,7 @@
       [
         "checklists",
         "Checklists by phase",
-        "9 checklists from mobilization to renewal prep. Your progress saves automatically"
+        "9 checklists from sales qualification to renewal prep. Your progress saves automatically"
       ]
     ],
     "first": "New here? Start with \"00 90-day start guide\""
